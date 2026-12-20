@@ -75,6 +75,12 @@ for(let [id,[p]] of Object.entries(geo.M)){
  let sub=+id.slice(-3);if([792,794,797,798,779,780,783,801,803,785,787,771,775,776,777,765,766,791,790,784].includes(sub))continue;
  let g=group(id,0,0,0,9999,y>0?-1:1);poly(g,p,6.6,'#ccc6b7');poly(g,p,.25,'#83796d',6.6)}
 function block(id,h,from,to=9999){let p=geo.M['way/838662'+id][0],g=group('OSM '+id,0,0,from,to,p[0][1]>0?-1:1);poly(g,p,h,'#c9bdab');poly(g,p,.2,'#76695b',h);return g}
+// Kopparslagaren 5–7 · ljus tvåvånings gatufasad med butiksvåning och takkupor.
+let koppar=house('5–7 · D · fasadtolkning',7,66,-1,8.2,10.4,'#e3ddd0',0,9999,4);
+for(let x of [-24,-12,0,12,24]){
+ box(koppar,x,9.55,5.55,2.7,1.35,1.2,'#e3ddd0');
+ opening(koppar,x,9.63,6.17,1.55,.91,'#ded7c7','#38494b',2);
+}
 // Blåmesen · Lefwanderska gården låg vid Skaragatan 8–10.
 const lefwanders=group('Lefwanderska gården · Carlotta Fo 1988/1003 · ungefärlig placering',38,14,1913,1981,1);
 lefwanders.rotation.y=Math.PI;
@@ -153,8 +159,8 @@ house('1 · D · hus efter branden',-68,-27.9,-1,7.5,9,'#ddd8ca',1851,1900,1)\nh
 house('3 · D · hus från 1851',-27.9,-7.8,-1,7.4,10,'#ddd6c6',1851,1900,1)\nhouse('3 · C · träarkitektur ca 1900',-27.9,-7.8,-1,7.8,10,'#e1ddcf',1900,9999,6)
 house('19 · C · Snickaren',214,240,-1,10.3,11,'#d8cfbd',1956,9999,19,9.4)
 house('23–25 · C · Snickaren',240,281,-1,10.6,12,'#d8cfbd',1960,9999,23,9.9)
-let laken=house('24–26 · D · äldre hörnhus',324,338,1,9.2,10,'#ded8c5',1918,9999,4,9.6)\nfor(let x of [-3.8,0,3.8]){box(laken,x,10.9,5.35,1.4,1.55,1.15,'#ded8c5');opening(laken,x,11.05,5.96,.82,.95,'#d1c8b7','#39494c',2)}
-house('14–18 · C/D · flerbostadshus',119,163,1,10.2,9,'#d7cdbb',1950,9999,19)
+let laken=house('26 · D · revs 1973',324,338,1,9.2,10,'#ded8c5',1918,1973,4,9.6)\nfor(let x of [-3.8,0,3.8]){box(laken,x,10.9,5.35,1.4,1.55,1.15,'#ded8c5');opening(laken,x,11.05,5.96,.82,.95,'#d1c8b7','#39494c',2)}
+house('14–18 · C/D · flerbostadshus',119,163,1,10.2,9,'#d7cdbb',1950,1969,19)
 for(let [n,p] of Object.entries(geo.B)){
  let a=p[0];if(!/^(Abborren|Braxen|Snickaren|Målaren|Laken)/.test(n))continue;
  let L=new T.BufferGeometry().setFromPoints(a.map(([x,v])=>new T.Vector3(x,.23,-v)));scene.add(new T.LineLoop(L,new T.LineBasicMaterial({color:0x907b5b})))}
@@ -218,7 +224,7 @@ poly(east,[[99,11],[115,11],[115,22],[99,22]],5,'#c7bcac')
 const stories=[
 ['Guldsmeden','Guldsmeden omfattar Skaragatan 1–3. Nr 1 återuppfördes efter branden 1849 och stod klart 1851. Matsalar annonserades 1907; Vera-Magasinet öppnade 1922 och Svea-Magasinet 1941. På platsen för nr 3 hade handskmakaren E. J. von Mehlen verksamhet före branden. I huset från 1851 fanns två affärslokaler mot Skaragatan, bostad ovanför och bageri mot Östergatan. Lindköpings Kontanthandel flyttade dit 1906 och Signe Hansens butik öppnade 1913. Kafé Linnéa fanns där 1936. Hildur Gustavsson tog över bageriet samma år och kallade det Gamla Stadens Hembageri. Signe Hansens butik upphörde 1963; bageriet blev kvar som husets sista verksamhet till 2019.','Häftet s. 7–9, 11–16'],
 ['Bofinken','Kvarteret Bofinken omfattar Skaragatan 2–6. Häftets nutidsbild visar ett sammanhängande tvåvånings affärshus med hörnfasad. Skaragatan 4 uppges vara uppfört 1929. Carlotta belägger bageri i Bagerigården, Bofinken 7.','Carlotta · Carl Rickard Georg Westerståhl; häftet s. 5, 7–8'],
-['Kopparslagaren','Kopparslagaren omfattar Skaragatan 5–7. Häftets nutidsbild visar ett äldre tvåvåningshus med lång gatufasad. I den historiska gatubilden syns kvarterets hus bakom markiser och skyltar. Texten nämner Rodin & Sundbecks järnhandel vid nr 5.','Häftet s. 5, 12–13'],
+['Kopparslagaren','Kopparslagaren omfattar Skaragatan 5–7. Häftets nutidsbild visar en lång, ljus tvåvåningsfasad med lutande tegeltak, flera takkupor och en bredare modern butiksbottenvåning. Vid nr 5 låg Rodin & Sundbecks järnhandel. Den visade fasadens detaljer har tolkats från översiktsfotot.','Häftet s. 5, 12–13 · fasadtolkning'],
 ['Blåmesen','Blåmesen omfattar Skaragatan 8–10. Carlotta placerar Lefwanderska gården här och daterar ett foto till 1914. Nicolai Gille har även bilder från 1913, 1940 och 1970-talet; en av 1970-talsbilderna visar gården och en frisör. Det nya stadshuset byggdes på gårdens tomt och invigdes 1981. Häftets nutidsbild visar stadshuset som ett stort tegelhus med tre våningar, ett högt fönsterband och långa gatufasader.','Carlotta Fo 1988/1003 · 1914; Nicolai Gille Blåmesen F001, F002, F009; Stadshuset invigt 1981; häftet s. 5'],
 ['Målaren','Målaren omfattar Skaragatan 9–17. Häftets nutidsbild visar ett sammanhängande bostadshus. Vid nr 9 fanns bland annat möbleringsaffär, radio- och TV-butik och senare restaurang.','Häftet s. 5, 8–9'],
 ['Abborren','Abborren omfattar Skaragatan 12–18. Häftets nutidsbild visar ett flerbostadshus i tre våningar med enkel, sammanhängande fasad. Texten nämner verkstadsverksamhet i området under 1950-talet, men placerar den inte säkert i ett enskilt hus.','Häftet s. 5, 14'],
