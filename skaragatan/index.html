@@ -72,16 +72,32 @@ for(let [n,[p,h]] of Object.entries(geo.B)){
 for(let [id,[p]] of Object.entries(geo.M)){
  let xx=p.map(v=>v[0]),yy=p.map(v=>v[1]),x=(Math.min(...xx)+Math.max(...xx))/2,y=(Math.min(...yy)+Math.max(...yy))/2;
  if(x< -72||x>350||x>0&&x<70||y>69||y< -148)continue;
- let sub=+id.slice(-3);if([792,794,779,780,783,801,803,785,787,771,775,776,777,765,766,791,790,784].includes(sub))continue;
+ let sub=+id.slice(-3);if([792,794,797,798,779,780,783,801,803,785,787,771,775,776,777,765,766,791,790,784].includes(sub))continue;
  let g=group(id,0,0,0,9999,y>0?-1:1);poly(g,p,6.6,'#ccc6b7');poly(g,p,.25,'#83796d',6.6)}
 function block(id,h,from,to=9999){let p=geo.M['way/838662'+id][0],g=group('OSM '+id,0,0,from,to,p[0][1]>0?-1:1);poly(g,p,h,'#c9bdab');poly(g,p,.2,'#76695b',h);return g}
-// Före kontorshuset låg Lefwanderska gården i Blåmesen. Fotot är daterat 1914.
-const lefwanders=group('Lefwanderska gården · Carlotta Fo 1988/1003',70,0,1914,1969,1);
-box(lefwanders,0,3.2,0,24,6.4,15,'#d7c6a9');
-roof(lefwanders,24,6.4,15,'#744a38',2);
-for(let x of [-9,-3,3,9])opening(lefwanders,x,4.2,7.56,2,2.1,'#e1d4b8','#4b4d48',2);
-box(lefwanders,-12,1.8,7.8,5,.22,.35,'#594a3e');
-tag(lefwanders,0,9,7,'Lefwanderska gården · foto 1914');
+// Blåmesen · Lefwanderska gården låg vid Skaragatan 8–10.
+const lefwanders=group('Lefwanderska gården · Carlotta Fo 1988/1003 · ungefärlig placering',38,14,1913,1979,1);
+lefwanders.rotation.y=Math.PI;
+box(lefwanders,0,4.1,0,32,8.2,11,'#d7c7aa');
+roof(lefwanders,32,8.2,11,'#6d5142',2.2);
+for(let x of [-12,-8,-4,0,4,8,12])opening(lefwanders,x,6.1,5.62,2.25,2.15,'#e3dac6','#46504c',2);
+for(let x of [-10,-5,0,5,10]){box(lefwanders,x,1.8,5.78,3.7,3.5,.3,'#705a49');box(lefwanders,x,1.95,5.98,2.9,2.6,.12,'#46585a');box(lefwanders,x,3.55,6.06,3.1,.22,.1,'#d5c7aa')}
+for(let x of [-15.5,15.5])box(lefwanders,x,2.9,-5,5.2,5.8,20,'#c9b99d');
+box(lefwanders,0,2.8,-14,31,5.6,5,'#cbbda3');
+tag(lefwanders,0,11,5.4,'Lefwanderska gården · ca 1913–1970-tal');
+// Stadshusets nuvarande tegelvolym, fototolkad från häftets översikt.
+const blaamesen=group('Blåmesen 8–10 · stadshus · fasadtolkning',38,23,1980,9999,1);
+blaamesen.rotation.y=Math.PI;
+box(blaamesen,0,7,0,58,14,31,'#985d47');
+box(blaamesen,0,14.12,0,58.4,.28,31.4,'#4b403a');
+for(let x=-26;x<=26;x+=4.75){
+ opening(blaamesen,x,11.85,15.62,3.45,1.65,'#a9775e','#33484b',2);
+ opening(blaamesen,x,7.7,15.62,2.7,2.35,'#aa785f','#34494d',2);
+ if(Math.abs(x)>2)opening(blaamesen,x,2.7,15.62,3.15,3.1,'#ac8069','#33494d',2);
+}
+box(blaamesen,0,1.5,15.72,3.6,2.8,.24,'#c9b292');
+opening(blaamesen,0,2.4,15.91,2.2,3.1,'#c5b194','#34494d',2);
+tag(blaamesen,0,16.3,15.4,'Blåmesen 8–10 · stadshus');
 for(let id of [775,776,777])block(id,11,1969)
 block(771,11,1962);block(790,12,1962);block(791,11,0);block(766,5,1973);block(784,9,0);
 for(let id of [780,783,801,803]){let p=geo.M['way/838662'+id][0],g=group('Gårdsdel • D',0,0,0,9999,p[0][1]>0?-1:1);let cut=18.9;
@@ -129,16 +145,16 @@ for(let j=0;j<3;j++){box(g,-w/2-.04,h*.71,(j-1)*3,.18,2,1.55,trim);box(g,-w/2-.1
 roof(g,w,h+.14,d,style==6?'#685344':style==23?'#594c44':tile,style==8?1.45:2.05)
 if(style==4)for(let f of [-.25,.25]){let m=obj(g,new T.CylinderGeometry(.66,.66,1.35,24),tile);m.rotation.x=Math.PI/2;m.position.set(w*f,h+.62,z-1.6);let u=obj(g,new T.CircleGeometry(.49,24),glass);u.position.set(w*f,h+.62,z-.91)}
 if(n)tag(g,0,h+3,z,n);return g}
-house('2 · D',-68,-47,1,7.2,9,'#916354',0,9999,2)
-house('4 · C',-47,-26.8,1,8.65,10.38,'#e5c27d',1929,9999,4)
-house('6 · C',-26.8,-7.5,1,8.65,10.38,'#e2dbce',1929,9999,6)
+house('2 · C · fasadtolkning',-68,-47,1,8.3,9,'#a8664d',1929,9999,4)
+house('4 · C',-47,-26.8,1,8.5,10.38,'#a8664d',1929,9999,4)
+house('6 · C',-26.8,-7.5,1,8.5,10.38,'#a8664d',1929,9999,4)
 house('Bofinken · D',-47,-7.5,1,6.45,9,'#c7b59c',1900,1929,1)
-house('1 · D',-68,-27.9,-1,8.1,9,'#dedad0',0,9999,1)
-house('3 · D',-27.9,-7.8,-1,7.4,10,'#e1ddcf',0,9999,1)
-house('19 · C',214,240,-1,10.3,11,'#c9a265',1956,9999,19,9.4)
-house('23–25 · C',240,281,-1,10.6,12,'#e6b29a',1960,9999,23,9.9)
-house('26 · D',324,338,1,6.4,10,'#d7c6a9',1918,1973,1,9.6)
-house('14–18 · D',119,163,1,4.6,9,'#ddd7c3',1950,1969,8)
+house('1 · D · hus efter branden',-68,-27.9,-1,7.5,9,'#ddd8ca',1851,1900,1)\nhouse('1 · C · ombyggt kring sekelskiftet',-68,-27.9,-1,8.2,9,'#e3dfd4',1900,9999,4)
+house('3 · D · hus från 1851',-27.9,-7.8,-1,7.4,10,'#ddd6c6',1851,1900,1)\nhouse('3 · C · träarkitektur ca 1900',-27.9,-7.8,-1,7.8,10,'#e1ddcf',1900,9999,6)
+house('19 · C · Snickaren',214,240,-1,10.3,11,'#d8cfbd',1956,9999,19,9.4)
+house('23–25 · C · Snickaren',240,281,-1,10.6,12,'#d8cfbd',1960,9999,23,9.9)
+let laken=house('24–26 · D · äldre hörnhus',324,338,1,9.2,10,'#ded8c5',1918,9999,4,9.6)\nfor(let x of [-3.8,0,3.8]){box(laken,x,10.9,5.35,1.4,1.55,1.15,'#ded8c5');opening(laken,x,11.05,5.96,.82,.95,'#d1c8b7','#39494c',2)}
+house('14–18 · C/D · flerbostadshus',119,163,1,10.2,9,'#d7cdbb',1950,9999,19)
 for(let [n,p] of Object.entries(geo.B)){
  let a=p[0];if(!/^(Abborren|Braxen|Snickaren|Målaren|Laken)/.test(n))continue;
  let L=new T.BufferGeometry().setFromPoints(a.map(([x,v])=>new T.Vector3(x,.23,-v)));scene.add(new T.LineLoop(L,new T.LineBasicMaterial({color:0x907b5b})))}
