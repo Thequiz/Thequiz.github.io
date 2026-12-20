@@ -13,10 +13,10 @@
 @media(pointer:coarse){body.walk9 #move9{display:flex;position:fixed;right:9px;bottom:24vh;z-index:4;gap:6px}#move9 button{touch-action:none}}
 @media(max-width:850px){#tools{top:138px}header strong{display:none}header{gap:4px}#tools button#view9,#tools button#read9{font-size:11px}.panel{top:88px}#greet9{font-size:15px;width:190px}}
 </style>
-<button id="greet9" hidden>Välkommen till mitt hus!<span>Elias Theodor Bohlin · Läs mer</span></button>
+<button id="greet9" hidden>Välkommen till Målaren!<span>Elias Theodor Bohlin · Läs mer</span></button>
 <div id="move9"><button data-code="KeyW">Framåt</button><button data-code="KeyS">Bakåt</button></div>
 <dialog id="history9"><form method="dialog" style="float:right"><button>Stäng ×</button></form>
-<small>Målaren 1 · Skaragatan 9</small><h2>Elias Theodor Bohlin</h2>
+<small>Kvarteret Målaren · Skaragatan 9</small><h2>Elias Theodor Bohlin</h2><p>Jag är din guide till kvarteret Målaren, oavsett vilket år du besöker. Här berättar jag om min tid på Skaragatan 9.</p>
 <p>”Välkommen till Skaragatan nio i Lidköping! Jag heter Elias Theodor Bohlin. Här på gården hade jag mitt charkuteri.”</p>
 <button id="voice9">Lyssna på hälsningen</button>
 <p><em>Hälsningen är dramatiserad. Gestaltningen bygger på porträttet vid Bohlins biografi i häftet, P043. Rösten är syntetisk.</em></p>
@@ -551,7 +551,7 @@ function visit9(y){
  stop();frame(2);walk=true;cut=false;target.set(85.45,1.72,-2.62);pitch=.07;yaw=-.28
  document.querySelector('.panel').open=false;time(y)
 }
-$('nine').onclick=()=>visit9(1913)
+$('nine').onclick=()=>visit9(now)
 $('view9').onclick=()=>{stop();frame(2);time(Math.floor(now));document.querySelector('.panel').open=false}
 function show9(){document.body.classList.toggle("walk9",walk);if(camera.fov!==(walk?63:42)){camera.fov=walk?63:42;camera.updateProjectionMatrix()}
  const end=+$('demo').value
@@ -561,10 +561,10 @@ function show9(){document.body.classList.toggle("walk9",walk);if(camera.fov!==(w
   bohlinHouse.scale.y=lift
   seasons.forEach((g,i)=>g.visible=i===(now<1930?0:now<1964?1:2))
  }
- host.visible=walk&&now>=1900&&now<1921&&camera.position.z>host.position.z&&camera.position.distanceTo(host.position)<32
+ host.visible=true
  host.rotation.y=Math.atan2(camera.position.x-host.position.x,camera.position.z-host.position.z)
  const loc=host.position.clone().add(new T.Vector3(0,2.1,0)).project(camera)
- greet.hidden=!(host.visible&&Math.abs(loc.x)<.84&&loc.z<1&&loc.z>0&&Math.abs(loc.y)<.8)
+ greet.hidden=!(walk&&camera.position.distanceTo(host.position)<32&&Math.abs(loc.x)<.84&&loc.z<1&&loc.z>0&&Math.abs(loc.y)<.8)
  if(!greet.hidden){greet.style.left=clamp(innerWidth*(1+loc.x)/2,118,innerWidth-118)+'px';greet.style.top=Math.max(121,innerHeight*(1-loc.y)/2)+'px'}
 }
 for(let b of document.querySelectorAll('#move9 button')){
