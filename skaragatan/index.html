@@ -4,6 +4,27 @@
 @media(max-width:850px){header{flex-wrap:wrap;gap:5px;padding:6px}header small,.help{display:none}header strong{width:100%;font-size:19px}button,select{padding:7px 6px;font-size:12px}.panel{top:94px;padding:8px;width:210px}.panel p{font-size:11px}#tools{top:95px;right:6px}footer{grid-template-columns:58px 1fr;padding:9px;gap:4px;bottom:6px}#year{font-size:28px}#ticks button{font-size:10px;padding:2px}#event{font-size:11px}#play{font-size:10px}#labels span{font-size:10px}}@media(max-height:550px){.panel,.help{display:none}footer{padding:6px;bottom:3px}#event{display:none}#play{position:absolute;right:4px;bottom:65px}#tools{top:85px}}
 #ticks{position:relative;height:25px;margin:0 8px}#ticks button{position:absolute;transform:translateX(-50%);padding:3px 4px}#ticks button:first-child{transform:translateX(-20%)}#ticks button:last-child{transform:translateX(-80%)}@media(max-width:1100px){#ticks button:nth-child(5){display:none}}@media(max-width:750px){#ticks button:nth-child(5),#ticks button:nth-child(6){display:none}}@media(max-width:480px){#ticks button:nth-child(4){display:none}}.help{pointer-events:none;animation:fade 1s 9s both}@keyframes fade{to{opacity:0}}#case9{margin:8px 0;font-size:12px}#case9 button,#demo{padding:4px 6px;font-size:12px;margin:2px}#pictures img{width:100%;max-height:47vh;object-fit:contain}#pictures figure{margin:10px 0}#pictures figcaption{font-size:13px}.panel{max-height:calc(100vh - 245px);overflow:auto}@media(max-width:850px){header strong{width:auto}header{font-size:11px}header button,header select{font-size:11px;padding:5px}.panel{top:80px}}</style>
 <body><style>
+#ernstHello{position:fixed;z-index:4;transform:translate(-50%,-100%);background:#493124;color:#fff4db;border:1px solid #fff9;width:224px;box-shadow:0 6px 23px #122a2744;font:17px Georgia}
+#ernstHello span{display:block;font:12px system-ui;margin-top:5px;color:#ffdd9c}
+#ernstStory{background:#fffcf3;color:#193e38;max-width:min(580px,93vw);max-height:84dvh;overflow:auto;line-height:1.55;padding:26px}
+#ernstStory h2{font:normal 30px Georgia;margin:13px 0}#ernstStory h3{margin:18px 0 3px}#ernstStory p{margin:6px 0 12px}
+#ernstStory a{color:#175649;text-decoration:underline}#ernstStory details{margin:16px 0}#ernstStory summary{cursor:pointer;font-weight:bold}
+@media(max-width:1100px){header small{display:none}header{flex-wrap:wrap;gap:5px}}
+</style>
+<button id="ernstHello" hidden>Välkommen till Blåmesen!<span>Ernst Lefwander · Läs mer</span></button>
+<dialog id="ernstStory" aria-labelledby="ernstTitle"><form method="dialog" style="float:right"><button>Stäng ×</button></form>
+<small>Blåmesen · Skaragatan 8–10</small><h2 id="ernstTitle">Ernst Lefwander</h2>
+<p id="ernstWords">Välkommen till Lefwanderska gården! Jag heter Ernst Lefwander. Titta på skyltfönstren. På den ena sidan om dörren står det fodervaror och på den andra kolonialvaror.</p>
+<button id="ernstVoice">Lyssna på hälsningen</button>
+<p><em>Ernst är kvarterets guide under alla år. Hälsningen är dramatiserad och rösten syntetisk.</em></p>
+<h3>Utanför affären 1913</h3>
+<p>På <a target="_blank" rel="noopener" href="https://www.nicolaigille.se/2020/05/29/lidkoping-gamla-staden-kvarteret-blamesen/">Nicolai Gilles fotografi F001</a> står två män och två barn vid ingången. En cykel lutar mot fasaden. Namnet Ernst Lefwander återkommer på den långa skylten, på fönstren och över dörren. Bakom rutorna syns flaskor och förpackningar.</p>
+<h3>Från handel till damfrisering</h3>
+<p>En <a target="_blank" rel="noopener" href="https://www.nicolaigille.se/2020/05/29/lidkoping-gamla-staden-kvarteret-blamesen-2/">gatuvy från 1940</a> nämner Lefwanders damfrisering. På <a target="_blank" rel="noopener" href="https://www.nicolaigille.se/2020/05/29/lidkoping-gamla-staden-kvarteret-blamesen-8/">1970-talet</a> fotograferades gården och en frisör vid hörnet mot Hagagatan. Om frisören använde samma lokal som affären är okänt.</p>
+<h3>Platsen i dag</h3>
+<p>Gården är borta. I kvarteret ligger nu Lidköpings stadshus med kommunens <a href="https://lidkoping.se/kommun-och-politik/kontaktcenter/" rel="noopener" target="_blank">kontaktcenter</a> på Skaragatan 8.</p>
+<details><summary>Vad är en tolkning?</summary><p>Fotot visar butikens namn men anger inte vem som är vem i dörren. Guidens ansikte, ålder, kläder och paket är en konstnärlig tolkning. Häftets kvartersöversikt visar stadshuset. Gårdens mått, färger, entréläge och skyltens storlek har uppskattats. År 1913 är ett fotoår. Modellen anger inget säkert byggår eller rivningsår.</p></details>
+<p>Besök samma plats under olika år</p><div id="ernstYears"></div></dialog><style>
 #greet9{position:fixed;z-index:4;transform:translate(-50%,-100%);background:#173e37;color:#fff4db;border:1px solid #fff9;width:220px;box-shadow:0 6px 23px #122a2744;font:17px Georgia}
 #greet9 span{display:block;font:12px system-ui;margin-top:5px;color:#f8d697}
 #history9{background:#fffcf3;color:#193e38;max-width:min(580px,93vw);max-height:84dvh;overflow:auto;line-height:1.55;padding:26px}
@@ -34,7 +55,7 @@
 <li>Porträttet visar huvud och överkropp. Färger, kroppslängd, gest och klädsel nedanför bilden är återskapade.</li>
 </ul></details>
 <p>Adressmenyn visar ungefärliga lägen för 29 kartadresser. Flera delar byggnad. Övriga kvarter har förenklade fasader och ofullständiga tidslager.</p><p>Underlag: <i>Kvarteret Målaren</i> (2020), kvartersöversikten (2019) och projektets fastighetsregister. Modellens olika tidslager går att jämföra här.</p>
-<div id="epochs9"></div></dialog><header><strong>Skaragatan</strong><small>Lidköping · Genom tiderna</small><select id="area" aria-label="Välj etapp"><option>1 · Torget</option><option>2 · Blåmesen</option><option>3 · Målaren / Abborren</option><option>4 · Snickaren</option><option>Hela gatan</option></select><button id="bird">Översikt</button><button id="walk">Gatunivå</button><button id="nine">Möt Elias</button><button id="info">Källor</button></header>
+<div id="epochs9"></div></dialog><header><strong>Skaragatan</strong><small>Lidköping · Genom tiderna</small><select id="area" aria-label="Välj etapp"><option>1 · Torget</option><option>2 · Blåmesen</option><option>3 · Målaren / Abborren</option><option>4 · Snickaren</option><option>Hela gatan</option></select><button id="bird">Översikt</button><button id="walk">Gatunivå</button><button id="nine">Möt Elias</button><button id="meetErnst">Möt Ernst</button><button id="info">Källor</button></header>
 <div id="labels"></div><details class="panel" open><summary id="focusName">Bofinken · 4 och 6</summary><p id="facts"></p><div id="pin"></div><div id="case9"><label>Rivning enligt K38 <select id="demo"><option value="1976">1976</option><option value="1978" selected>1978</option></select></label><div id="jumps"></div></div><button id="hide">Visa båda sidor</button><label style="display:block;margin-top:8px;font-size:12px">Res modellen från kartan<input id="rise" type="range" min="0" max="1" value="1" step=".01"></label><label><input id="osm" style="width:auto;height:auto" type="checkbox"> Nutida konturer · OSM</label></details>
 <div id="tools"><select id="address9" aria-label="Besök adress" style="width:82px"><option value="">Adress</option></select><button id="read9">Elias</button><button id="view9">Hus 9</button><button id="plus" title="Närmare">+</button><button id="minus" title="Längre bort">−</button><button id="reset" title="Återställ vyn">⌂</button></div>
 <div class="help">Dra för att vrida · Högerdra för att flytta · Rulla för zoom · WASD för promenad</div>
@@ -356,12 +377,13 @@ function representative(i,x,z){
  const badge=obj(g,new T.SphereGeometry(.12,10,8),'#f4d36a');badge.position.set(.33,1.28,.34);
  scene.add(g);reps.push(g);tag(g,0,2.85,0,stories[i][0]+' · klicka')
 }
-[[-35,13],[-15,13],[25,13],[55,13],[95,13],[145,13],[225,13],[260,13],[330,13]].forEach((p,i)=>i!==4&&representative(i,p[0],p[1]));
+[[-35,13],[-15,13],[25,13],[55,13],[95,13],[145,13],[225,13],[260,13],[330,13]].forEach((p,i)=>i!==3&&i!==4&&representative(i,p[0],p[1]));
 let ray=new T.Raycaster(),pointer=new T.Vector2(),downPoint=null;
 canvas.addEventListener('pointerdown',e=>{downPoint=[e.clientX,e.clientY]});
 canvas.addEventListener('pointerup',e=>{
  if(!downPoint||Math.hypot(e.clientX-downPoint[0],e.clientY-downPoint[1])>5){downPoint=null;return}
  downPoint=null;pointer.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(pointer,camera);
+ if(ernstFigure.visible&&ray.intersectObject(ernstFigure).length){tellErnst();return}
  if(host.visible&&person.visible&&ray.intersectObject(person).length){tell9();return}
  let hit=ray.intersectObjects(reps,true)[0];if(!hit)return;
  let g=hit.object;while(g&&!Number.isInteger(g.userData.story))g=g.parent;if(!g)return;
@@ -400,6 +422,7 @@ let y=Math.floor(now);$('year').textContent=y;$('time').value=now;
 let f=info[area];$('focusName').textContent=f[0];$('facts').textContent=area===0&&y<1929?(y<1900?'För 1850 saknas säkra fasader. Grå stödvolymer är odaterade.':'Äldre kvartersbild tolkad från tidiga fotografier. Exakta husgränser saknas.'):f[1];$('pin').textContent=f[2];
 $('event').textContent=y<1854?'1850 · Kartstöd. Tom yta betyder att uppgifter saknas.':y<1900?'1851 · Huset vid Skaragatan 3 stod klart efter branden 1849. Två affärslokaler låg mot Skaragatan, bageriet mot Östergatan.':y<1906?'1904 · Lindköpings Kontanthandel startar i Gamla staden.':y<1907?'1906 · Lindköpings Kontanthandel flyttar till Skaragatan 3.':y<1913?'1907 · Matsalar vid hörnet Gamla Stadens torg 5 och Skaragatan 1.':y<1922?'1913 · Signe Hansens butik öppnar vid Skaragatan 3.':y<1929?'1922 · Vera-Magasinet öppnar vid nr 1.':y<1936?'1929 · Nr 4 uppges vara byggt detta år.':y<1941?'1936 · Hildur Gustavsson tar över bageriet och kallar det Gamla Stadens Hembageri. Kafé Linnéa finns också vid nr 3.':y<1950?'1941 · Svea-Magasinet öppnar vid nr 1.':y<1956?'1950-tal · Verkstadsmotiv vid Abborren. Välj etapp 3.':y<1960?'1956 · Uppgivet byggår vid nr 19. Välj etapp 4.':y<1963?'1960 · Senare ombyggnader i kvarteren. Signe Hansens butik vid nr 3 upphör 1963.':y<1973?'1963 · Signe Hansens butik upphör. Bageriet vid nr 3 fortsätter.' :y<1981?'1973 · Det äldre huset vid nr 26 revs. Utbyggnaden är schematisk.':y<2019?'1981 · Det nya stadshuset invigs på Lefwanderska gårdens tomt.':y<2026?'2019 · Gamla Stadens Hembageri, husets sista verksamhet sedan 1851, upphör.':'Nutida fototolkning · Dra bakåt till butikernas år.';
 $('case9').hidden=area!==2;
+if(area===1){$('focusName').textContent='Blåmesen · Skaragatan 8–10';$('facts').textContent=y<1913?'Gårdens tidiga utseende är okänt. Möt Ernst eller välj 1913 för att se affären.':y<1981?'Lefwanderska gården. Fotot från 1913 visar Ernst Lefwanders affär. Senare bilder visar frisörverksamhet.':'Här ligger nu stadshuset. Ernst berättar om kvarterets tidigare affärsliv.';$('pin').textContent='Nicolai Gille · F001, F002, F009'}
 if(area===2){
 let end=+$('demo').value;
 $('focusName').textContent='Målaren · Skaragatan 9'
@@ -446,7 +469,7 @@ if(!dirty)return;dirty=false
 let vec=new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))
 if(walk){camera.position.copy(target);camera.lookAt(target.clone().sub(vec))}else{camera.position.copy(target).addScaledVector(vec,radius);camera.lookAt(target)}
 sun.target.position.copy(target);sun.position.copy(target).add(new T.Vector3(-54,88,68));sun.castShadow=walk||radius<235
-show9();renderer.render(scene,camera)
+camera.updateMatrixWorld();show9();updateErnst();renderer.render(scene,camera)
 let used=[]
 for(let {g,e,p} of labels){let b=g.localToWorld(p.clone()).project(camera),x=(b.x+1)*innerWidth/2,y=(1-b.y)*innerHeight/2
 let ok=g.visible&&b.z<1&&b.z>0&&x>30&&x<innerWidth-30&&y>95&&y<innerHeight-115&&(g===ground?(!walk&&radius>135):(walk||radius<=135))&&!used.some(([a,c])=>Math.abs(a-x)<88&&Math.abs(c-y)<29)
@@ -531,6 +554,7 @@ addresses9.forEach((x,i)=>{if(x!==null){let o=document.createElement('option');o
 $('address9').onchange=e=>{
  const n=+e.target.value;if(!n)return
  stop();frame(n<5?0:n<9?1:n<19?2:3);walk=true;cut=false
+ if(n===8||n===10){meetErnst(now);return}
  target.set(addresses9[n-1],1.72,n%2?4:-4);pitch=-.19;yaw=n%2?0:Math.PI
  document.querySelector('.panel').open=false;update();e.target.value=''
 }
@@ -553,6 +577,50 @@ function visit9(y){
 }
 $('nine').onclick=()=>visit9(now)
 $('view9').onclick=()=>{stop();frame(2);time(Math.floor(now));document.querySelector('.panel').open=false}
+const ernstHost=new T.Group(),ernstFigure=new T.Mesh(new T.PlaneGeometry(.89,1.78),new T.MeshBasicMaterial({transparent:true,alphaTest:.16,side:T.DoubleSide}))
+ernstHost.position.set(36.5,.16,7.36)
+ernstFigure.position.y=.89;ernstFigure.visible=false
+ernstHost.add(foot.clone(),ernstFigure);scene.add(ernstHost)
+const ernstStory=$('ernstStory'),ernstHello=$('ernstHello')
+fetch('models/ernst-lefwander.txt').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(src=>new T.TextureLoader().load(src.trim(),map=>{
+ map.colorSpace=T.SRGBColorSpace;ernstFigure.material.map=map;ernstFigure.material.needsUpdate=true;ernstFigure.visible=true;dirty=true
+})).catch(console.warn)
+function shopLettering(words,w,h,x,y,z,bg,fg){
+ const c=document.createElement('canvas');c.width=1024;c.height=144
+ const ctx=c.getContext('2d')
+ if(bg){ctx.fillStyle=bg;ctx.fillRect(0,0,1024,144)}
+ ctx.fillStyle=fg;ctx.font='bold 110px Georgia';ctx.textAlign='center';ctx.fillText(words,512,110,970)
+ const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+ const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true,alphaTest:.1}))
+ m.position.set(x,y,z);lettering.add(m)
+}
+const lettering=new T.Group();scene.add(lettering);lettering.position.copy(lefwanders.position);lettering.rotation.y=Math.PI
+shopLettering('ERNST LEFWANDER',7.31,.356,0,3.38,5.935,'#ede4cc','#312a22')
+shopLettering('Fodervaru-affär',2.24,.31,-1,2.14,5.751,null,'#fff5de')
+shopLettering('Kolonialvaru-affär',2.47,.31,3.8,2.14,5.751,null,'#fff5de')
+function meetErnst(year){
+ stop();frame(1);walk=true;cut=false;target.set(37.4,1.72,2.45);yaw=Math.PI-.18;pitch=.07
+ document.querySelector('.panel').open=false;time(year)
+}
+function tellErnst(){stop();if(!ernstStory.open)ernstStory.showModal()}
+$('meetErnst').onclick=()=>meetErnst(now)
+ernstHello.onclick=tellErnst
+$('ernstVoice').hidden=!window.speechSynthesis
+$('ernstVoice').onclick=()=>{
+ speechSynthesis.cancel();const say=new SpeechSynthesisUtterance($('ernstWords').textContent);say.lang='sv-SE';say.rate=.93;speechSynthesis.speak(say)
+}
+ernstStory.onclose=()=>window.speechSynthesis?.cancel()
+for(const y of [1913,1940,1975,2026]){
+ let btn=document.createElement('button');btn.textContent=y;btn.onclick=()=>{ernstStory.close();meetErnst(y);target.set(38,1.72,-4);yaw=Math.PI;pitch=-.15;dirty=true};$('ernstYears').append(btn)
+}
+function updateErnst(){
+ lettering.visible=lefwanders.visible&&Math.floor(now)===1913
+ lettering.scale.copy(lefwanders.scale)
+ ernstHost.rotation.y=Math.atan2(camera.position.x-ernstHost.position.x,camera.position.z-ernstHost.position.z)
+ const loc=ernstHost.position.clone().add(new T.Vector3(0,2.05,0)).project(camera)
+ ernstHello.hidden=!(walk&&camera.position.distanceTo(ernstHost.position)<26&&Math.abs(loc.x)<.84&&loc.z<1&&loc.z>0&&Math.abs(loc.y)<.8)
+ if(!ernstHello.hidden){ernstHello.style.left=clamp(innerWidth*(1+loc.x)/2,118,innerWidth-118)+'px';ernstHello.style.top=Math.max(121,innerHeight*(1-loc.y)/2)+'px'}
+}
 function show9(){document.body.classList.toggle("walk9",walk);if(camera.fov!==(walk?63:42)){camera.fov=walk?63:42;camera.updateProjectionMatrix()}
  const end=+$('demo').value
  if(seasons.length===3){
