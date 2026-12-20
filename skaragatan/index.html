@@ -227,6 +227,48 @@ for(let x of [-24,-12,0,12,24]){
  box(koppar,x,9.55,5.55,2.7,1.35,1.2,'#e3ddd0');
  opening(koppar,x,9.63,6.17,1.55,.91,'#ded7c7','#38494b',2);
 }
+// Träd tolkade från användarens kvartersfoton. Årtal och trädsorter visas bara där underlaget ger stöd.
+function branchMesh(g,a,b,r,color='#5a4434'){
+ const v=new T.Vector3(...a),w=new T.Vector3(...b),d=new T.Vector3().subVectors(w,v),m=obj(g,new T.CylinderGeometry(r*.55,r,d.length(),7),color);
+ m.position.copy(v).add(w).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return m
+}
+function leafMass(g,x,y,z,sx,sy,sz,color,count=14,seed=10){
+ const geo=new T.SphereGeometry(1,8,6),mesh=new T.InstancedMesh(geo,material(color),count),d=new T.Object3D();let a=seed;
+ const rand=()=>{a=(a*1664525+1013904223)>>>0;return a/4294967296};
+ for(let i=0;i<count;i++){const u=(rand()-.5)*2,v=(rand()-.5)*2,w=(rand()-.5)*2;d.position.set(x+u*sx*.52,y+v*sy*.48,z+w*sz*.52);d.scale.set(sx*(.25+rand()*.32),sy*(.2+rand()*.3),sz*(.25+rand()*.32));d.rotation.set(rand()*.7,rand()*6.28,rand()*.7);d.updateMatrix();mesh.setMatrixAt(i,d.matrix)}
+ mesh.castShadow=true;mesh.receiveShadow=true;g.add(mesh)
+}
+function makeTree(name,x,z,kind,scale=1){
+ const g=group(name,x,z,0,9999,0);g.userData.plantKind=kind;g.scale.set(scale,scale,scale);
+ if(kind==='willow'){
+  branchMesh(g,[0,0,0],[0,5.6,0],.28);
+  for(let i=0;i<18;i++){let a=i*2.399,r=.75+(i%4)*.24,top=4.5+(i%3)*.33;
+   let sx=Math.cos(a)*r,sz=Math.sin(a)*r,ex=Math.cos(a)*(r+1.15),ez=Math.sin(a)*(r+1.15);
+   branchMesh(g,[0,top-.5,0],[sx,top,sz],.075);branchMesh(g,[sx,top,sz],[ex,top-.4,ez],.045);
+   branchMesh(g,[ex,top-.4,ez],[ex*1.03,1.9+(i%4)*.24,ez*1.03],.018)
+  }
+  leafMass(g,0,5.05,0,3.8,2.4,3.8,'#536647',56,31);
+  for(let i=0;i<30;i++){let a=i*2.4,r=.7+(i%5)*.24,xx=Math.cos(a)*r,zz=Math.sin(a)*r;leafMass(g,xx,3.35-(i%4)*.16,zz,.5,1.55,.48,i%3?'#596e49':'#66794e',3,i+70)}
+ }else{
+  const bare=kind==='bare',height=bare?6.6:4.15;
+  branchMesh(g,[0,0,0],[0,height,0],bare?.18:.16);
+  if(bare){
+   for(let i=0;i<9;i++){let a=i*2.4,yy=3.0+(i%3)*.62,span=1.1+(i%4)*.5;let xx=Math.cos(a)*span,zz=Math.sin(a)*span;branchMesh(g,[0,yy,0],[xx,yy+1.35,zz],.075);branchMesh(g,[xx,yy+1.35,zz],[xx*1.65,yy+1.7,zz*1.65],.044)}
+  }else if(kind==='pollard'){
+   const crown=3.7;for(let i=0;i<9;i++){let a=i*2.4;branchMesh(g,[0,crown-.2,0],[Math.cos(a)*1.25,crown+.3,Math.sin(a)*1.25],.055)}
+   leafMass(g,0,4.35,0,2.25,1.75,2.2,'#53674b',30,x*13|0)
+  }else{
+   for(let i=0;i<7;i++){let a=i*2.4;branchMesh(g,[0,3.15,0],[Math.cos(a)*1.4,4.25,Math.sin(a)*1.4],.045)}
+   leafMass(g,0,4.45,0,3.1,2.8,3.0,'#556b4e',42,x*17|0);
+   leafMass(g,.8,4.65,.45,2.1,2.25,2.1,'#667750',22,x*19|0)
+  }
+ }
+ return g
+}
+const streetTrees=[-55,-44,-33,-22,-11].map((x,i)=>makeTree('Gatuträd · odaterad äldre gatubild · '+(i+1),x,9.45,'pollard',.92));
+const courtyardTree=makeTree('Lövfritt gårdsträd · Blåmesens gårdsfoto',39,25,'bare',1.08);
+const essoWillow=makeTree('Hängträd intill Esso · foto 1948',70,12,'willow',1.05);
+const townHallTrees=[makeTree('Träd vid stadshuset · fotoreferens 1980',69,12.5,'broad',1)];
 // Blåmesen · Lefwanderska gården, Skaragatan 8–10.
 // Fasaddetaljerna är en tydlig men försiktig rekonstruktionstolkning från 1913, 1940 och 1970-tal.
 // Källor: Carlotta Fo 1988/1003 (1914), Nicolai Gille Blåmesen F001, F002, F009.
@@ -749,13 +791,13 @@ function recordBlue(y){
  const booklet=['Skaragatan – En affärsgata då och nu, s. 9','']
  const town=['Tore Hartung · 1981','https://torehartung.se/lidkoping-under-100ar/1980-1989/']
  const modern=['Lidköpings kommun · Kontaktcenter','https://lidkoping.se/kommun-och-politik/kontaktcenter']
- if(y<1906)return ['Tidiga Blåmesen','Excelregistret placerar Skaragatan 8 och 10 i kvarteret Blåmesen, mellan Östergatan och Hagagatan. Foto och byggnadsgräns för det här året saknas; de äldre volymerna är därför en försiktig kvarterstolkning.',[['Fastighetsregistret · SKG-008 och SKG-010','']]]
+ if(y<1906)return ['Tidiga Blåmesen',y===1900?'Gårdsfotot från omkring 1900 visar ett stort lövfritt träd intill gårdsbyggnaderna. Trädets exakta art och läge är inte belagda; modellen placerar det som en gårdsmiljöstolkning.':'Excelregistret placerar Skaragatan 8 och 10 i kvarteret Blåmesen, mellan Östergatan och Hagagatan. Foto och byggnadsgräns för det här året saknas; de äldre volymerna är därför en försiktig kvarterstolkning.',[['Fastighetsregistret · SKG-008 och SKG-010','']]]
  if(y<1913)return ['1906 · Norlings möbelaffär','Häftet uppger att Carl Otto Norling öppnade möbelaffär i Blåmesen mitt emot Rohdin & Sundbecks. Exakt lokal och husnummer är inte fastställda, så affären är inte placerad på en bestämd fasad.',[booklet]]
  if(y===1913)return ['1913 · Ernst Lefwanders affär','Nicolai Gille F001 beskriver Ernst Lefwanders kolonialvaruhandel. Skylten i fotot anger fodervaror och kolonialvaror. Bildtexten anger inget husnummer; placeringen i modellen är en kvarterstolkning. Personerna vid dörren är inte identifierade i källan.',[f1]]
  if(y<1940)return ['1914 · Lefwanderska gården','Carlotta anger Skaragatan 8–10 och benämningen Carl Lefwanders gård. F001 från 1913 visar Ernst Lefwanders butik, men källorna fastställer inte släktskapet eller butikens exakta livslängd.',[museum,f1]]
  if(y===1940)return ['1940 · Damfrisering','F002 visar en östlig vy längs Skaragatan och nämner Lefwanders damfrisering. Arkivtextens vänsterangivelser motsäger varandra och lokalen har därför inte kunnat säkert placeras i en viss dörr.',[f2]]
  if(y<1948)return ['1941–1947 · Osäker mellanperiod','Det finns inte här en daterad fasadbild för varje år. Fasadens kontinuitet mellan 1940 och 1948 är en modellantagelse; verksamhet och skyltar visas bara när källorna stödjer dem.',[f2]]
- if(y<1955)return ['1948 · Esso vid hörnet','Fotona med 1948 i filnamnet visar Esso-macken bredvid ett äldre tvåvåningshus. Macken är modellerad på tomten intill husets sida, inte ute i gatan. Exakt tomtgräns och koppling till nr 8 eller 10 är inte fastställda.',[f9,f11]]
+ if(y<1955)return ['1948 · Esso vid hörnet','Fotona med 1948 i filnamnet visar Esso-macken bredvid ett äldre tvåvåningshus och ett hängande träd intill macken. Trädet är modellerat vid stationens sida. Macken och trädet hör till tomten bredvid huset, inte ute i gatan; exakt tomtgräns och koppling till nr 8 eller 10 är inte fastställda.',[f9,f11]]
  if(y<1970)return ['1955 · Västgötaboden','Det daterade fotot visar en tvåvånings träfasad med skylten Västgötaboden. På skyltfönstret syns även LOHA; en frisörtext är delvis oläslig och återges därför inte. Fotot bekräftar kvarterets uttryck men registerposten fastställer inte vilket av nr 8 eller 10 som syns.',[['Västgötaboden · foto 1955',''],f2]]
  if(y<1976)return ['1970-talet · Lefwanderska gården','Nicolai Gille F009 visar korsningen Hagagatan/Skaragatan, med Lefwanderska gården och frisör, fotograferad västerut. Fotot är daterat till årtiondet, inte ett exakt år. Fasad och placering i modellen är tolkade från vyn.',[f9,f11,f12]]
  if(y===1976)return ['1976 · Hedvalls flyttar från nr 8','Häftet återger en annons från 25 oktober 1976 där Hedvalls färghandel flyttar från nr 8 till nr 1 inför stadshusplanerna. Rivningsdatum och byggnadernas fullständiga utbredning är inte belagda.',[booklet,f9]]
@@ -785,6 +827,7 @@ let f=info[area];$('focusName').textContent=f[0];$('facts').textContent=area===0
 $('event').textContent=y<1854?'1850 · Kartstöd. Tom yta betyder att uppgifter saknas.':y<1900?'1851 · Huset vid Skaragatan 3 stod klart efter branden 1849. Två affärslokaler låg mot Skaragatan, bageriet mot Östergatan.':y<1906?'1904 · Lindköpings Kontanthandel startar i Gamla staden.':y<1907?'1906 · Lindköpings Kontanthandel flyttar till Skaragatan 3.':y<1913?'1907 · Matsalar vid hörnet Gamla Stadens torg 5 och Skaragatan 1.':y<1922?'1913 · Signe Hansens butik öppnar vid Skaragatan 3.':y<1929?'1922 · Vera-Magasinet öppnar vid nr 1.':y<1936?'1929 · Nr 4 uppges vara byggt detta år.':y<1941?'1936 · Hildur Gustavsson tar över bageriet och kallar det Gamla Stadens Hembageri. Kafé Linnéa finns också vid nr 3.':y<1950?'1941 · Svea-Magasinet öppnar vid nr 1.':y<1956?'1950-tal · Verkstadsmotiv vid Abborren. Välj etapp 3.':y<1960?'1956 · Uppgivet byggår vid nr 19. Välj etapp 4.':y<1963?'1960 · Senare ombyggnader i kvarteren. Signe Hansens butik vid nr 3 upphör 1963.':y<1973?'1963 · Signe Hansens butik upphör. Bageriet vid nr 3 fortsätter.' :y<1981?'1973 · Det äldre huset vid nr 26 revs. Utbyggnaden är schematisk.':y<2019?'1981 · Det nya stadshuset invigs på Lefwanderska gårdens tomt.':y<2026?'2019 · Gamla Stadens Hembageri hade upphört.':'Nutida fototolkning · Dra bakåt till butikernas år.';
 $('case9').hidden=area!==2;
 blueYear(y);goldYear(y)
+if(area===0&&y>=1900&&y<1948)$('facts').textContent='Ett foto utan säkert årtal visar en rad gatuträd på denna sida av Skaragatan. Modellen visar en möjlig äldre period, 1900–1947; exakt årtal, art och plantering är okända.'
 if(area===2){
 let end=+$('demo').value;
 $('focusName').textContent='Målaren · Skaragatan 9'
@@ -800,6 +843,10 @@ if(guildLayers.includes(g))val=y>=from&&y<to?1:0
 if(g===lefwanders)val=y>=1913&&y<1981?1:0
 if(g===vestgo)val=y===1955?1:0
 if(g===esso1948)val=y===1948?1:0
+if(g.userData.plantKind==='pollard')val=y>=1900&&y<1948?1:0
+if(g===courtyardTree)val=y===1900?1:0
+if(g===essoWillow)val=y===1948?1:0
+if(townHallTrees.includes(g))val=y>=1981?1:0
 if(g===blaamesen)val=y>=1981?1:0
 if(g===old9&&now<1900)val=0;if(g===orig9)val=now>=1900&&now<1930?1:0;
 if(g!==ground)val*=lift;if(guildLayers.includes(g)||g===lefwanders||g===blaamesen)g.scale.y=val;g.userData.goal=val;g.visible=(val>.001||g.scale.y>.002)&&!(side&&cut&&!walk&&side*Math.cos(yaw)>.25)}
