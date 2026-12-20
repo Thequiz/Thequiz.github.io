@@ -76,7 +76,7 @@ for(let [id,[p]] of Object.entries(geo.M)){
  let g=group(id,0,0,0,9999,y>0?-1:1);poly(g,p,6.6,'#ccc6b7');poly(g,p,.25,'#83796d',6.6)}
 function block(id,h,from,to=9999){let p=geo.M['way/838662'+id][0],g=group('OSM '+id,0,0,from,to,p[0][1]>0?-1:1);poly(g,p,h,'#c9bdab');poly(g,p,.2,'#76695b',h);return g}
 // Blåmesen · Lefwanderska gården låg vid Skaragatan 8–10.
-const lefwanders=group('Lefwanderska gården · Carlotta Fo 1988/1003 · ungefärlig placering',38,14,1913,1979,1);
+const lefwanders=group('Lefwanderska gården · Carlotta Fo 1988/1003 · ungefärlig placering',38,14,1913,1981,1);
 lefwanders.rotation.y=Math.PI;
 box(lefwanders,0,4.1,0,32,8.2,11,'#d7c7aa');
 roof(lefwanders,32,8.2,11,'#6d5142',2.2);
@@ -86,7 +86,7 @@ for(let x of [-15.5,15.5])box(lefwanders,x,2.9,-5,5.2,5.8,20,'#c9b99d');
 box(lefwanders,0,2.8,-14,31,5.6,5,'#cbbda3');
 tag(lefwanders,0,11,5.4,'Lefwanderska gården · ca 1913–1970-tal');
 // Stadshusets nuvarande tegelvolym, fototolkad från häftets översikt.
-const blaamesen=group('Blåmesen 8–10 · stadshus · fasadtolkning',38,23,1980,9999,1);
+const blaamesen=group('Blåmesen 8–10 · stadshus · fasadtolkning',38,23,1981,9999,1);
 blaamesen.rotation.y=Math.PI;
 box(blaamesen,0,7,0,58,14,31,'#985d47');
 box(blaamesen,0,14.12,0,58.4,.28,31.4,'#4b403a');
@@ -219,7 +219,7 @@ const stories=[
 ['Guldsmeden','Guldsmeden omfattar Skaragatan 1–3. Nr 1 återuppfördes efter branden 1849 och stod klart 1851. Matsalar annonserades 1907; Vera-Magasinet öppnade 1922 och Svea-Magasinet 1941. På platsen för nr 3 hade handskmakaren E. J. von Mehlen verksamhet före branden. I huset från 1851 fanns två affärslokaler mot Skaragatan, bostad ovanför och bageri mot Östergatan. Lindköpings Kontanthandel flyttade dit 1906 och Signe Hansens butik öppnade 1913. Kafé Linnéa fanns där 1936. Hildur Gustavsson tog över bageriet samma år och kallade det Gamla Stadens Hembageri. Signe Hansens butik upphörde 1963; bageriet blev kvar som husets sista verksamhet till 2019.','Häftet s. 7–9, 11–16'],
 ['Bofinken','Kvarteret Bofinken omfattar Skaragatan 2–6. Häftets nutidsbild visar ett sammanhängande tvåvånings affärshus med hörnfasad. Skaragatan 4 uppges vara uppfört 1929. Carlotta belägger bageri i Bagerigården, Bofinken 7.','Carlotta · Carl Rickard Georg Westerståhl; häftet s. 5, 7–8'],
 ['Kopparslagaren','Kopparslagaren omfattar Skaragatan 5–7. Häftets nutidsbild visar ett äldre tvåvåningshus med lång gatufasad. I den historiska gatubilden syns kvarterets hus bakom markiser och skyltar. Texten nämner Rodin & Sundbecks järnhandel vid nr 5.','Häftet s. 5, 12–13'],
-['Blåmesen','Blåmesen ligger vid Skaragatan 8–10. Carlotta har ett foto av Lefwanderska gården från 1914. Den äldre gårdsbebyggelsen ersattes senare av det större moderna kontorshuset som syns i häftets nutidsöversikt.','Carlotta Fo 1988/1003 · 1914; häftet s. 5'],
+['Blåmesen','Blåmesen omfattar Skaragatan 8–10. Carlotta placerar Lefwanderska gården här och daterar ett foto till 1914. Nicolai Gille har även bilder från 1913, 1940 och 1970-talet; en av 1970-talsbilderna visar gården och en frisör. Det nya stadshuset byggdes på gårdens tomt och invigdes 1981. Häftets nutidsbild visar stadshuset som ett stort tegelhus med tre våningar, ett högt fönsterband och långa gatufasader.','Carlotta Fo 1988/1003 · 1914; Nicolai Gille Blåmesen F001, F002, F009; Stadshuset invigt 1981; häftet s. 5'],
 ['Målaren','Målaren omfattar Skaragatan 9–17. Häftets nutidsbild visar ett sammanhängande bostadshus. Vid nr 9 fanns bland annat möbleringsaffär, radio- och TV-butik och senare restaurang.','Häftet s. 5, 8–9'],
 ['Abborren','Abborren omfattar Skaragatan 12–18. Häftets nutidsbild visar ett flerbostadshus i tre våningar med enkel, sammanhängande fasad. Texten nämner verkstadsverksamhet i området under 1950-talet, men placerar den inte säkert i ett enskilt hus.','Häftet s. 5, 14'],
 ['Snickaren','Snickaren omfattar Skaragatan 19–31. Häftets nutidsbild visar ett långt flerbostadshus med tre våningar, putsad fasad och återkommande balkonger. Bilden stöder kvarterets nutida volym, inte dess äldre fasad.','Häftet s. 5'],
@@ -253,7 +253,7 @@ $('storyClose').onclick=()=>$('story').close()
 
 flush()
 let target=new T.Vector3(-35,3.8,9),yaw=-2.82,pitch=.39,radius=44,walk=false,cut=true,area=0,now=2026,playing=false,drag={},oldDist=0,dirty=true,keys={},lift=1
-const stops=[1850,1900,1906,1907,1913,1922,1929,1936,1941,1950,1960,1963,1973,2019,2026],tick=$('ticks'),clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),ease=n=>{n=clamp(n,0,1);return n*n*(3-2*n)}
+const stops=[1850,1900,1906,1907,1913,1922,1929,1936,1941,1950,1960,1963,1973,1981,2019,2026],tick=$('ticks'),clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),ease=n=>{n=clamp(n,0,1);return n*n*(3-2*n)}
 const info=[
 ['Bofinken · Guldsmeden','Häftets nutidsbild visar Guldsmeden 1–3 och Bofinken 2–6 som tvåvånings affärshus med sammanhängande gatufasad. Skaragatans hörn vid nr 2–6 har tegeltonad fasad och skyltfönster. Nr 4 uppges vara uppfört 1929.','Häftet s. 5, 7–8 · fasadtolkning'],
 ['Kopparslagaren · Blåmesen','Häftets nutidsbild visar Kopparslagaren 5–7 med äldre tvåvånings gatuhus. Blåmesen 8–10 visas som ett större modernt kontorshus. Häftets historiska foto visar gatan mellan Guldsmeden, Kopparslagaren och Blåmesen.','Häftet s. 5, 13 · kvartersfasader'],
@@ -263,7 +263,7 @@ const info=[
 function update(){
 let y=Math.floor(now);$('year').textContent=y;$('time').value=now;
 let f=info[area];$('focusName').textContent=f[0];$('facts').textContent=area===0&&y<1929?(y<1900?'För 1850 saknas säkra fasader. Grå stödvolymer är odaterade.':'Äldre kvartersbild tolkad från tidiga fotografier. Exakta husgränser saknas.'):f[1];$('pin').textContent=f[2];
-$('event').textContent=y<1854?'1850 · Kartstöd. Tom yta betyder att uppgifter saknas.':y<1900?'1851 · Huset vid Skaragatan 3 stod klart efter branden 1849. Två affärslokaler låg mot Skaragatan, bageriet mot Östergatan.':y<1906?'1904 · Lindköpings Kontanthandel startar i Gamla staden.':y<1907?'1906 · Lindköpings Kontanthandel flyttar till Skaragatan 3.':y<1913?'1907 · Matsalar vid hörnet Gamla Stadens torg 5 och Skaragatan 1.':y<1922?'1913 · Signe Hansens butik öppnar vid Skaragatan 3.':y<1929?'1922 · Vera-Magasinet öppnar vid nr 1.':y<1936?'1929 · Nr 4 uppges vara byggt detta år.':y<1941?'1936 · Hildur Gustavsson tar över bageriet och kallar det Gamla Stadens Hembageri. Kafé Linnéa finns också vid nr 3.':y<1950?'1941 · Svea-Magasinet öppnar vid nr 1.':y<1956?'1950-tal · Verkstadsmotiv vid Abborren. Välj etapp 3.':y<1960?'1956 · Uppgivet byggår vid nr 19. Välj etapp 4.':y<1963?'1960 · Senare ombyggnader i kvarteren. Signe Hansens butik vid nr 3 upphör 1963.':y<1973?'1963 · Signe Hansens butik upphör. Bageriet vid nr 3 fortsätter.':y<2019?'1973 · Det äldre huset vid nr 26 revs. Utbyggnaden är schematisk.':y<2026?'2019 · Gamla Stadens Hembageri, husets sista verksamhet sedan 1851, upphör.':'Nutida fototolkning · Dra bakåt till butikernas år.';
+$('event').textContent=y<1854?'1850 · Kartstöd. Tom yta betyder att uppgifter saknas.':y<1900?'1851 · Huset vid Skaragatan 3 stod klart efter branden 1849. Två affärslokaler låg mot Skaragatan, bageriet mot Östergatan.':y<1906?'1904 · Lindköpings Kontanthandel startar i Gamla staden.':y<1907?'1906 · Lindköpings Kontanthandel flyttar till Skaragatan 3.':y<1913?'1907 · Matsalar vid hörnet Gamla Stadens torg 5 och Skaragatan 1.':y<1922?'1913 · Signe Hansens butik öppnar vid Skaragatan 3.':y<1929?'1922 · Vera-Magasinet öppnar vid nr 1.':y<1936?'1929 · Nr 4 uppges vara byggt detta år.':y<1941?'1936 · Hildur Gustavsson tar över bageriet och kallar det Gamla Stadens Hembageri. Kafé Linnéa finns också vid nr 3.':y<1950?'1941 · Svea-Magasinet öppnar vid nr 1.':y<1956?'1950-tal · Verkstadsmotiv vid Abborren. Välj etapp 3.':y<1960?'1956 · Uppgivet byggår vid nr 19. Välj etapp 4.':y<1963?'1960 · Senare ombyggnader i kvarteren. Signe Hansens butik vid nr 3 upphör 1963.':y<1973?'1963 · Signe Hansens butik upphör. Bageriet vid nr 3 fortsätter.' :y<1981?'1973 · Det äldre huset vid nr 26 revs. Utbyggnaden är schematisk.':y<2019?'1981 · Det nya stadshuset invigs på Lefwanderska gårdens tomt.':y<2026?'2019 · Gamla Stadens Hembageri, husets sista verksamhet sedan 1851, upphör.':'Nutida fototolkning · Dra bakåt till butikernas år.';
 $('case9').hidden=area!==2;
 if(area===2){
 let end=+$('demo').value;
@@ -318,7 +318,7 @@ let ok=g.visible&&b.z<1&&b.z>0&&x>30&&x<innerWidth-30&&y>95&&y<innerHeight-115&&
 e.hidden=!ok;if(ok){used.push([x,y]);e.style.left=x+'px';e.style.top=y+'px'}}
 }
 $('info').onclick=()=>{stop();$('notes').showModal()};$('close').onclick=()=>$('notes').close()
-let refs=[["Bofinken · 1925","https://www.nicolaigille.se/2021/09/28/bofinken-f005/"],["Bofinken · tidigt 1900-tal","https://www.nicolaigille.se/2021/09/28/bofinken-f004/"],["Skaragatan 4 · Mövik","https://movikfastigheter.se/fastighet/skaragatan-4/"],["Skaragatan 6 · Mövik","https://movikfastigheter.se/fastighet/skaragatan-6/"],["Abborren · 1950-tal","https://www.nicolaigille.se/2020/05/29/lidkoping-gamla-staden-kvarteret-abborren-9/"],["Skaragatan 19 · Senäte","https://senate.se/fastigheter/skaragatan-19/"],["Skaragatan 23–25 · Senäte","https://senate.se/bostader-lokaler/skaragatan-25-2/"],["Laken · historik","https://kv-laken.se/historia/"]]
+let refs=[["Bofinken · 1925","https://www.nicolaigille.se/2021/09/28/bofinken-f005/"],["Bofinken · tidigt 1900-tal","https://www.nicolaigille.se/2021/09/28/bofinken-f004/"],["Skaragatan 4 · Mövik","https://movikfastigheter.se/fastighet/skaragatan-4/"],["Skaragatan 6 · Mövik","https://movikfastigheter.se/fastighet/skaragatan-6/"],["Abborren · 1950-tal","https://www.nicolaigille.se/2020/05/29/lidkoping-gamla-staden-kvarteret-abborren-9/"],["Skaragatan 19 · Senäte","https://senate.se/fastigheter/skaragatan-19/"],["Skaragatan 23–25 · Senäte","https://senate.se/bostader-lokaler/skaragatan-25-2/"],["Laken · historik","https://kv-laken.se/historia/"],["Blåmesen · Carlotta Fo 1988/1003","https://samlingar.lidkoping.se/carlotta-vm/web/object/252508/REFERENCES/334"],["Blåmesen · fotoarkiv","https://www.nicolaigille.se/category/gator/page/12/"]]
 $('refs').innerHTML=refs.map(([text,url])=>'<p><a target="_blank" rel="noopener" href="'+url+'">'+text+' ↗</a></p>').join('')
 $('rise').oninput=e=>{lift=+e.target.value;update()};$('osm').onchange=e=>{scene.children.filter(g=>g.name==='OSM').forEach(g=>g.visible=e.target.checked);dirty=true}
 if(innerWidth<740)document.querySelector('.panel').open=false
