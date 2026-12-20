@@ -259,9 +259,9 @@ box(vestgo,-4.55,3.96,6.72,2.05,.73,.33,'#eee4d0');
 tag(vestgo,-4.55,3.96,6.91,'LOHA');
 box(vestgo,0,8.2,6.22,11.1,.28,.72,'#59483b');
 
-// Esso-stationen från 1948: fristående tak, smala pelare och bränslepumpar.
-// Hörnplaceringen följer fotot men läget och avståndet är uppskattade.
-const esso1948=group('Esso · hörnrekonstruktion från foto 1948',52,2,1948,1949,1);
+// Esso-stationen från 1948: tak, pelare och pumpar på tomten intill huset.
+// Fotot visar macken bredvid ett hus; sidoplaceringen följer bilden.
+const esso1948=group('Esso · intilliggande tomt vid huset · 1948',61,12,1948,1949,1);
 box(esso1948,0,.16,0,12.4,1.05,7.8,'#77736a');
 box(esso1948,0,4.2,0,11.8,.38,7.4,'#eee7d9');
 box(esso1948,0,4.48,0,12.2,.22,7.7,'#c43d2c');
@@ -722,7 +722,7 @@ function recordBlue(y){
  if(y<1940)return ['1914 · Lefwanderska gården','Carlotta anger Skaragatan 8–10 och benämningen Carl Lefwanders gård. F001 från 1913 visar Ernst Lefwanders butik, men källorna fastställer inte släktskapet eller butikens exakta livslängd.',[museum,f1]]
  if(y===1940)return ['1940 · Damfrisering','F002 visar en östlig vy längs Skaragatan och nämner Lefwanders damfrisering. Arkivtextens vänsterangivelser motsäger varandra och lokalen har därför inte kunnat säkert placeras i en viss dörr.',[f2]]
  if(y<1948)return ['1941–1947 · Osäker mellanperiod','Det finns inte här en daterad fasadbild för varje år. Fasadens kontinuitet mellan 1940 och 1948 är en modellantagelse; verksamhet och skyltar visas bara när källorna stödjer dem.',[f2]]
- if(y<1955)return ['1948 · Esso vid hörnet','Fotona med 1948 i filnamnet visar en Esso-mack vid hörnet och äldre tvåvåningsbebyggelse intill. Underlaget låser inte varje fasad till Skaragatan 8 eller 10. Mackens läge och husens detaljformer är därför tolkningar, inte uppmätta rekonstruktioner.',[f9,f11]]
+ if(y<1955)return ['1948 · Esso vid hörnet','Fotona med 1948 i filnamnet visar Esso-macken bredvid ett äldre tvåvåningshus. Macken är modellerad på tomten intill husets sida, inte ute i gatan. Exakt tomtgräns och koppling till nr 8 eller 10 är inte fastställda.',[f9,f11]]
  if(y<1970)return ['1955 · Västgötaboden','Det daterade fotot visar en tvåvånings träfasad med skylten Västgötaboden. På skyltfönstret syns även LOHA; en frisörtext är delvis oläslig och återges därför inte. Fotot bekräftar kvarterets uttryck men registerposten fastställer inte vilket av nr 8 eller 10 som syns.',[['Västgötaboden · foto 1955',''],f2]]
  if(y<1976)return ['1970-talet · Lefwanderska gården','Nicolai Gille F009 visar korsningen Hagagatan/Skaragatan, med Lefwanderska gården och frisör, fotograferad västerut. Fotot är daterat till årtiondet, inte ett exakt år. Fasad och placering i modellen är tolkade från vyn.',[f9,f11,f12]]
  if(y===1976)return ['1976 · Hedvalls flyttar från nr 8','Häftet återger en annons från 25 oktober 1976 där Hedvalls färghandel flyttar från nr 8 till nr 1 inför stadshusplanerna. Rivningsdatum och byggnadernas fullständiga utbredning är inte belagda.',[booklet,f9]]
