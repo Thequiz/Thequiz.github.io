@@ -68,7 +68,7 @@ box(ground,(a+b)/2,.08,s*7.26,b-a,.16,2.9,'#bcb6a6')
 for(let i=a;i<b-1;i+=1.2)box(ground,i+.59,.12,s*5.87,1.17,.23,.23,'#d0cbbe')}
 for(let [n,[p,h]] of Object.entries(geo.B)){
  if(/^(Bofinken|Guldsmeden|Snickaren|Abborren|Braxen|Laken|Målaren)/.test(n))continue;
- let g=group(n,0,0,0,9999,p[0][1]>0?-1:1);poly(g,p,h,'#c5bfac');poly(g,p,.23,'#746c61',h)}
+ let end=n==='Blåmesen_01'?1913:/^Blåmesen_(02|05)$/.test(n)?1981:9999;let g=group(n,0,0,end===9999?0:0,end,p[0][1]>0?-1:1);poly(g,p,h,'#c5bfac');poly(g,p,.23,'#746c61',h)}
 for(let [id,[p]] of Object.entries(geo.M)){
  let xx=p.map(v=>v[0]),yy=p.map(v=>v[1]),x=(Math.min(...xx)+Math.max(...xx))/2,y=(Math.min(...yy)+Math.max(...yy))/2;
  if(x< -72||x>350||x>0&&x<70||y>69||y< -148)continue;
@@ -84,8 +84,7 @@ for(let x of [-24,-12,0,12,24]){
 // Blåmesen · Lefwanderska gården, Skaragatan 8–10.
 // Fasaddetaljerna är en tydlig men försiktig rekonstruktionstolkning från 1913, 1940 och 1970-tal.
 // Källor: Carlotta Fo 1988/1003 (1914), Nicolai Gille Blåmesen F001, F002, F009.
-const lefwanders=group('Lefwanderska gården · Skaragatan 8–10 · källstödd fasadtolkning',38,14,1913,1981,1);
-lefwanders.rotation.y=Math.PI;
+const lefwanders=group('Lefwanderska gården · Skaragatan 8–10 · källstödd fasadtolkning',38,-14,1913,1981,1);
 box(lefwanders,0,4.1,0,32,8.2,11,'#d7c7aa');
 roof(lefwanders,32,8.2,11,'#6d5142',2.2);
 // Sockel, våningsband och takfot.
@@ -117,8 +116,7 @@ for(let x of [-15.5,15.5])box(lefwanders,x,2.9,-5,5.2,5.8,20,'#c9b99d');
 box(lefwanders,0,2.8,-14,31,5.6,5,'#cbbda3');
 tag(lefwanders,0,11,5.4,'Lefwanderska gården · fototolkning');
 // Stadshusets nuvarande tegelvolym, fototolkad från häftets översikt.
-const blaamesen=group('Blåmesen 8–10 · stadshus · fasadtolkning',38,23,1981,9999,1);
-blaamesen.rotation.y=Math.PI;
+const blaamesen=group('Blåmesen 8–10 · stadshus · fasadtolkning',38,-23,1981,9999,1);
 box(blaamesen,0,7,0,58,14,31,'#985d47');
 box(blaamesen,0,14.12,0,58.4,.28,31.4,'#4b403a');
 for(let x=-26;x<=26;x+=4.75){
