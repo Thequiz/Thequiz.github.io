@@ -155,11 +155,14 @@ house('2 · C · fasadtolkning',-68,-47,1,8.3,9,'#a8664d',1929,9999,4)
 house('4 · C',-47,-26.8,1,8.5,10.38,'#a8664d',1929,9999,4)
 house('6 · C',-26.8,-7.5,1,8.5,10.38,'#a8664d',1929,9999,4)
 house('Bofinken · D',-47,-7.5,1,6.45,9,'#c7b59c',1900,1929,1)
-house('1 · D · hus efter branden',-68,-27.9,-1,7.5,9,'#ddd8ca',1851,1900,1)\nhouse('1 · C · ombyggt kring sekelskiftet',-68,-27.9,-1,8.2,9,'#e3dfd4',1900,9999,4)
-house('3 · D · hus från 1851',-27.9,-7.8,-1,7.4,10,'#ddd6c6',1851,1900,1)\nhouse('3 · C · träarkitektur ca 1900',-27.9,-7.8,-1,7.8,10,'#e1ddcf',1900,9999,6)
+house('1 · D · hus efter branden',-68,-27.9,-1,7.5,9,'#ddd8ca',1851,1900,1)
+house('1 · C · ombyggt kring sekelskiftet',-68,-27.9,-1,8.2,9,'#e3dfd4',1900,9999,4)
+house('3 · D · hus från 1851',-27.9,-7.8,-1,7.4,10,'#ddd6c6',1851,1900,1)
+house('3 · C · träarkitektur ca 1900',-27.9,-7.8,-1,7.8,10,'#e1ddcf',1900,9999,6)
 house('19 · C · Snickaren',214,240,-1,10.3,11,'#d8cfbd',1956,9999,19,9.4)
 house('23–25 · C · Snickaren',240,281,-1,10.6,12,'#d8cfbd',1960,9999,23,9.9)
-let laken=house('26 · D · revs 1973',324,338,1,9.2,10,'#ded8c5',1918,1973,4,9.6)\nfor(let x of [-3.8,0,3.8]){box(laken,x,10.9,5.35,1.4,1.55,1.15,'#ded8c5');opening(laken,x,11.05,5.96,.82,.95,'#d1c8b7','#39494c',2)}
+let laken=house('26 · D · revs 1973',324,338,1,9.2,10,'#ded8c5',1918,1973,4,9.6)
+for(let x of [-3.8,0,3.8]){box(laken,x,10.9,5.35,1.4,1.55,1.15,'#ded8c5');opening(laken,x,11.05,5.96,.82,.95,'#d1c8b7','#39494c',2)}
 house('14–18 · C/D · flerbostadshus',119,163,1,10.2,9,'#d7cdbb',1950,1969,19)
 for(let [n,p] of Object.entries(geo.B)){
  let a=p[0];if(!/^(Abborren|Braxen|Snickaren|Målaren|Laken)/.test(n))continue;
