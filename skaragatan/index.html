@@ -200,15 +200,15 @@ poly(east,[[99,11],[115,11],[115,22],[99,22]],5,'#c7bcac')
 
 // Kvartersrepresentanter · klicka för en kort berättelse grundad i häftet.
 const stories=[
-['Guldsmeden','Här vid Skaragatan 1 ligger kvarteret Guldsmeden. Häftet beskriver huset vid hörnet som återuppfört efter branden 1849 och färdigt 1851. I byggnaden fanns bland annat urmakare, möbelaffär och senare färghandel.','Häftet s. 7–9'],
+['Guldsmeden','Guldsmeden omfattar Skaragatan 1–3. Häftet berättar att huset vid nr 3 byggdes efter branden 1849 och stod klart 1851. Där fanns två affärslokaler mot Skaragatan, ägarbostad ovanför och bageri mot Östergatan. Här verkade bland annat urmakare, Kafé Linnéa, Signe Hansens modeaffär och senare All-Video. Nr 1 hade bland annat möbleringsaffär och färghandel.','Häftet s. 7–9'],
 ['Bofinken','Kvarteret Bofinken omfattar Skaragatan 2–6. Häftets nutidsbild visar ett sammanhängande tvåvånings affärshus med hörnfasad. Skaragatan 4 uppges vara uppfört 1929. Carlotta belägger bageri i Bagerigården, Bofinken 7.','Carlotta · Carl Rickard Georg Westerståhl; häftet s. 5, 7–8'],
-['Kopparslagaren','Kopparslagaren omfattar Skaragatan 5–7. Häftet visar en äldre tvåvånings gatufasad. På 1900-talet fanns här bland annat järnhandel och butikslokaler.','Häftet s. 5, 12–13'],
+['Kopparslagaren','Kopparslagaren omfattar Skaragatan 5–7. Häftets nutidsbild visar ett äldre tvåvåningshus med lång gatufasad. I den historiska gatubilden syns kvarterets hus bakom markiser och skyltar. Texten nämner Rodin & Sundbecks järnhandel vid nr 5.','Häftet s. 5, 12–13'],
 ['Blåmesen','Blåmesen ligger vid Skaragatan 8–10. Carlotta har ett foto av Lefwanderska gården från 1914. Den äldre gårdsbebyggelsen ersattes senare av det större moderna kontorshuset som syns i häftets nutidsöversikt.','Carlotta Fo 1988/1003 · 1914; häftet s. 5'],
 ['Målaren','Målaren omfattar Skaragatan 9–17. Häftets nutidsbild visar ett sammanhängande bostadshus. Vid nr 9 fanns bland annat möbleringsaffär, radio- och TV-butik och senare restaurang.','Häftet s. 5, 8–9'],
-['Abborren','Abborren omfattar Skaragatan 12–18. Häftet visar ett eget flerbostadskvarter och beskriver verkstadsverksamhet i området under 1950-talet.','Häftet s. 5, 14'],
-['Snickaren','Snickaren omfattar Skaragatan 19–31. Häftets nutidsbild visar en lång sammanhängande bostadsfasad.','Häftet s. 5'],
-['Braxen','Braxen omfattar Skaragatan 20–22. I häftets nutidsöversikt visas ett flerbostadshus i tegelton.','Häftet s. 5'],
-['Laken','Laken omfattar Skaragatan 24–26. Häftets nutidsbild visar ett äldre hörnhus vid nr 24–26.','Häftet s. 5']
+['Abborren','Abborren omfattar Skaragatan 12–18. Häftets nutidsbild visar ett flerbostadshus i tre våningar med enkel, sammanhängande fasad. Texten nämner verkstadsverksamhet i området under 1950-talet, men placerar den inte säkert i ett enskilt hus.','Häftet s. 5, 14'],
+['Snickaren','Snickaren omfattar Skaragatan 19–31. Häftets nutidsbild visar ett långt flerbostadshus med tre våningar, putsad fasad och återkommande balkonger. Bilden stöder kvarterets nutida volym, inte dess äldre fasad.','Häftet s. 5'],
+['Braxen','Braxen omfattar Skaragatan 20–22. Häftets nutidsbild visar ett lågt flerbostadshus i tegel med en högre fönsterrad över bottenvåningen.','Häftet s. 5'],
+['Laken','Laken omfattar Skaragatan 24–26. Häftets nutidsbild visar ett ljust äldre hörnhus med brant tak och takkupor vid nr 24–26. Häftet ger ingen säker byggtid för den visade fasaden.','Häftet s. 5']
 ];
 const reps=[];
 function representative(i,x,z){
@@ -247,7 +247,7 @@ const info=[
 function update(){
 let y=Math.floor(now);$('year').textContent=y;$('time').value=now;
 let f=info[area];$('focusName').textContent=f[0];$('facts').textContent=area===0&&y<1929?(y<1900?'För 1850 saknas säkra fasader. Grå stödvolymer är odaterade.':'Äldre kvartersbild tolkad från tidiga fotografier. Exakta husgränser saknas.'):f[1];$('pin').textContent=f[2];
-$('event').textContent=y<1854?'1850 · Kartstöd. Tom yta betyder att uppgifter saknas.':y<1900?'1854 · Järnhandel vid nr 4. Husets utseende är okänt.':y<1929?'Omkring 1900 · Bageri på nr 4. Prova att dra förbi 1929.':y<1950?'1929 · Ägaren anger detta byggår för nr 4 och omkring 1929 för nr 6.':y<1956?'1950-tal · Verkstadsmotiv vid Abborren. Välj etapp 3.':y<1960?'1956 · Uppgivet byggår vid nr 19. Välj etapp 4.':y<1962?'1960 · Bostadshus vid nr 23–25, etapp 4.':y<1969?'1961–62 · Nyare hus i Braxen och Målaren.':y<1973?'1969 · Senare bebyggelse i Abborren. Årtalet avser 18A.':y<2026?'1973 · Det äldre huset vid nr 26 revs. Utbyggnaden är schematisk.':'Nutida fototolkning · Dra bakåt förbi 1929 eller tryck på Spela.';
+$('event').textContent=y<1854?'1850 · Kartstöd. Tom yta betyder att uppgifter saknas.':y<1900?'1851 · Huset vid Skaragatan 3 stod klart efter branden 1849. Bageriet låg mot Östergatan.':y<1929?'1900-talets början · Skaragatan 3 byggs om. Urmakare och flera butiker finns i huset.':y<1950?'1929 · Ägaren anger detta byggår för nr 4 och omkring 1929 för nr 6.':y<1956?'1950-tal · Verkstadsmotiv vid Abborren. Välj etapp 3.':y<1960?'1956 · Uppgivet byggår vid nr 19. Välj etapp 4.':y<1962?'1960 · Bostadshus vid nr 23–25, etapp 4.':y<1969?'1961–62 · Nyare hus i Braxen och Målaren.':y<1973?'1969 · Senare bebyggelse i Abborren. Årtalet avser 18A.':y<2026?'1973 · Det äldre huset vid nr 26 revs. Utbyggnaden är schematisk.':'Nutida fototolkning · Dra bakåt förbi 1929 eller tryck på Spela.';
 $('case9').hidden=area!==2;
 if(area===2){
 let end=+$('demo').value;
