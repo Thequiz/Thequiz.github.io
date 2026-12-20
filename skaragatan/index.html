@@ -293,7 +293,7 @@ async function attachBlenderModel(g,url){
   const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
   const model=await new Response(stream).json(),byColor=new Map();
   for(const item of model.objects){if(!byColor.has(item.c))byColor.set(item.c,[]);byColor.get(item.c).push(...item.p)}
-  for(const child of [...g.children]){if(child.geometry)child.geometry.dispose();g.remove(child)}
+  for(const child of [...g.children]){if(child.geometry&&child.geometry!==cube)child.geometry.dispose();g.remove(child)}
   for(const [color,positions] of byColor){
    const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));geometry.computeVertexNormals();
    const mesh=new T.Mesh(geometry,material(color));mesh.name='Blendermodell · '+color;mesh.castShadow=mesh.receiveShadow=true;g.add(mesh)
