@@ -81,16 +81,41 @@ for(let x of [-24,-12,0,12,24]){
  box(koppar,x,9.55,5.55,2.7,1.35,1.2,'#e3ddd0');
  opening(koppar,x,9.63,6.17,1.55,.91,'#ded7c7','#38494b',2);
 }
-// Blåmesen · Lefwanderska gården låg vid Skaragatan 8–10.
-const lefwanders=group('Lefwanderska gården · Carlotta Fo 1988/1003 · ungefärlig placering',38,14,1913,1981,1);
+// Blåmesen · Lefwanderska gården, Skaragatan 8–10.
+// Fasaddetaljerna är en tydlig men försiktig rekonstruktionstolkning från 1913, 1940 och 1970-tal.
+// Källor: Carlotta Fo 1988/1003 (1914), Nicolai Gille Blåmesen F001, F002, F009.
+const lefwanders=group('Lefwanderska gården · Skaragatan 8–10 · källstödd fasadtolkning',38,14,1913,1981,1);
 lefwanders.rotation.y=Math.PI;
 box(lefwanders,0,4.1,0,32,8.2,11,'#d7c7aa');
 roof(lefwanders,32,8.2,11,'#6d5142',2.2);
-for(let x of [-12,-8,-4,0,4,8,12])opening(lefwanders,x,6.1,5.62,2.25,2.15,'#e3dac6','#46504c',2);
-for(let x of [-10,-5,0,5,10]){box(lefwanders,x,1.8,5.78,3.7,3.5,.3,'#705a49');box(lefwanders,x,1.95,5.98,2.9,2.6,.12,'#46585a');box(lefwanders,x,3.55,6.06,3.1,.22,.1,'#d5c7aa')}
+// Sockel, våningsband och takfot.
+box(lefwanders,0,.42,5.63,32.2,.72,.3,'#766858');
+box(lefwanders,0,4.08,5.66,32.25,.25,.34,'#e7e1c4');
+box(lefwanders,0,8.08,5.62,32.5,.28,.5,'#e7e1c4');
+for(let x of [-15.7,15.7])box(lefwanders,x,4.1,5.58,.24,8.15,.28,'#e7e1c4');
+// Övre våning: höga, smala fönster med profilerade överstycken och foder.
+for(let x of [-13,-9.3,-5.6,-1.9,1.9,5.6,9.3,13]){
+ opening(lefwanders,x,6.12,5.78,1.34,2.18,'#e7e1c4','#46504c',2,3);
+ box(lefwanders,x,4.94,5.95,1.62,.16,.19,'#d8ceb6');
+ box(lefwanders,x,7.29,5.95,1.62,.22,.19,'#e7e1c4');
+}
+// Butiksbottenvåning, med fyra skyltfönster och en separat entré.
+for(let x of [-12,-6,6,12]){
+ box(lefwanders,x,1.95,5.72,4.55,2.8,.22,'#705a49');
+ opening(lefwanders,x,1.97,5.88,3.68,2.36,'#d7c7aa','#46585a',2,3);
+ box(lefwanders,x,3.45,6.05,4.62,.16,.18,'#e7e1c4');
+}
+box(lefwanders,0,1.85,5.86,1.35,2.72,.24,'#705a49');
+box(lefwanders,0,1.89,6.01,1.03,2.4,.11,'#46585a');
+box(lefwanders,0,3.29,6.08,1.42,.18,.18,'#e7e1c4');
+// Små markiser och gårdsvolymer är uppskattade; butiksskyltar saknas eftersom deras placering inte är belagd.
+for(let x of [-12,-6,6,12]){
+ box(lefwanders,x,3.42,6.7,3.7,.12,1.55,'#c8b99f');
+ box(lefwanders,x,3.33,6.7,3.75,.12,1.58,'#6f594a');
+}
 for(let x of [-15.5,15.5])box(lefwanders,x,2.9,-5,5.2,5.8,20,'#c9b99d');
 box(lefwanders,0,2.8,-14,31,5.6,5,'#cbbda3');
-tag(lefwanders,0,11,5.4,'Lefwanderska gården · ca 1913–1970-tal');
+tag(lefwanders,0,11,5.4,'Lefwanderska gården · fototolkning');
 // Stadshusets nuvarande tegelvolym, fototolkad från häftets översikt.
 const blaamesen=group('Blåmesen 8–10 · stadshus · fasadtolkning',38,23,1981,9999,1);
 blaamesen.rotation.y=Math.PI;
@@ -277,7 +302,7 @@ $('case9').hidden=area!==2;
 if(area===2){
 let end=+$('demo').value;
 $('focusName').textContent='Målaren · Skaragatan 9'
-$('facts').textContent=y<1900?'Elias Bohlin lät uppföra huset tidigt på 1900-talet. Exakt byggår saknas.':y<1930?'Äldre gatufasad tolkad från vykort P044. Visningsstarten 1900 är ungefärlig.':y<end?'Butiksvåningen byggdes om 1930. Skyltarnas placering är uppskattad.':y<2026?'Rivningsåret är osäkert. Mellanperioden saknar identifierad ersättningsmodell.':'Nutida kvarterstolkning från P038 och P053. Fotoår och byggnadsgräns är osäkra.'
+$('facts').textContent=y<1900?'Projektunderlaget kopplar Elias Bohlin till huset och anger tidigt 1900-tal. Uppgiften och namnet behöver verifieras mot en primärkälla; exakt byggår saknas.':y<1930?'Äldre gatufasad tolkad från vykort P044. Visningsstarten 1900 är ungefärlig.':y<end?'Butiksvåningen byggdes om 1930. Skyltarnas placering är uppskattad.':y<2026?'Rivningsåret är osäkert. Mellanperioden saknar identifierad ersättningsmodell.':'Nutida kvarterstolkning från P038 och P053. Fotoår och byggnadsgräns är osäkra.'
 $('pin').textContent='K38 · Rivning 1976 eller 1978'
 $('event').textContent=y===2026?'K37 · Nutida referensvy. Välj 1965 för butiksgatan.':y>=1976&&y<1978?'Välj rivningsår för att jämföra källornas två uppgifter.':y>=1978?'Efter rivningen · Lucka i dokumentationen.':y>=1964?'1964 · Änghagens Teleservice flyttar från nr 16 till nr 9.':y>=1962?'1962 · Konditoribageriet öppnar vid nr 11.':y>=1940?'1940 · Bertil Karlsson & Co. Vid nr 11 finns Vivåga under 1940-talet.':y>=1930?'1930 · Charkuteriaffär och Åkessons Tobak vid nr 9.':'Tidigt 1900-tal · Bostadshus och gårdshus för charkuterifabrik.'}
 for(let b of tick.children)b.classList.toggle('active',+b.textContent===y);
