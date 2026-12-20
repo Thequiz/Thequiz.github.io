@@ -68,7 +68,7 @@ box(ground,(a+b)/2,.08,s*7.26,b-a,.16,2.9,'#bcb6a6')
 for(let i=a;i<b-1;i+=1.2)box(ground,i+.59,.12,s*5.87,1.17,.23,.23,'#d0cbbe')}
 for(let [n,[p,h]] of Object.entries(geo.B)){
  if(/^(Bofinken|Guldsmeden|Snickaren|Abborren|Braxen|Laken|Målaren)/.test(n))continue;
- let end=n==='Blåmesen_01'?1913:/^Blåmesen_(02|05)$/.test(n)?1981:9999;let g=group(n,0,0,end===9999?0:0,end,p[0][1]>0?-1:1);poly(g,p,h,'#c5bfac');poly(g,p,.23,'#746c61',h)}
+ let end=n==='Blåmesen_01'?1913:/^Blåmesen_(02|05)$/.test(n)?1981:9999;let g=group(n,0,0,0,end,p[0][1]>0?-1:1);poly(g,p,h,'#c5bfac');poly(g,p,.23,'#746c61',h)}
 for(let [id,[p]] of Object.entries(geo.M)){
  let xx=p.map(v=>v[0]),yy=p.map(v=>v[1]),x=(Math.min(...xx)+Math.max(...xx))/2,y=(Math.min(...yy)+Math.max(...yy))/2;
  if(x< -72||x>350||x>0&&x<70||y>69||y< -148)continue;
