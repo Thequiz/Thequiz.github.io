@@ -23,7 +23,30 @@
 <p>På hörnet syns skylten Matsalar på ett foto från 1907. Elvira Rozell sålde bland annat tyger på Vera-Magasinet från 1922 och tog emot ull i utbyte. Här vid torget ligger i dag <a href="https://www.hotellacko.se/" target="_blank" rel="noopener">Hotell Läckö</a>.</p>
 <details><summary>Källor och uppskattningar</summary><p><i>Skaragatan – En affärsgata då och nu</i>, s. 7–10 och 12–16. Signes ansikte är en AI-tolkning av tidningsporträttet på s. 14 (NLT, mars 1953). Kvinnan på den större butiksbilden är Rut Lundén. Dräkten, hatten och gesten är tolkningar.</p>
 <p>Fasadstudien bygger på hörnfoton och häftets gatuvyer. Mått, färger, butiksbredder, skyltlägen och varor är uppskattade. Årtalen visar ett urval av verksamheter. En skylt som försvinner betyder inte att ett säkert slutår är känt.</p></details>
-<p>Besök ett annat år</p><div id="signeYears"></div></dialog><style>
+<p>Besök ett annat år</p><div id="signeYears"></div></dialog>
+<style>
+#westHello,#johanHello{position:fixed;z-index:4;transform:translate(-50%,-100%);background:#604632;color:#fff4db;border:1px solid #fff9;width:224px;box-shadow:0 6px 23px #122a2744;font:16px Georgia}
+#westHello span,#johanHello span{display:block;font:12px system-ui;margin-top:5px;color:#ffdd9c}
+#bofinkenStory{background:#fffcf3;color:#193e38;max-width:min(580px,93vw);max-height:84dvh;overflow:auto;line-height:1.55;padding:26px}
+#bofinkenStory h2{font:normal 30px Georgia;margin:13px 0}
+#bofinkenStory a{color:#175649;text-decoration:underline}
+#bofinkenCurrent{background:#e8eee6;padding:12px;border-left:3px solid #215849;margin:12px 0}
+#bofinkenYears{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<button id="westHello" hidden>Välkommen till Bofinken!<span>Carl Westerståhl · Läs mer</span></button>
+<button id="johanHello" hidden>Välkommen till Bofinken!<span>Bagar-Johan Särnqvist · Läs mer</span></button>
+<dialog id="bofinkenStory" aria-labelledby="bofinkenHeading"><form method="dialog" style="float:right"><button>Stäng ×</button></form>
+<small>Bofinken · Lidköping</small><h2 id="bofinkenHeading"></h2>
+<p id="bofinkenWords"></p><button id="bofinkenVoice">Lyssna</button>
+<p><em>Dialogen är dramatiserad. Figurerna är AI-tolkningar och inte autentiska porträtt.</em></p>
+<section id="bofinkenCurrent"></section>
+<p>Besök ett annat år</p><div id="bofinkenYears"></div>
+<details><summary>Källor och osäkerheter</summary>
+<p><a href="https://samlingar.lidkoping.se/carlotta-vm/web/object/69374" target="_blank" rel="noopener">Lidköpings museum, Carlotta: Carl Rick. Georg Westerståhl, Bofinken 7</a>. Avskriften anger att Westerståhl flyttade till Lidköping 1888 och att bageriet låg i Bagerigården.</p>
+<p><a href="https://torehartung.se/artikel/forsta-dam-sm-i-friidrott-gick-pa-framnas-1927/" target="_blank" rel="noopener">Tore Hartung: “Bagar-Johan” Särnqvist</a>. Källan minns honom som en av Lidköpings mest namnkunniga löpare kring sekelskiftet. Den kopplar honom inte till en bestämd adress i Bofinken; sådan placering visas därför inte som faktum.</p>
+<p>Figurernas ansikten, kläder och kroppar är genererade tolkningar. De ska inte läsas som historiska porträtt.</p>
+</details></dialog>
+<style>
 #blueCurrent,#blueNotes{padding:12px;background:#eee6d4;border-left:3px solid #8e6537;margin:12px 0}#blueNotes a,#pin a{color:#145c58;text-decoration:underline}#ernstYears{display:flex;flex-wrap:wrap;gap:6px}
 #ernstHello{position:fixed;z-index:4;transform:translate(-50%,-100%);background:#493124;color:#fff4db;border:1px solid #fff9;width:224px;box-shadow:0 6px 23px #122a2744;font:17px Georgia}
 #ernstHello span{display:block;font:12px system-ui;margin-top:5px;color:#ffdd9c}
@@ -731,7 +754,7 @@ if(!dirty)return;dirty=false
 let vec=new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))
 if(walk){camera.position.copy(target);camera.lookAt(target.clone().sub(vec))}else{camera.position.copy(target).addScaledVector(vec,radius);camera.lookAt(target)}
 sun.target.position.copy(target);sun.position.copy(target).add(new T.Vector3(-54,88,68));sun.castShadow=walk||radius<235
-camera.updateMatrixWorld();show9();updateErnst();updateSigne();renderer.render(scene,camera)
+camera.updateMatrixWorld();show9();updateErnst();updateSigne();updateBofinken();renderer.render(scene,camera)
 let used=[]
 for(let {g,e,p} of labels){let b=g.localToWorld(p.clone()).project(camera),x=(b.x+1)*innerWidth/2,y=(1-b.y)*innerHeight/2
 let ok=g.visible&&b.z<1&&b.z>0&&x>30&&x<innerWidth-30&&y>95&&y<innerHeight-115&&(g===ground?(!walk&&radius>135):(walk||radius<=135))&&!used.some(([a,c])=>Math.abs(a-x)<88&&Math.abs(c-y)<29)
@@ -892,6 +915,41 @@ function updateErnst(){
  const loc=ernstHost.position.clone().add(new T.Vector3(0,2.05,0)).project(camera)
  ernstHello.hidden=!(walk&&camera.position.distanceTo(ernstHost.position)<26&&Math.abs(loc.x)<.84&&loc.z<1&&loc.z>0&&Math.abs(loc.y)<.8)
  if(!ernstHello.hidden){ernstHello.style.left=clamp(innerWidth*(1+loc.x)/2,118,innerWidth-118)+'px';ernstHello.style.top=Math.max(121,innerHeight*(1-loc.y)/2)+'px'}
+}
+const westHost=new T.Group(),westFigure=new T.Mesh(new T.PlaneGeometry(.86,1.76),new T.MeshBasicMaterial({transparent:true,alphaTest:.16,side:T.DoubleSide}))
+westHost.position.set(-58.5,.16,5.15);westFigure.position.y=.88;westFigure.visible=false;westHost.add(foot.clone(),westFigure);scene.add(westHost)
+const johanHost=new T.Group(),johanFigure=new T.Mesh(new T.PlaneGeometry(.86,1.76),new T.MeshBasicMaterial({transparent:true,alphaTest:.16,side:T.DoubleSide}))
+johanHost.position.set(-35.5,.16,5.15);johanFigure.position.y=.88;johanFigure.visible=false;johanHost.add(foot.clone(),johanFigure);scene.add(johanHost)
+for(const [figure,url] of [[westFigure,'models/carl-westerstahl.txt'],[johanFigure,'models/johan-sarnqvist.txt']])fetch(url).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(src=>new T.TextureLoader().load(src.trim(),map=>{map.colorSpace=T.SRGBColorSpace;figure.material.map=map;figure.material.needsUpdate=true;figure.visible=true;dirty=true})).catch(console.warn)
+const westHello=$('westHello'),johanHello=$('johanHello'),bofinkenStory=$('bofinkenStory')
+let currentBofinkenGuide='carl'
+function meetBofinken(person,year=Math.floor(now)){
+ stop();frame(0);walk=true;cut=false
+ const host=person==='carl'?westHost:johanHost
+ target.set(host.position.x+1.5,1.72,host.position.z-3.1);yaw=0;pitch=.04
+ document.querySelector('.panel').open=innerWidth>850;time(year);currentBofinkenGuide=person
+}
+function tellBofinken(person){
+ currentBofinkenGuide=person;stop()
+ const carl=person==='carl'
+ $('bofinkenHeading').textContent=carl?'Carl Rickard Georg Westerståhl':'Johan Särnqvist · “Bagar-Johan”'
+ $('bofinkenWords').textContent=carl?'Välkommen till Bofinken. Jag kom till Lidköping 1888 och drev bageriet i Bagerigården, Bofinken 7.':'Välkommen till Bofinken. Jag är känd som Bagar-Johan. Runt sekelskiftet var jag också en av Lidköpings mest namnkunniga löpare.'
+ $('bofinkenCurrent').innerHTML=carl?'<b>Belagt:</b> Carlotta placerar Westerståhls bageri i Bagerigården, Bofinken 7, och anger flytten till Lidköping 1888. Han levde 1861–1931.':'<b>Belagt:</b> en lokal idrottshistorisk skildring nämner Bagar-Johan Särnqvist bland Lidköpings mest namnkunniga löpare kring sekelskiftet. Den ger ingen verifierad adress för hans bageri.'
+ if(!bofinkenStory.open)bofinkenStory.showModal()
+}
+westHello.onclick=()=>tellBofinken('carl');johanHello.onclick=()=>tellBofinken('johan')
+$('bofinkenVoice').onclick=()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const say=new SpeechSynthesisUtterance($('bofinkenWords').textContent);say.lang='sv-SE';say.rate=.93;speechSynthesis.speak(say)}
+bofinkenStory.onclose=()=>window.speechSynthesis?.cancel()
+for(const y of [1888,1898,1900,1914,1925,1931,2014,2026]){
+ const b=document.createElement('button');b.textContent=y;b.onclick=()=>{bofinkenStory.close();meetBofinken(currentBofinkenGuide,y);target.set(currentBofinkenGuide==='carl'?-58.5:-35.5,1.72,1.2);yaw=0;pitch=-.1;dirty=true};$('bofinkenYears').append(b)
+}
+function updateBofinken(){
+ for(const [host,button] of [[westHost,westHello],[johanHost,johanHello]]){
+  host.rotation.y=Math.atan2(camera.position.x-host.position.x,camera.position.z-host.position.z)
+  const p=host.position.clone().add(new T.Vector3(0,2.03,0)).project(camera)
+  button.hidden=!(walk&&camera.position.distanceTo(host.position)<26&&Math.abs(p.x)<.84&&p.z<1&&p.z>0&&Math.abs(p.y)<.8)
+  if(!button.hidden){button.style.left=clamp(innerWidth*(1+p.x)/2,118,innerWidth-118)+'px';button.style.top=Math.max(121,innerHeight*(1-p.y)/2)+'px'}
+ }
 }
 const signeHost=new T.Group(),signeFigure=new T.Mesh(new T.PlaneGeometry(.823,1.66),new T.MeshBasicMaterial({transparent:true,alphaTest:.16,side:T.DoubleSide}))
 signeHost.position.set(-15.15,.16,-7.42)
