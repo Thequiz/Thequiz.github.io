@@ -304,36 +304,35 @@ for(let x of [-15.5,15.5])box(lefwanders,x,2.9,-5,5.2,5.8,20,'#c9b99d');
 box(lefwanders,0,2.8,-14,31,5.6,5,'#cbbda3');
 
 tag(lefwanders,0,11,5.4,'Lefwanderska gården · fototolkning');
-// Tydliga daterade 3D-rekonstruktioner. Båda är kvarterstolkningar; exakta husnummer saknas.
-const vestgo=group('Västgötaboden · 1955 · rekonstruerad träfasad',38,14,1955,1956,1);vestgo.rotation.y=Math.PI;
-// Smal tvåvånings träfasad, skyltfönster, central dörr, profilerade karmar och butiksskylt.
-box(vestgo,0,4.05,6.18,10.6,8.1,.48,'#80684f');
-box(vestgo,0,.49,6.48,10.8,.72,.26,'#473a30');
-box(vestgo,0,4.38,6.49,10.9,.25,.25,'#d7c6a9');
-box(vestgo,0,8.02,6.45,10.9,.28,.34,'#473b31');
-for(let x of [-5.12,-2.62,2.62,5.12])box(vestgo,x,4.17,6.48,.2,7.36,.26,'#d3c09d');
-for(let y of [1.32,1.66,2.0,2.34,2.68])box(vestgo,0,y,6.45,10.45,.045,.12,'#9b8261');
-// Övre våningens indelade fönster.
-for(let x of [-3.65,0,3.65])opening(vestgo,x,6.24,6.52,2.12,2.02,'#dfcfaf','#334a48',2,true);
-// Butikens skyltfönster och separat glasad entrédörr.
-for(let x of [-3.12,3.12]){
- box(vestgo,x,2.47,6.62,3.35,2.62,.2,'#443b32');
- box(vestgo,x,2.52,6.75,2.93,2.22,.11,'#35484a');
- box(vestgo,x,2.52,6.84,2.66,1.95,.055,'#75827a');
- box(vestgo,x,2.52,6.9,.055,2.0,.07,'#d8c39b');
- box(vestgo,x,1.32,6.83,3.27,.13,.2,'#d7c6a9');
+// 1955 års foto visar en sammanhängande lång träfasad med flera butiksöppningar.
+const vestgo=group('Västgötaboden · del av sammanhängande träfasad · foto 1955',38,14,1955,1956,1);vestgo.rotation.y=Math.PI;
+box(vestgo,0,4.1,0,32,8.2,11,'#ddd2bb');
+roof(vestgo,32,8.2,11,'#57463a',2.15);
+box(vestgo,0,.42,5.63,32,.72,.3,'#766858');
+box(vestgo,0,4.08,5.66,32.25,.25,.34,'#e7e1c4');
+box(vestgo,0,8.08,5.62,32.5,.28,.5,'#e7e1c4');
+// Träfasadens våningsindelning och smala bräder.
+for(let x of [-15.6,-11.7,-7.8,-3.9,0,3.9,7.8,11.7,15.6])box(vestgo,x,4.1,5.58,.13,7.9,.18,'#c4b397');
+for(let y of [.86,1.18,3.39,4.8,7.56])box(vestgo,0,y,5.59,31.7,.045,.12,'#c8b99c');
+for(let x of [-13,-9.3,-5.6,-1.9,1.9,5.6,9.3,13]){
+ opening(vestgo,x,6.12,5.78,1.34,2.18,'#e7dec9','#46504c',2,3);
+ box(vestgo,x,7.29,5.95,1.62,.22,.19,'#e7e1c4');
 }
-box(vestgo,0,2.43,6.65,1.68,2.92,.22,'#d4c09c');
-box(vestgo,0,2.48,6.79,1.35,2.52,.11,'#34484a');
-box(vestgo,0,2.48,6.86,1.08,2.26,.055,'#6d7d79');
-box(vestgo,.47,2.42,6.9,.055,2.18,.06,'#d6c6a5');
-box(vestgo,.54,2.35,6.99,.11,.11,.1,'#c7a361');
-box(vestgo,0,3.96,6.72,8.7,.86,.35,'#253b39');
-tag(vestgo,0,3.96,6.93,'VÄSTGÖTABODEN');
-box(vestgo,-4.55,3.96,6.72,2.05,.73,.33,'#eee4d0');
-tag(vestgo,-4.55,3.96,6.91,'LOHA');
-box(vestgo,0,8.2,6.22,11.1,.28,.72,'#59483b');
-
+// Flera verksamhetsöppningar över bottenvåningen; Västgötaboden är en lokal, inte hela huset.
+for(let x of [-12,-6,6,12]){
+ box(vestgo,x,1.95,5.72,4.55,2.8,.22,'#705a49');
+ opening(vestgo,x,1.97,5.88,3.68,2.36,'#d7c7aa','#46585a',2,3);
+ box(vestgo,x,3.45,6.05,4.62,.16,.18,'#e7e1c4');
+}
+box(vestgo,0,1.85,5.86,1.55,2.72,.24,'#705a49');
+box(vestgo,0,1.89,6.01,1.23,2.4,.11,'#46585a');
+box(vestgo,0,3.29,6.08,1.62,.18,.18,'#e7e1c4');
+// Liten utstickande butiksskylt, med mått hållet till skyltens storlek i fotografiet.
+box(vestgo,-4.8,3.94,6.03,.16,1.26,.92,'#8e6243');
+box(vestgo,-4.8,3.94,6.52,.17,1.1,.08,'#e5d1a2');
+tag(vestgo,-4.8,3.94,6.58,'VÄSTGÖTABODEN');
+box(vestgo,0,3.42,6.17,1.5,.28,.07,'#e4d7bb');
+tag(vestgo,0,3.42,6.22,'LOHA');
 // Esso-stationen från 1948: tak, pelare och pumpar på tomten intill huset.
 // Fotot visar macken bredvid ett hus; sidoplaceringen följer bilden.
 const esso1948=group('Esso · intilliggande tomt vid huset · 1948',61,12,1948,1949,1);
@@ -798,7 +797,7 @@ function recordBlue(y){
  if(y===1940)return ['1940 · Damfrisering','F002 visar en östlig vy längs Skaragatan och nämner Lefwanders damfrisering. Arkivtextens vänsterangivelser motsäger varandra och lokalen har därför inte kunnat säkert placeras i en viss dörr.',[f2]]
  if(y<1948)return ['1941–1947 · Osäker mellanperiod','Det finns inte här en daterad fasadbild för varje år. Fasadens kontinuitet mellan 1940 och 1948 är en modellantagelse; verksamhet och skyltar visas bara när källorna stödjer dem.',[f2]]
  if(y<1955)return ['1948 · Esso vid hörnet','Fotona med 1948 i filnamnet visar Esso-macken bredvid ett äldre tvåvåningshus och ett hängande träd intill macken. Trädet är modellerat vid stationens sida. Macken och trädet hör till tomten bredvid huset, inte ute i gatan; exakt tomtgräns och koppling till nr 8 eller 10 är inte fastställda.',[f9,f11]]
- if(y<1970)return ['1955 · Västgötaboden','Det daterade fotot visar en tvåvånings träfasad med skylten Västgötaboden. På skyltfönstret syns även LOHA; en frisörtext är delvis oläslig och återges därför inte. Fotot bekräftar kvarterets uttryck men registerposten fastställer inte vilket av nr 8 eller 10 som syns.',[['Västgötaboden · foto 1955',''],f2]]
+ if(y<1970)return ['1955 · Västgötaboden','Det daterade fotot visar en lång sammanhängande träfasad med flera butiksöppningar. Västgötaboden är en skylt vid en butikslokal i fasaden; LOHA syns vid en dörr. Bilden visar inte att huset halverats eller rivits och fastställer inte vilket av nr 8 eller 10 som syns. Butikens exakta avgränsning är inte säker.',[['Västgötaboden · foto 1955',''],f2]]
  if(y<1976)return ['1970-talet · Lefwanderska gården','Nicolai Gille F009 visar korsningen Hagagatan/Skaragatan, med Lefwanderska gården och frisör, fotograferad västerut. Fotot är daterat till årtiondet, inte ett exakt år. Fasad och placering i modellen är tolkade från vyn.',[f9,f11,f12]]
  if(y===1976)return ['1976 · Hedvalls flyttar från nr 8','Häftet återger en annons från 25 oktober 1976 där Hedvalls färghandel flyttar från nr 8 till nr 1 inför stadshusplanerna. Rivningsdatum och byggnadernas fullständiga utbredning är inte belagda.',[booklet,f9]]
  if(y<1981)return ['1977–1980 · Förändring inför stadshuset','Källorna visar omvandling inför stadshusbygget, men ger ingen säker fasad för varje år. Modellen markerar detta som en osäker övergång och låter inte den saknade fasaden betyda att platsen var tom.',[booklet,town]]
@@ -840,7 +839,7 @@ for(let g of groups){let {from,to,side}=g.userData;let val=from?ease((now-from+1
 if(['ÅKESSONS TOBAK','BERTIL KARLSSON & CO','ÄNGHAGENS TELESERVICE'].includes(g.name)&&now>=+$('demo').value)val=0;if(g===modern9)val=now===2026?1:0;
 if(g===old9||g===shop9)val=g===shop9&&now<1930?0:now>=+$('demo').value?0:ease((now-from+1.5)/1.5);
 if(guildLayers.includes(g))val=y>=from&&y<to?1:0
-if(g===lefwanders)val=y>=1913&&y<1981?1:0
+if(g===lefwanders)val=y>=1913&&y<1981&&y!==1955?1:0
 if(g===vestgo)val=y===1955?1:0
 if(g===esso1948)val=y===1948?1:0
 if(g.userData.plantKind==='pollard')val=y>=1900&&y<1948?1:0
