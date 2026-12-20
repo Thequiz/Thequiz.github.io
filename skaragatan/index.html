@@ -32,11 +32,28 @@
 #history9 h2{font:normal 32px Georgia;margin:13px 0}#history9 h3{margin:18px 0 3px}#history9 p{margin:5px 0 12px}
 #history9 a{color:#175649;text-decoration:underline}#history9 details{margin:18px 0}#history9 summary{cursor:pointer;font-weight:bold}
 #move9{display:none}#tools button#read9,#tools button#view9{font-size:13px;width:auto;padding:7px}
-@media(pointer:coarse){body.walk9 #move9{display:flex;position:fixed;right:9px;bottom:24vh;z-index:4;gap:6px}#move9 button{touch-action:none}}
+body.walk9 #move9{position:fixed;right:2vw;bottom:var(--pad-bottom,165px);display:grid;grid-template-columns:repeat(3,52px);gap:5px;padding:10px;border-radius:17px;background:#102e2bef;color:#fffaf0;z-index:5;box-shadow:0 6px 24px #102e2b38;user-select:none;-webkit-user-select:none}
+#move9 button{height:50px;padding:0;touch-action:none;font-size:24px;line-height:1;background:#fffaf0;color:#124b45;border:0;border-radius:11px;-webkit-touch-callout:none}
+#move9 button:active,#move9 button.held{background:#efc480;transform:translateY(1px)}
+#move9 button:first-child{grid-column:2}
+#move9 button:nth-child(2){grid-column:1}
+#move9 label,#pace9{grid-column:1/-1}
+#move9 label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-top:3px}
+#move9 output{color:#ffda99;font-variant-numeric:tabular-nums}
+#pace9{accent-color:#efc480;touch-action:pan-y;height:24px}
+@media(max-width:850px),(max-height:660px){body.walk9 #move9{grid-template-columns:repeat(3,44px);gap:3px;padding:7px;right:8px}#move9 button{height:44px}body.walk9 .help{display:none}}
+@media(max-height:550px){body.walk9 #move9{right:auto;left:8px;grid-template-columns:repeat(4,44px)}#move9 button:first-child,#move9 button:nth-child(2){grid-column:auto}}
 @media(max-width:850px){#tools{top:138px}header strong{display:none}header{gap:4px}#tools button#view9,#tools button#read9{font-size:11px}.panel{top:88px}#greet9{font-size:15px;width:190px}}
 </style>
 <button id="greet9" hidden>Välkommen till Målaren!<span>Elias Theodor Bohlin · Läs mer</span></button>
-<div id="move9"><button data-code="KeyW">Framåt</button><button data-code="KeyS">Bakåt</button></div>
+<div id="move9" role="group" aria-label="Styr promenaden">
+<button data-code="KeyW" title="Framåt (W)" aria-label="Framåt" aria-keyshortcuts="W">↑</button>
+<button data-code="KeyA" title="Vänster (A)" aria-label="Vänster" aria-keyshortcuts="A">←</button>
+<button data-code="KeyS" title="Bakåt (S)" aria-label="Bakåt" aria-keyshortcuts="S">↓</button>
+<button data-code="KeyD" title="Höger (D)" aria-label="Höger" aria-keyshortcuts="D">→</button>
+<label for="pace9">Hastighet <output id="paceValue" for="pace9">1×</output></label>
+<input id="pace9" type="range" min="1" max="8" value="1" step="1" aria-label="Gånghastighet">
+</div>
 <dialog id="history9"><form method="dialog" style="float:right"><button>Stäng ×</button></form>
 <small>Kvarteret Målaren · Skaragatan 9</small><h2>Elias Theodor Bohlin</h2><p>Jag är din guide till kvarteret Målaren, oavsett vilket år du besöker. Här berättar jag om min tid på Skaragatan 9.</p>
 <p>”Välkommen till Skaragatan nio i Lidköping! Jag heter Elias Theodor Bohlin. Här på gården hade jag mitt charkuteri.”</p>
@@ -482,7 +499,7 @@ $('time').oninput=e=>{stop();time(+e.target.value)}
 $('play').onclick=()=>{if(playing)return stop();if(now>2025)time(1850);playing=true;$('play').textContent='Ⅱ Pausa'}
 const centers=[-35,37,87.5,264,136]
 function frame(a,bird=false){
- area=a;walk=false;$('area').selectedIndex=a;let far=bird||a===4;cut=!far;target.set(centers[a],far?0:3.8,far?18:a===3||a===2?-10:9);yaw=far?.06:a===3||a===2?-.25:-2.82;pitch=far?1.06:.39;radius=a===4?Math.max(400,655*innerHeight/innerWidth):far?Math.max(160,205*innerHeight/innerWidth):Math.max(a===2?35:a===0?44:65,a===2?39*innerHeight/innerWidth:59*innerHeight/innerWidth);update()}
+ releasePad();area=a;walk=false;$('area').selectedIndex=a;let far=bird||a===4;cut=!far;target.set(centers[a],far?0:3.8,far?18:a===3||a===2?-10:9);yaw=far?.06:a===3||a===2?-.25:-2.82;pitch=far?1.06:.39;radius=a===4?Math.max(400,655*innerHeight/innerWidth):far?Math.max(160,205*innerHeight/innerWidth):Math.max(a===2?35:a===0?44:65,a===2?39*innerHeight/innerWidth:59*innerHeight/innerWidth);update()}
 $('area').onchange=e=>frame(e.target.selectedIndex)
 $('bird').onclick=()=>frame(4,true);$('reset').onclick=()=>frame(0);$('hide').onclick=()=>{cut=!cut;update()}
 $('walk').onclick=()=>{if(walk)return frame(area);walk=true;target.set(centers[area]+12,1.77,0);pitch=-.11;yaw=area===3||area===2?1.06:2.08;cut=false;update()}
@@ -500,8 +517,10 @@ onresize=resize;resize()
 let last=0
 function loop(t){requestAnimationFrame(loop);let dt=Math.min(.06,(t-last)/1000);last=t;
 if(playing){let delta=[1900,1906,1913,1918,1929,1936,1941,1950,1956,1960,1962,1963,1969,1973,2019].some(y=>now>=y-3&&now<=y)?1.8:12;time(now+dt*delta);if(now>=2026)stop()}
-let u=(keys.KeyW||0)-(keys.KeyS||0),v=(keys.KeyD||0)-(keys.KeyA||0)
-if(u||v){let k=dt*(walk?1.75/Math.max(1,Math.hypot(u,v)):radius*.43);target.x+=k*(v*Math.cos(yaw)-u*Math.sin(yaw));target.z+=k*(-v*Math.sin(yaw)-u*Math.cos(yaw));if(walk){target.x=clamp(target.x,-71,341);target.z=clamp(target.z,-6.8,6.8);target.y=1.72+.14*T.MathUtils.smoothstep(Math.abs(target.z),5.65,6.05)}dirty=true}
+const pressed=code=>Number(!!keys[code]||heldPad.has(code))
+let u=pressed('KeyW')-pressed('KeyS'),v=pressed('KeyD')-pressed('KeyA')
+if(document.querySelector('dialog[open]'))u=v=0
+if(u||v){let k=dt*(walk?1.75*paceFactor/Math.max(1,Math.hypot(u,v)):radius*.43);target.x+=k*(v*Math.cos(yaw)-u*Math.sin(yaw));target.z+=k*(-v*Math.sin(yaw)-u*Math.cos(yaw));if(walk){target.x=clamp(target.x,-71,341);target.z=clamp(target.z,-6.8,6.8);target.y=1.72+.14*T.MathUtils.smoothstep(Math.abs(target.z),5.65,6.05)}dirty=true}
 for(let g of groups){let a=g.userData.goal;if(Math.abs(a-g.scale.y)>.0005){g.scale.y+= (a-g.scale.y)*(1-Math.exp(-dt*7));if(g.scale.y<.001&&a===0){g.visible=false;g.scale.y=0}dirty=true}}
 if(walk&&dirty){
  const a=target.x<1?0:target.x<70?1:target.x<205?2:3
@@ -677,11 +696,35 @@ function show9(){document.body.classList.toggle("walk9",walk);if(camera.fov!==(w
  greet.hidden=!(walk&&camera.position.distanceTo(host.position)<32&&Math.abs(loc.x)<.84&&loc.z<1&&loc.z>0&&Math.abs(loc.y)<.8)
  if(!greet.hidden){greet.style.left=clamp(innerWidth*(1+loc.x)/2,118,innerWidth-118)+'px';greet.style.top=Math.max(121,innerHeight*(1-loc.y)/2)+'px'}
 }
-for(let b of document.querySelectorAll('#move9 button')){
- b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys[b.dataset.code]=1}
- b.onlostpointercapture=()=>keys[b.dataset.code]=0
+let paceFactor=1
+const heldPad=new Set(),padButtons=document.querySelectorAll('#move9 button')
+$('pace9').oninput=e=>{
+ paceFactor=clamp(Number(e.target.value)||1,1,8)
+ $('paceValue').textContent=paceFactor+'×'
 }
-window.addEventListener('blur',()=>keys={})
+function releasePad(){
+ heldPad.clear();keys={}
+ for(const b of padButtons)b.classList.toggle('held',false)
+}
+for(const b of padButtons){
+ const code=b.dataset.code
+ const press=()=>{heldPad.add(code);b.classList.toggle('held',true)}
+ const release=()=>{heldPad.delete(code);b.classList.toggle('held',false)}
+ b.onpointerdown=e=>{if(e.button!==0)return;b.setPointerCapture(e.pointerId);press()}
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=release
+ b.onkeydown=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();press()}}
+ b.onkeyup=e=>{if(e.code==='Space'||e.code==='Enter')release()}
+ b.onblur=release
+ b.oncontextmenu=e=>e.preventDefault()
+}
+window.addEventListener('blur',releasePad)
+window.addEventListener('pagehide',releasePad)
+if(typeof ResizeObserver!=='undefined'){
+ const footerPad=document.querySelector('footer')
+ const placePad=()=>document.body.style.setProperty('--pad-bottom',Math.ceil(innerHeight-footerPad.getBoundingClientRect().top+10)+'px')
+ new ResizeObserver(placePad).observe(footerPad)
+ window.addEventListener('resize',placePad);placePad()
+}
 for(const yr of [1913,1935,1965,2026]){let b=document.createElement("button");b.textContent=yr;b.onclick=()=>{history9.close();visit9(yr);if(yr!==1913){target.set(87.5,1.72,6);yaw=0;pitch=-.19;dirty=true}};$("epochs9").append(b)}
 visit9(1913)
 ;for(let g of groups){g.scale.y=g.userData.goal;g.visible=g.visible&&g.scale.y>0}requestAnimationFrame(loop)
