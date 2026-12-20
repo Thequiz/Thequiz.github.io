@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Målaren · En promenad på Skaragatan i Lidköping</title>
+<style>
+body{margin:0;background:#243843;color:#fff9ed;font:16px/1.45 system-ui}canvas{position:fixed;inset:0;touch-action:none}header,footer,dialog{position:fixed;background:#15282cef;padding:16px 21px;border-radius:12px;box-shadow:0 6px 24px #0002}
+header{left:3vw;top:3vh}h1{font:32px Georgia;margin:3px 0}small{color:#efcc96;letter-spacing:.13em;font-size:11px}footer{bottom:3vh;left:3vw;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:84vw}
+a,button{font:inherit;font-size:14px;color:inherit;background:#ffffff14;border:1px solid #ffffff50;border-radius:7px;padding:8px 11px;text-decoration:none;cursor:pointer}button:hover,a:hover{background:#ffffff30}dialog{color:inherit;max-width:min(440px,80vw);border:0}dialog::backdrop{background:#10202777}#status{font-size:14px}#pad{display:none} @media(pointer:coarse),(max-width:700px){#pad{position:fixed;right:4vw;bottom:22vh;display:flex;gap:6px}#pad button{background:#142729cc;touch-action:none;padding:17px}header,footer{padding:10px}h1{font-size:24px}#status{width:100%}}
+</style>
+<canvas></canvas><header><small>LIDKÖPING · SKARAGATAN</small><h1>Kvarteret Målaren</h1>Rekonstruktion · troligen 2010-tal</header>
+<footer><span id="status">Laddar promenaden…</span><button id="reset">Startvy</button><button onclick="document.querySelector('dialog').showModal()">Källor &amp; tolkning</button><a href="../">Tidsresan ↗</a></footer>
+<div id="pad"><button data-key="KeyW">Framåt</button><button data-key="KeyS">Bakåt</button></div>
+<dialog><h2>Vilken tid ser du?</h2><p>Fotot P053 i <i>Kvarteret Målaren</i> (2020) och P038 i <i>Kvartersnamn ny andra sidan</i> (2019) visar rött tegel, ljusa balkongfronter, en låg förbindelselänga och gatsten i bågar.</p><p>Häftet nämner ett Riksbyggekontor från 2011. Skylten på fotona gör 2010-talet till en rimlig tolkning. Fotoår och skyltens monteringsår är okända.</p><p>Vi har räknat med ungefär tre meter per våning, 12,6 meter till långhusens takkant och 3,6 meter för den låga längan. Fönsterindelning, färger, husdjup, tak och gatans bredd är uppskattade. Den öppna omgivningen visar modellens gräns.</p><form method="dialog"><button>Fortsätt promenaden</button></form></dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+const info=document.querySelector('#status'),canvas=document.querySelector('canvas')
+try{
+const T=await import('three'),{GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js')
+const renderer=new T.WebGLRenderer({canvas,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(64,1,.04,250)
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
+renderer.shadowMap.enabled=true
+renderer.shadowMap.type=T.PCFSoftShadowMap
+scene.background=new T.Color(0xbdd7e8)
+scene.fog=new T.FogExp2(0xc9dce6,.012)
+const sun=new T.DirectionalLight(0xffefd7,2.1)
+sun.position.set(-6,32,28)
+sun.target.position.set(21,0,1)
+sun.castShadow=true
+Object.assign(sun.shadow.camera,{left:-36,right:36,top:25,bottom:-25,near:1,far:100})
+sun.shadow.mapSize.set(2048,2048)
+sun.shadow.normalBias=.018
+sun.shadow.bias=-.00015
+scene.add(sun,sun.target,new T.HemisphereLight(0xddeaff,0xd6c4ac,1.64))
+const res=await fetch('./gata.txt')
+if(!res.ok)throw Error(res.status)
+const bytes=Uint8Array.from(atob(await res.text()),c=>c.charCodeAt(0))
+const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+const model=await new GLTFLoader().parseAsync(data,'')
+model.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;if(o.material.map)o.material.map.anisotropy=4}})
+scene.add(model.scene)
+function size(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+onresize=size;size()
+const keys=new Set(),p=camera.position,clamp=T.MathUtils.clamp
+let yaw,pitch,drag=null
+function home(){p.set(-6,1.7,15.4);yaw=.91;pitch=.21}
+home();document.querySelector('#reset').onclick=home
+onkeydown=e=>keys.add(e.code);onkeyup=e=>keys.delete(e.code);onblur=()=>keys.clear()
+for(const b of document.querySelectorAll('[data-key]')){
+ b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)}
+ b.onlostpointercapture=()=>keys.delete(b.dataset.key)
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=e}
+canvas.onlostpointercapture=()=>drag=null
+canvas.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag.clientX)*.004;pitch=clamp(pitch-(e.clientY-drag.clientY)*.004,-1.35,1.35);drag=e}}
+info.textContent=matchMedia('(pointer:coarse)').matches?'Dra för att se dig omkring':'WASD för att gå · Dra med musen för att se dig omkring'
+let last=performance.now()
+function frame(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now
+ const f=keys.has('KeyW')-keys.has('KeyS'),s=keys.has('KeyD')-keys.has('KeyA')
+ const step=dt*1.78/Math.max(1,Math.hypot(f,s))
+ const x=clamp(p.x+step*(f*Math.sin(yaw)+s*Math.cos(yaw)),-12,60)
+ const z=clamp(p.z+step*(-f*Math.cos(yaw)+s*Math.sin(yaw)),x>13.55&&x<34.7 ? .76 : .59,17.4)
+ if(![14.03,17.5].some(a=>Math.hypot(x-a,z-3.03)<.38)){
+ p.set(x,1.58+.12*T.MathUtils.smoothstep(Math.abs(z-9),4.8,5.1),z)}
+ camera.rotation.set(pitch,-yaw,0,'YXZ')
+ renderer.render(scene,camera);requestAnimationFrame(frame)
+}
+frame(last)
+}catch(e){console.error(e);info.textContent='Kunde inte ladda 3D-vyn. Kontrollera anslutningen och att WebGL 2 är aktiverat.'}
+</script></html>
