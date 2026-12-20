@@ -76,7 +76,7 @@ for(let [id,[p]] of Object.entries(geo.M)){
  let g=group(id,0,0,0,9999,y>0?-1:1);poly(g,p,6.6,'#ccc6b7');poly(g,p,.25,'#83796d',6.6)}
 function block(id,h,from,to=9999){let p=geo.M['way/838662'+id][0],g=group('OSM '+id,0,0,from,to,p[0][1]>0?-1:1);poly(g,p,h,'#c9bdab');poly(g,p,.2,'#76695b',h);return g}
 // Kopparslagaren 5–7 · ljus tvåvånings gatufasad med butiksvåning och takkupor.
-let koppar=house('5–7 · D · fasadtolkning',7,66,-1,8.2,10.4,'#e3ddd0',0,9999,4);
+let koppar=house('5–7 · D · fasadtolkning',7,66,1,8.2,10.4,'#e3ddd0',0,9999,4);
 for(let x of [-24,-12,0,12,24]){
  box(koppar,x,9.55,5.55,2.7,1.35,1.2,'#e3ddd0');
  opening(koppar,x,9.63,6.17,1.55,.91,'#ded7c7','#38494b',2);
