@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="title desc">
+  <title id="title">Två bensinstationer vid Skaragatan</title>
+  <desc id="desc">Schematisk jämförelse: Esso till höger om huset i Blåmesen och Gulf vid Skaragatan 11 till höger om Målaren-huset.</desc>
+  <rect width="1200" height="590" fill="#f2eee3"/>
+  <text x="60" y="66" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#173b36">Två stationer · två kvarter</text>
+  <text x="60" y="100" font-family="Arial,sans-serif" font-size="17" fill="#43544f">Schematisk lägeskorrigering · inte inmätt eller skalenlig</text>
+  <g transform="translate(60 138)">
+    <rect width="520" height="370" rx="20" fill="#fffdf7" stroke="#c8c0ae" stroke-width="2"/>
+    <text x="28" y="48" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#173b36">BLÅMESEN</text>
+    <text x="28" y="76" font-family="Arial,sans-serif" font-size="16" fill="#59645d">Esso · fotobelägg 1948–1950</text>
+    <rect x="48" y="140" width="252" height="126" rx="5" fill="#d5d0bd" stroke="#766f60" stroke-width="3"/>
+    <path d="M40 143 L174 101 L308 143" fill="#a84e39" stroke="#655e50" stroke-width="3"/>
+    <text x="174" y="214" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#34413c">Huset</text>
+    <path d="M317 202 H350" stroke="#314e48" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="365" y="150" width="120" height="95" rx="8" fill="#f0e5d0" stroke="#756b5a" stroke-width="3"/>
+    <rect x="377" y="165" width="96" height="24" rx="3" fill="#bd503d"/>
+    <text x="425" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="white">ESSO</text>
+    <path d="M392 203 h20 v31 h-20z M438 203 h20 v31 h-20z" fill="#c94f35" stroke="#544d43" stroke-width="2"/>
+    <text x="425" y="286" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#34413c">station till höger</text>
+    <text x="28" y="338" font-family="Arial,sans-serif" font-size="14" fill="#59645d">Källa: Vänermuseet Fo 1992/0268–0270</text>
+  </g>
+  <g transform="translate(620 138)">
+    <rect width="520" height="370" rx="20" fill="#fffdf7" stroke="#c8c0ae" stroke-width="2"/>
+    <text x="28" y="48" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#173b36">MÅLAREN</text>
+    <text x="28" y="76" font-family="Arial,sans-serif" font-size="16" fill="#59645d">Gulf · Skaragatan 11 · försäljning upphör 1950-07-15</text>
+    <rect x="48" y="140" width="252" height="126" rx="5" fill="#d5d0bd" stroke="#766f60" stroke-width="3"/>
+    <path d="M40 143 L174 101 L308 143" fill="#a84e39" stroke="#655e50" stroke-width="3"/>
+    <text x="174" y="214" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#34413c">Huset</text>
+    <path d="M317 202 H350" stroke="#314e48" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="365" y="150" width="120" height="95" rx="8" fill="#f0e5d0" stroke="#756b5a" stroke-width="3"/>
+    <rect x="377" y="165" width="96" height="24" rx="3" fill="#315d86"/>
+    <text x="425" y="183" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="white">GULF</text>
+    <path d="M392 203 h20 v31 h-20z M438 203 h20 v31 h-20z" fill="#d7832d" stroke="#544d43" stroke-width="2"/>
+    <text x="425" y="286" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#34413c">station till höger</text>
+    <text x="28" y="338" font-family="Arial,sans-serif" font-size="14" fill="#59645d">Källa: NLT 1950-07-05, P057 i Skaragatan-häftet</text>
+  </g>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8z" fill="#314e48"/></marker></defs>
+  <text x="60" y="552" font-family="Arial,sans-serif" font-size="15" fill="#59645d">Placering åt höger enligt projektägarens korrigering. Pumpar och stationshus i diagrammet är symboler, inte fotorekonstruktion.</text>
+</svg>
