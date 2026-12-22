@@ -821,7 +821,7 @@ flush()
    else if(close){target.set(48.8,1.81,-1.7);pitch=-.093;yaw=Math.PI}
    else {target.set(station?18:38,station?2.45:4.48,10);yaw=Math.PI+(station?.38:-.18);pitch=.16;radius=Math.max(station?25:33,(station?37:52)*innerHeight/innerWidth)}
    document.querySelector('.panel').open=false;
-   comparison=station;if(gulf)time(1950);else time(1955);syncStation();
+    comparison=station;if(gulf){time(1950);syncStation();$('focusName').textContent='Målaren · Skaragatan 11';$('facts').textContent='Gulf-stationen visas till höger om Målaren som en C-klassad arbetsrekonstruktion. Nya Lidköpings-Tidningen 5 juli 1950 anger att bensinförsäljningen upphör 15 juli; årsmodellen döljer stationen från 1951.';$('pin').textContent='Gulf · vald högerplacering · C-geometri'}else{time(1955);syncStation()}
    for(const button of controls.querySelectorAll('button'))if(button.dataset.vy!=='kallor')button.setAttribute('aria-pressed',String(button.dataset.vy===name));
    dirty=true
  }
