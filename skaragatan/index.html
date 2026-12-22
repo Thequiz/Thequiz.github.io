@@ -118,8 +118,8 @@ body.walk9 #move9{position:fixed;right:2vw;bottom:var(--pad-bottom,165px);displa
 <p>Adressmenyn visar ungefärliga lägen för 29 kartadresser. Flera delar byggnad. Övriga kvarter har förenklade fasader och ofullständiga tidslager.</p><p>Underlag: <i>Kvarteret Målaren</i> (2020), kvartersöversikten (2019) och projektets fastighetsregister. Modellens olika tidslager går att jämföra här.</p>
 <div id="epochs9"></div></dialog><header><strong>Skaragatan</strong><small>Lidköping · Genom tiderna</small><span id="weather" aria-live="polite">☁ Hämtar väder för Lidköping…</span><select id="area" aria-label="Välj etapp"><option>1 · Guldsmeden</option><option>2 · Blåmesen</option><option>3 · Målaren / Abborren</option><option>4 · Snickaren</option><option>Hela gatan</option></select><button id="bird">Översikt</button><button id="walk">Gatunivå</button><button id="nine">Möt Elias</button><button id="meetErnst">Möt Ernst</button><button id="meetSigne">Möt Signe</button><button id="info">Källor</button></header>
 <div id="labels"></div><details class="panel" open><summary id="focusName">Bofinken · 4 och 6</summary><p id="facts"></p><div id="pin"></div><div id="case9">Rivning uppskattad till 1977 · mittpunkt mellan uppgifterna 1976 och 1978.<div id="jumps"></div></div><button id="hide">Visa båda sidor</button><label style="display:block;margin-top:8px;font-size:12px">Res modellen från kartan<input id="rise" type="range" min="0" max="1" value="1" step=".01"></label><label><input id="osm" style="width:auto;height:auto" type="checkbox"> Nutida konturer · OSM</label></details>
-<div id="tools"><select id="address9" aria-label="Besök adress" style="width:82px"><option value="">Adress</option></select><button id="read9">Elias</button><button id="view9">Hus 9</button><button id="plus" title="Närmare">+</button><button id="minus" title="Längre bort">−</button><button id="reset" title="Återställ vyn">⌂</button></div>
-<div class="help">Dra för att vrida · Högerdra för att flytta · Rulla för zoom · WASD för promenad</div>
+<div id="tools"><select id="address9" aria-label="Besök adress" style="width:82px"><option value="">Adress</option></select><button id="read9">Elias</button><button id="view9">Hus 9</button><button id="plus" title="Närmare">+</button><button id="minus" title="Längre bort">−</button><button id="reset" title="Återställ till gatans översikt">⌂</button><button id="rotateView" title="Växla mellan flytta och rotera" aria-pressed="false">↻ Rotera</button></div>
+<div class="help">Flytta: dra · Rotera: högerdra eller välj Rotera · Zooma: rulla eller nyp</div>
 <footer><div id="year">2026</div><div><input id="time" type="range" min="1850" max="2026" step="0.05" value="2026" aria-label="Årtal"><div id="ticks"></div></div><button id="play">▶ Spela</button><div id="event"></div></footer>
 <dialog id="notes"><button style="float:right" id="close">Stäng ×</button><h2>Vad vet vi om husen?</h2><section id="goldNotes" hidden></section><section id="blueNotes" hidden></section>
 <p>Detta är en 3D-studie. Vi känner inte kartans år och kan inte visa en säker ögonblicksbild för varje år. Rörelsen förtydligar ett byte av underlag, den anger ingen byggtid. Hus som inte har kunnat dateras visas som bakgrund eller kontur. Tom yta betyder att uppgifter saknas.</p>
@@ -730,6 +730,8 @@ window.addEventListener('DOMContentLoaded',async()=>{
  const controls=document.createElement('nav');
  controls.id='blamesen-nav';controls.setAttribute('aria-label','Blåmesen, välj vy');
  controls.innerHTML=`<button data-vy="hela">Huslängan</button><button data-vy="butik">Butiken</button><button data-vy="gardshus">Gårdshus A</button><button data-vy="vedskjul">Vedskjul B</button><button data-vy="esso">Esso · Blåmesen</button><button data-vy="gulf">Gulf · Målaren</button><button data-vy="kallor">Belägg</button>`;
+ const quick=document.createElement('dialog');quick.id='quickPlaces';quick.setAttribute('aria-labelledby','quickHeading');
+ quick.innerHTML=`<form method="dialog"><button class="quickClose" aria-label="Stäng snabbval">Stäng ×</button></form><h2 id="quickHeading">Snabbval</h2><label class="quickSearchLabel">Sök hus, kvarter eller person<input id="quickSearch" type="search" placeholder="Till exempel Blåmesen eller Signe"></label><section><h3>Kvarter</h3><div id="quickBlocks" class="quickGrid"></div></section><section><h3>Hus och adresser</h3><div id="quickHouses" class="quickGrid"></div></section><section><h3>Personer</h3><div id="quickPeople" class="quickGrid"></div></section>`;
  const notes=document.createElement('dialog');
  notes.id='belagg';
  notes.innerHTML=`<form method="dialog"><button style="float:right">Stäng</button></form>
@@ -802,15 +804,39 @@ window.addEventListener('DOMContentLoaded',async()=>{
  #belagg{max-width:min(92vw,450px);max-height:86vh;padding:24px;color:#183636;background:#fffaf0;border-radius:14px;border:0}
  #belagg h2{font: bold 24px Georgia} #belagg::backdrop{background:#071d1bb3} #belagg a{color:#166154;text-decoration:underline}
  #belagg:not([open]){display:none}
- header{flex-wrap:wrap}
+ #quickPlaces{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(760px,94vw);max-height:82vh;overflow:auto;padding:22px;color:#183636;background:#fffaf0;border:0;border-radius:16px;box-shadow:0 12px 50px #10282666;z-index:20}
+ #quickPlaces::backdrop{background:#071d1bb3}#quickPlaces h2{margin:0 0 12px;font:28px Georgia}#quickPlaces h3{margin:15px 0 6px;font-size:15px}
+ #quickPlaces .quickClose{float:right}#quickPlaces .quickSearchLabel{display:block;font-size:13px;font-weight:650}#quickSearch{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid #16333344;border-radius:9px;font:inherit}
+ #quickPlaces .quickGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px}#quickPlaces .quickGrid button{min-height:42px;text-align:left;background:#f0eee3;border:1px solid #18363620}#quickPlaces .quickGrid button:hover,#quickPlaces .quickGrid button:focus-visible{background:#124b45;color:white}
+ @media(max-width:600px){#quickPlaces{padding:15px;max-height:86dvh}#quickPlaces .quickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#quickPlaces h2{font-size:23px}}
+ header{flex-wrap:wrap;gap:8px}
+ header #nine,header #meetErnst,header #meetSigne{display:none}
+ #quickOpen{padding:7px 10px;font-size:13px}
  .panel{top:calc(var(--head) + 10px);max-height:calc(100vh - var(--head) - 175px);overflow:auto}
  #tools{top:calc(var(--head) + 10px)}
  @media(max-width:1120px){#blamesen-nav{top:calc(var(--head) + 4px)}.panel,#tools{top:calc(var(--head) + 52px)}}
  @media(max-width:550px){#blamesen-nav button{font-size:11px;padding:6px 7px}.panel,#tools{top:calc(var(--head) + 45px)}}
  `;
- document.head.append(css);document.body.append(controls,notes);
+ document.head.append(css);document.body.append(controls,notes,quick);
  const head=document.querySelector('header');
  new ResizeObserver(()=>document.documentElement.style.setProperty('--head',head.offsetHeight+'px')).observe(head);
+ const quickOpen=document.createElement('button');quickOpen.id='quickOpen';quickOpen.type='button';quickOpen.textContent='Snabbval';quickOpen.setAttribute('aria-haspopup','dialog');quickOpen.setAttribute('aria-controls','quickPlaces');$('area').after(quickOpen);
+ quickOpen.addEventListener('click',()=>quick.showModal());
+ const blockStops=[
+  ['Guldsmeden',0,-36,35],['Bofinken',0,-33,-35],['Kopparslagaren',1,37,35],['Blåmesen',1,38,-35],['Målaren',2,138,37],['Abborren',2,132,-35],['Snickaren',3,278,37],['Braxen',3,232,-64],['Laken',3,306,-72]
+ ];
+ for(const [name,stage,x,z] of blockStops){const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.search=name.toLocaleLowerCase('sv');b.onclick=()=>{quick.close();stop();frame(stage,true);target.set(x,0,z);yaw=.08;pitch=1.08;radius=42;cut=false;walk=false;$('focusName').textContent='Kvarteret '+name;$('facts').textContent='Översikt över kvarteret '+name+'. Dra för att panorera, använd Rotera för att vrida vyn och välj ett hus i Snabbval.';document.querySelector('.panel').open=true;time(Math.floor(now));dirty=true};$('quickBlocks').append(b)}
+ const addressSelect=$('address9');
+ for(const option of [...addressSelect.options].filter(o=>o.value)){const b=document.createElement('button');b.type='button';b.textContent='Skaragatan '+option.value;b.dataset.search=('skaragatan '+option.value).toLocaleLowerCase('sv');b.onclick=()=>{quick.close();addressSelect.value=option.value;addressSelect.dispatchEvent(new Event('change',{bubbles:true}))};$('quickHouses').append(b)}
+ const people=[
+  ['Elias Theodor Bohlin',()=>{visit9(now);tell9()}],
+  ['Ernst Lefwander',()=>{meetErnst(now);tellErnst()}],
+  ['Signe Hansen',()=>{meetSigne(now);tellSigne()}],
+  ['Carl Westerståhl',()=>{meetBofinken('carl',now);tellBofinken('carl')}],
+  ['Johan Särnqvist',()=>{meetBofinken('johan',now);tellBofinken('johan')}]
+ ];
+ for(const [name,visit] of people){const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.search=name.toLocaleLowerCase('sv');b.onclick=()=>{quick.close();visit()};$('quickPeople').append(b)}
+ $('quickSearch').addEventListener('input',e=>{const query=e.target.value.trim().toLocaleLowerCase('sv');for(const b of quick.querySelectorAll('.quickGrid button'))b.hidden=!!query&&!b.dataset.search.includes(query);for(const section of quick.querySelectorAll('section'))section.hidden=!section.querySelector('.quickGrid button:not([hidden])')});
  function showView(name){
    if(name==='kallor'){notes.showModal();return}
    const gulf=name==='gulf';stop();frame(gulf?2:1);const close=name==='butik', station=name==='esso', yard=name==='gardshus'||name==='vedskjul', yardB=name==='vedskjul';
@@ -1024,22 +1050,26 @@ for(let y of stops){let b=document.createElement('button');b.textContent=y;b.sty
 $('time').oninput=e=>{stop();time(+e.target.value)}
 $('play').onclick=()=>{if(playing)return stop();if(now>2025)time(1850);playing=true;$('play').textContent='Ⅱ Pausa'}
 const centers=[-35,37,87.5,264,136]
+let rotateMode=false
+function setRotateMode(active){rotateMode=!!active;const b=$('rotateView');if(b){b.setAttribute('aria-pressed',String(rotateMode));b.textContent=rotateMode?'↻ Rotera: på':'↻ Rotera'}const h=document.querySelector('.help');if(h)h.textContent=rotateMode?'Rotera: dra · Flytta: högerdra · Zooma: rulla eller nyp':'Flytta: dra · Rotera: högerdra eller välj Rotera · Zooma: rulla eller nyp'}
 function frame(a,bird=false){
  releasePad();area=a;walk=false;$('area').selectedIndex=a;let far=bird||a===4;cut=!far;target.set(centers[a],far?0:3.8,far?18:a===3||a===2||a===0?-10:9);yaw=far?.06:a===3||a===2||a===0?-.25:-2.82;pitch=far?1.06:.39;radius=a===4?Math.max(400,655*innerHeight/innerWidth):far?Math.max(160,205*innerHeight/innerWidth):Math.max(a===2?35:a===0?44:65,a===2?39*innerHeight/innerWidth:59*innerHeight/innerWidth);update()}
 $('area').onchange=e=>frame(e.target.selectedIndex)
-$('bird').onclick=()=>frame(4,true);$('reset').onclick=()=>frame(0);$('hide').onclick=()=>{cut=!cut;update()}
+$('bird').onclick=()=>frame(4,true);$('reset').onclick=()=>{setRotateMode(false);frame(4,true)};$('hide').onclick=()=>{cut=!cut;update()}
 $('walk').onclick=()=>{if(walk)return frame(area);walk=true;target.set(centers[area]+12,1.77,0);pitch=-.11;yaw=area===3||area===2||area===0?1.06:2.08;cut=false;update()}
 function zoom(f){if(walk){target.x-=Math.sin(yaw)*(f<1?2:-2);target.z=clamp(target.z-Math.cos(yaw)*(f<1?2:-2),-7,7)}else radius=clamp(radius*f,7,1300);dirty=true}
 $('plus').onclick=()=>zoom(.8);$('minus').onclick=()=>zoom(1.25)
+$('rotateView').onclick=()=>setRotateMode(!rotateMode)
 canvas.oncontextmenu=e=>e.preventDefault()
 canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY*.001,-.5,.5)))}
 canvas.onpointerdown=e=>{drag[e.pointerId]=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
 canvas.onpointerup=canvas.onpointercancel=e=>{delete drag[e.pointerId];oldDist=0}
 canvas.onpointermove=e=>{let p=drag[e.pointerId];if(!p)return;let dx=e.clientX-p[0],dy=e.clientY-p[1];drag[e.pointerId]=[e.clientX,e.clientY];let a=Object.values(drag);if(a.length>1){let l=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(oldDist&&l)zoom(oldDist/l);oldDist=l;return}
-if(e.buttons===2||e.shiftKey){let k=(walk?10:radius)/innerHeight;target.x-=k*(dx*Math.cos(yaw)+dy*Math.sin(yaw));target.z+=k*(dx*Math.sin(yaw)-dy*Math.cos(yaw))}else{yaw-=dx*.006;pitch=clamp(pitch+dy*.005,walk?-.99:.07,1.54)}update()}
+if((e.pointerType!=='touch'&&(e.buttons===2||e.shiftKey||rotateMode))){yaw-=dx*.006;pitch=clamp(pitch+dy*.005,walk?-.99:.07,1.54)}else{let k=(walk?10:radius)/innerHeight;target.x=clamp(target.x-k*(dx*Math.cos(yaw)+dy*Math.sin(yaw)),-95,370);target.z=clamp(target.z+k*(dx*Math.sin(yaw)-dy*Math.cos(yaw)),-170,95)}update()}
 onkeydown=e=>{keys[e.code]=1};onkeyup=e=>delete keys[e.code];onblur=()=>keys={}
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);dirty=true}
 onresize=resize;resize()
+if(location.search.includes('test=1'))window.navigationAudit=()=>({target:target.toArray(),yaw,pitch,radius,walk,area,rotateMode})
 
 function animateWeather(dt){
  const wind=weatherWind,sideWind=Math.sin((liveWeather?.wind_direction_10m||0)*Math.PI/180)*wind*.2;
