@@ -782,7 +782,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
  }
  function syncStation(){
    const year=Math.floor(now);
-   if(mainModel)mainModel.traverse(o=>{const id=o.userData?.timeline_record_id;if(id)o.visible=!!window.timelineActive?.(id,year)});
+   if(mainModel){mainModel.visible=year===1955||year>=1981;mainModel.traverse(o=>{const id=o.userData?.timeline_record_id;if(id)o.visible=!!window.timelineActive?.(id,year);else if(year>=1981)o.visible=false})}
    const on=window.timelineActive?.('BLAM-01-ESSO-001',Math.floor(now))&&area===1;
    state.station=String(on&&!!stationModel);
    if(stationModel){stationModel.visible=on;const decision=window.timelineDecision?.('BLAM-01-ESSO-001',Math.floor(now));if(decision?.position?.length===3)stationModel.position.set(...decision.position)}
@@ -883,7 +883,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
    model.traverse(o=>{if(/25|1930|1955/.test(o.name))anniversaryParts.push(o);if(/B\s*O\s*D\s*E\s*N|VÄSTGÖTA|Västgöta/i.test(o.name))businessSignParts.push(o)});
    for(const node of anniversaryParts)node.visible=false;
    for(const node of businessSignParts)node.visible=false;
-   vestgo.clear();vestgo.add(model);
+   vestgo.clear();scene.add(model);model.visible=false;
    for(const {g,e} of labels)if(g===vestgo)e.remove();
    state.pilot='ok';state.meshes=meshes;
    try{
