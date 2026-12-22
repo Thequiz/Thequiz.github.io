@@ -183,7 +183,10 @@ async function refreshWeather(){
   const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();applyWeather(data.current);
  }catch(e){$('weather').textContent='Väderdata ej tillgänglig · Lidköping';console.warn('Lidköping weather unavailable',e)}
 }
-setTimeout(refreshWeather,0);setInterval(refreshWeather,10*60*1000);
+
+if(location.search.includes('live=1')){setTimeout(refreshWeather,0);setInterval(refreshWeather,10*60*1000)}
+else {document.getElementById('weather').textContent='Dagsljus · lokal provvy';skyLight.intensity=2.2}
+
 
 
 const rainGeometry=new T.BufferGeometry(),rainArray=new Float32Array(360*6),rainMaterial=new T.LineBasicMaterial({color:0xc8e2ee,transparent:true,opacity:.58});
@@ -332,7 +335,7 @@ box(vestgo,-4.8,3.94,6.03,.16,1.26,.92,'#8e6243');
 box(vestgo,-4.8,3.94,6.52,.17,1.1,.08,'#e5d1a2');
 tag(vestgo,-4.8,3.94,6.58,'VÄSTGÖTABODEN');
 box(vestgo,0,3.42,6.17,1.5,.28,.07,'#e4d7bb');
-tag(vestgo,0,3.42,6.22,'LOHA');
+
 // Esso-stationen från 1948: tak, pelare och pumpar på tomten intill huset.
 // Fotot visar macken bredvid ett hus; sidoplaceringen följer bilden.
 const esso1948=group('Esso · intilliggande tomt vid huset · 1948',61,12,1948,1949,1);
@@ -721,6 +724,107 @@ canvas.addEventListener('pointerup',e=>{
 $('storyClose').onclick=()=>$('story').close()
 
 flush()
+﻿window.addEventListener('DOMContentLoaded',async()=>{
+ const state=document.documentElement.dataset;
+ state.pilot='loading';
+ const controls=document.createElement('nav');
+ controls.id='blamesen-nav';controls.setAttribute('aria-label','Blåmesen, välj vy');
+ controls.innerHTML=`<button data-vy="hela">Huslängan</button><button data-vy="butik">Butiken</button><button data-vy="esso">Esso · jämför</button><button data-vy="kallor">Belägg</button>`;
+ const notes=document.createElement('dialog');
+ notes.id='belagg';
+ notes.innerHTML=`<form method="dialog"><button style="float:right">Stäng</button></form>
+ <small>Blåmesen · Skaragatan 10</small><h2>Vad vet vi om huset?</h2>
+ <p><b>A · Butiken 1955</b><br>Två stora skyltfönster omger en glasad dörr. Den liggande panelen under våningslisten övergår i stående panel ovanför. Blommorna hör till 25-årsjubileet.</p>
+ <p><a target="_blank" rel="noopener" href="https://samlingar.lidkoping.se/carlotta-vm/web/object/420100">Entrén 1955</a> · <a target="_blank" rel="noopener" href="https://samlingar.lidkoping.se/carlotta-vm/web/object/420129">Butiksdetaljer</a></p>
+ <p><b>B · Huslängan och Esso</b><br><a target="_blank" rel="noopener" href="https://samlingar.lidkoping.se/carlotta-vm/web/object/81424">Mellgrens foto 1948–1950</a> visar stationen intill huset. Esso-vyn lägger en tolkning från 1948–1950 intill 1955 års hus. Den äldre tidslinjen placerar stationen på motsatt sida. Stationens utseende 1955 är oklart.</p>
+ <p><b>C · Rekonstruktion</b><br>Fasadmått, kulörer och övriga butikslokaler är tolkningar.</p>
+ <p><b>D · Öppet läge</b><br>Hörnhypotesen bygger på en senare bild. Exakt läge i längan 1955 återstår att bekräfta.</p>`;
+ const warning=document.createElement('span');
+ warning.id='jamforelse';warning.hidden=true;
+ warning.textContent='Jämförelse 1948–50 · ej verifierad 1955';
+ controls.append(warning);warning.textContent="Laddar jämförelsen …";
+ let comparison=false,stationModel;
+ function syncStation(){
+   const on=comparison&&Math.floor(now)===1955&&area===1;
+   state.station=String(on&&!!stationModel);
+   if(stationModel)stationModel.visible=on;
+   warning.hidden=!on;
+   if(!on)comparison=false;
+ }
+ window.syncStation=syncStation;
+ const css=document.createElement('style');css.textContent=`
+ #blamesen-nav{position:fixed;top:calc(var(--head) + 10px);left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:3px;padding:4px;background:#fffaf0;border-radius:12px;box-shadow:0 3px 14px #18363622;white-space:nowrap}
+ #blamesen-nav button{padding:7px 12px;font-size:13px;border:0}
+ #blamesen-nav button[aria-pressed=true]{color:white;background:#124b45}
+ #jamforelse{position:absolute;top:calc(100% + 6px);right:0;background:#66412c;color:#fff8e6;font-weight:600;padding:5px 10px;border-radius:6px;max-width:100%;font-size:12px}
+ #belagg{max-width:min(92vw,450px);max-height:86vh;padding:24px;color:#183636;background:#fffaf0;border-radius:14px;border:0}
+ #belagg h2{font: bold 24px Georgia} #belagg::backdrop{background:#071d1bb3} #belagg a{color:#166154;text-decoration:underline}
+ #belagg:not([open]){display:none}
+ header{flex-wrap:wrap}
+ .panel{top:calc(var(--head) + 10px);max-height:calc(100vh - var(--head) - 175px);overflow:auto}
+ #tools{top:calc(var(--head) + 10px)}
+ @media(max-width:1120px){#blamesen-nav{top:calc(var(--head) + 4px)}.panel,#tools{top:calc(var(--head) + 52px)}}
+ @media(max-width:550px){#blamesen-nav button{font-size:11px;padding:6px 7px}.panel,#tools{top:calc(var(--head) + 45px)}}
+ `;
+ document.head.append(css);document.body.append(controls,notes);
+ const head=document.querySelector('header');
+ new ResizeObserver(()=>document.documentElement.style.setProperty('--head',head.offsetHeight+'px')).observe(head);
+ function showView(name){
+   if(name==='kallor'){notes.showModal();return}
+   stop();frame(1);const close=name==='butik', station=name==='esso';
+   walk=close;cut=!close;
+   if(close){target.set(48.8,1.81,-1.7);pitch=-.093;yaw=Math.PI}
+   else {target.set(station?18:38,station?2.45:4.48,10);yaw=Math.PI+(station?.38:-.18);pitch=.16;radius=Math.max(station?25:33,(station?37:52)*innerHeight/innerWidth)}
+   document.querySelector('.panel').open=false;
+   comparison=station;time(1955);syncStation();
+   for(const button of controls.querySelectorAll('button'))if(button.dataset.vy!=='kallor')button.setAttribute('aria-pressed',String(button.dataset.vy===name));
+   dirty=true
+ }
+ controls.onclick=e=>{if(e.target.dataset.vy)showView(e.target.dataset.vy)};
+ for(const id of ['time','area','play','ticks','walk','reset','bird','view9','address9'])$(id)?.addEventListener(id==='area'||id==='address9'?'change':id==='time'?'input':'click',()=>{for(const b of controls.children)b.removeAttribute('aria-pressed')});
+ showView('hela');
+ if(location.search.includes('test=1')) window.oversikt=()=>groups.filter(g=>g.visible&&g.scale.y>.01).map(g=>{
+   const box=new T.Box3().setFromObject(g);
+   return [g.name,...box.min.toArray(),...box.max.toArray()];
+ });
+ try {
+   const {GLTFLoader}=await import('./GLTFLoader.js');
+   const {scene:model}=await new GLTFLoader().loadAsync('./models/Webb_v004.glb');
+   const groundNodes=[];
+   model.traverse(o=>{if(/^Mark/i.test(o.name))groundNodes.push(o)});
+   for(const node of groundNodes)node.removeFromParent();
+   let meshes=0;
+   model.traverse(o=>{if(o.isMesh){meshes++;o.castShadow=!o.material.transparent;o.receiveShadow=true}});
+   if(!meshes)throw Error('Tom modell');
+   model.position.set(-10.8,.16,5.5);
+   vestgo.clear();vestgo.add(model);
+   for(const {g,e} of labels)if(g===vestgo)e.remove();
+   state.pilot='ok';state.meshes=meshes;
+   try{
+     const result=await new GLTFLoader().loadAsync('./models/Esso_v004.glb');
+     stationModel=result.scene;
+     stationModel.position.copy(model.position);
+     stationModel.traverse(o=>{if(o.isMesh){o.castShadow=!o.material.transparent;o.receiveShadow=true}});
+     vestgo.add(stationModel);
+     if(location.search.includes('test=1'))window.kontrollera=()=>[model,stationModel,esso1948,lefwanders,...groups.filter(g=>g.name==='Blåmesen_05')].map(g=>{
+        const box=new T.Box3().setFromObject(g);
+        return [g.name,g.visible&&(!vestgo.children.includes(g)||vestgo.visible),...box.min.toArray(),...box.max.toArray()];
+     });state.esso='ok';warning.textContent='Jämförelse 1948–50 · ej verifierad 1955';syncStation();
+   }catch(e){state.esso='error';console.warn(e);warning.textContent='Jämförelsen är inte tillgänglig.'}
+   dirty=true;update();
+ } catch(e) {
+   state.pilot='fallback';
+   console.warn('Visar ursprunglig 1955-modell.',e);
+   const note=document.createElement('div');
+   note.style='position:fixed;top:20%;left:10px;background:#fff2ce;color:#473623;padding:8px;z-index:90';
+   note.textContent='Reservvy · ursprunglig modell från webben';document.body.append(note);
+ }
+});
+
+
+
+
+
 async function attachBlenderModel(g,url){
  try{
   const response=await fetch(url,{cache:'force-cache'});if(!response.ok)throw new Error('HTTP '+response.status);
@@ -796,8 +900,8 @@ function recordBlue(y){
  if(y<1940)return ['1914 · Lefwanderska gården','Carlotta anger Skaragatan 8–10 och benämningen Carl Lefwanders gård. F001 från 1913 visar Ernst Lefwanders butik, men källorna fastställer inte släktskapet eller butikens exakta livslängd.',[museum,f1]]
  if(y===1940)return ['1940 · Damfrisering','F002 visar en östlig vy längs Skaragatan och nämner Lefwanders damfrisering. Arkivtextens vänsterangivelser motsäger varandra och lokalen har därför inte kunnat säkert placeras i en viss dörr.',[f2]]
  if(y<1948)return ['1941–1947 · Osäker mellanperiod','Det finns inte här en daterad fasadbild för varje år. Fasadens kontinuitet mellan 1940 och 1948 är en modellantagelse; verksamhet och skyltar visas bara när källorna stödjer dem.',[f2]]
- if(y<1955)return ['1948 · Esso vid hörnet','Fotona med 1948 i filnamnet visar Esso-macken bredvid ett äldre tvåvåningshus och ett hängande träd intill macken. Trädet är modellerat vid stationens sida. Macken och trädet hör till tomten bredvid huset, inte ute i gatan; exakt tomtgräns och koppling till nr 8 eller 10 är inte fastställda.',[f9,f11]]
- if(y<1970)return ['1955 · Västgötaboden','Det daterade fotot visar en lång sammanhängande träfasad med flera butiksöppningar. Västgötaboden är en skylt vid en butikslokal i fasaden; LOHA syns vid en dörr. Bilden visar inte att huset halverats eller rivits och fastställer inte vilket av nr 8 eller 10 som syns. Butikens exakta avgränsning är inte säker.',[['Västgötaboden · foto 1955',''],f2]]
+ if(y<1955)return ['Esso · jämförelse 1948','Mellgrens foto från 1948–1950 visar Esso vid huslängan. Tidslinjen visar stationen 1948 i en äldre lägestolkning. Välj Esso för att pröva den andra gaveln. Tomtgräns och stationsmått är tolkningar.',[['Vänermuseet · Fo 1992/0269','https://samlingar.lidkoping.se/carlotta-vm/web/object/81424']]]
+ if(y<1970)return ['Västgötaboden · foto 1955','Jubileumsbilden från Skaragatan 10 visar butiksentrén mellan två skyltfönster. År 1955 visar modellen ett möjligt läge nära gaveln. Övriga år visas huslängan förenklat.',[['Vänermuseet · 1955','https://samlingar.lidkoping.se/carlotta-vm/web/object/420100'],['Butiksdetaljer','https://samlingar.lidkoping.se/carlotta-vm/web/object/420129']]]
  if(y<1976)return ['1970-talet · Lefwanderska gården','Nicolai Gille F009 visar korsningen Hagagatan/Skaragatan, med Lefwanderska gården och frisör, fotograferad västerut. Fotot är daterat till årtiondet, inte ett exakt år. Fasad och placering i modellen är tolkade från vyn.',[f9,f11,f12]]
  if(y===1976)return ['1976 · Hedvalls flyttar från nr 8','Häftet återger en annons från 25 oktober 1976 där Hedvalls färghandel flyttar från nr 8 till nr 1 inför stadshusplanerna. Rivningsdatum och byggnadernas fullständiga utbredning är inte belagda.',[booklet,f9]]
  if(y<1981)return ['1977–1980 · Övergången till stadshuset','Nicolai Gille F009 visar Lefwanderska gården någon gång på 1970-talet. Häftet daterar Hedvalls flytt från nr 8 till 25 oktober 1976. F008 säger att grunden läggs till kommunhuset men saknar årtal. Tore Hartung anger byggarbete i månader före invigningen i september 1981. Ingen av uppgifterna fastställer rivningsåret eller fasaden under varje mellanår.',[booklet,f9,town,['S:t Nicolai Gille · Blåmesen F008 · odaterat','https://www.nicolaigille.se/category/lidkoping/page/185/']]]
@@ -820,7 +924,7 @@ function blueYear(y){
  $('event').textContent='Blåmesen · '+title
 }
 
-function update(){
+function update(){window.syncStation?.();
 let y=Math.floor(now);$('year').textContent=y;$('time').value=now;
 let f=info[area];$('focusName').textContent=f[0];$('facts').textContent=area===0&&y<1929?(y<1900?'För 1850 saknas säkra fasader. Grå stödvolymer är odaterade.':'Äldre kvartersbild tolkad från tidiga fotografier. Exakta husgränser saknas.'):f[1];$('pin').textContent=f[2];
 $('event').textContent=y<1854?'1850 · Kartstöd. Tom yta betyder att uppgifter saknas.':y<1900?'1851 · Huset vid Skaragatan 3 stod klart efter branden 1849. Två affärslokaler låg mot Skaragatan, bageriet mot Östergatan.':y<1906?'1904 · Lindköpings Kontanthandel startar i Gamla staden.':y<1907?'1906 · Lindköpings Kontanthandel flyttar till Skaragatan 3.':y<1913?'1907 · Matsalar vid hörnet Gamla Stadens torg 5 och Skaragatan 1.':y<1922?'1913 · Signe Hansens butik öppnar vid Skaragatan 3.':y<1929?'1922 · Vera-Magasinet öppnar vid nr 1.':y<1936?'1929 · Nr 4 uppges vara byggt detta år.':y<1941?'1936 · Hildur Gustavsson tar över bageriet och kallar det Gamla Stadens Hembageri. Kafé Linnéa finns också vid nr 3.':y<1950?'1941 · Svea-Magasinet öppnar vid nr 1.':y<1956?'1950-tal · Verkstadsmotiv vid Abborren. Välj etapp 3.':y<1960?'1956 · Uppgivet byggår vid nr 19. Välj etapp 4.':y<1963?'1960 · Senare ombyggnader i kvarteren. Signe Hansens butik vid nr 3 upphör 1963.':y<1973?'1963 · Signe Hansens butik upphör. Bageriet vid nr 3 fortsätter.' :y<1981?'1973 · Det äldre huset vid nr 26 revs. Utbyggnaden är schematisk.':y<2019?'1981 · Det nya stadshuset invigs på Lefwanderska gårdens tomt.':y<2026?'2019 · Gamla Stadens Hembageri hade upphört.':'Nutida fototolkning · Dra bakåt till butikernas år.';
@@ -840,15 +944,15 @@ if(['ÅKESSONS TOBAK','BERTIL KARLSSON & CO','ÄNGHAGENS TELESERVICE'].includes(
 if(g===old9||g===shop9)val=g===shop9&&now<1930?0:now>=+$('demo').value?0:ease((now-from+1.5)/1.5);
 if(guildLayers.includes(g))val=y>=from&&y<to?1:0
 if(g===lefwanders)val=y>=1913&&y<1981&&y!==1955?1:0
-if(g===vestgo)val=y===1955?1:0
-if(g===esso1948)val=y===1948?1:0
+if(g===vestgo){val=y===1955?1:0;document.documentElement.dataset.shown=String(!!val)}
+if(g.name==='Blåmesen_05'&&y===1948){val=0;g.scale.y=0} if(g===esso1948)val=y===1948?1:0
 if(g.userData.plantKind==='pollard')val=y>=1900&&y<1948?1:0
 if(g===courtyardTree)val=y===1900?1:0
 if(g===essoWillow)val=y===1948?1:0
 if(townHallTrees.includes(g))val=y>=1981?1:0
 if(g===blaamesen)val=y>=1981?1:0
 if(g===old9&&now<1900)val=0;if(g===orig9)val=now>=1900&&now<1930?1:0;
-if(g!==ground)val*=lift;if(guildLayers.includes(g)||g===lefwanders||g===blaamesen)g.scale.y=val;g.userData.goal=val;g.visible=(val>.001||g.scale.y>.002)&&!(side&&cut&&!walk&&side*Math.cos(yaw)>.25)}
+if(g!==ground)val*=lift;if(guildLayers.includes(g)||[lefwanders,vestgo,esso1948,essoWillow,blaamesen].includes(g))g.scale.y=val;g.userData.goal=val;g.visible=(val>.001||g.scale.y>.002)&&!(side&&cut&&!walk&&side*Math.cos(yaw)>.25)}
 dirty=true}
 function stop(){playing=false;$('play').textContent='▶ Spela'}
 function time(v){now=clamp(v,1850,2026);update()}
@@ -900,11 +1004,11 @@ if(walk&&dirty){
 if(!dirty)return;dirty=false
 let vec=new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))
 if(walk){camera.position.copy(target);camera.lookAt(target.clone().sub(vec))}else{camera.position.copy(target).addScaledVector(vec,radius);camera.lookAt(target)}
-sun.target.position.copy(target);sun.position.copy(target).add(new T.Vector3(-54,88,68));sun.castShadow=walk||radius<235
+sun.target.position.copy(target);sun.position.copy(target).add(new T.Vector3(54,75,[1948,1955].includes(Math.floor(now))?-68:68));sun.castShadow=walk||radius<235
 camera.updateMatrixWorld();show9();updateErnst();updateSigne();updateBofinken();renderer.render(scene,camera)
 let used=[]
 for(let {g,e,p} of labels){let b=g.localToWorld(p.clone()).project(camera),x=(b.x+1)*innerWidth/2,y=(1-b.y)*innerHeight/2
-let ok=g.visible&&b.z<1&&b.z>0&&x>30&&x<innerWidth-30&&y>95&&y<innerHeight-115&&(g===ground?(!walk&&radius>135):(walk||radius<=135))&&!used.some(([a,c])=>Math.abs(a-x)<88&&Math.abs(c-y)<29)
+let ok=!(area===1&&Math.floor(now)===1955)&&g.visible&&b.z<1&&b.z>0&&x>30&&x<innerWidth-30&&y>95&&y<innerHeight-115&&(g===ground?(!walk&&radius>135):(walk||radius<=135))&&!used.some(([a,c])=>Math.abs(a-x)<88&&Math.abs(c-y)<29)
 e.hidden=!ok;if(ok){used.push([x,y]);e.style.left=x+'px';e.style.top=y+'px'}}
 }
 $('info').onclick=()=>{stop();$('notes').showModal()};$('close').onclick=()=>$('notes').close()
