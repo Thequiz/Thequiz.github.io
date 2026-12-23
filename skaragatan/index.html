@@ -751,6 +751,8 @@ window.addEventListener('DOMContentLoaded',async()=>{
  warning.textContent='Vald placering · stationsår osäkra';
  controls.append(warning);warning.textContent="Laddar jämförelsen …";
  let comparison=false,mainModel,stationModel,gulfModel,yardModel,shedModel,logPileModel,anniversaryParts=[],businessSignParts=[];
+ const BLAM_WEB_TRANSFORM={yaw:Math.PI,position:[58.129,.16,9.826]};
+ const placeBlamesenRoot=node=>{node.rotation.y=BLAM_WEB_TRANSFORM.yaw;node.position.set(...BLAM_WEB_TRANSFORM.position)};
  function createGulfStation(){
    const g=new T.Group();g.name='Gulf · Skaragatan 11 · C-rekonstruktion';
    const box=(name,size,color,x,y,z)=>{const m=obj(g,new T.BoxGeometry(...size),color);m.name=name;m.position.set(x,y,z);return m};
@@ -786,13 +788,14 @@ window.addEventListener('DOMContentLoaded',async()=>{
    const year=Math.floor(now);
    if(mainModel){
      const hasContext=year>=1915&&year<1981;
-     mainModel.visible=year===1955||year>=1981||hasContext;
+     mainModel.visible=hasContext;
      const underContext=o=>{let p=o;while(p&&p!==mainModel){if(String(p.userData?.timeline_record_id||'').startsWith('BLAM-CTX-'))return true;p=p.parent}return false};
-     mainModel.traverse(o=>{const id=o.userData?.timeline_record_id;if(id){const isContext=String(id).startsWith('BLAM-CTX-');o.visible=!!window.timelineActive?.(id,year)&&(isContext||year===1955||(year>=1981&&id==='BLAM-02-TOWN-001'))}else if(year>=1981&&o!==mainModel)o.visible=false;else if(year<1955&&o!==mainModel&&!underContext(o))o.visible=false})
+     const standaloneIds=['BLAM-02-OUTB-A','BLAM-02-OUTB-B','BLAM-02-OUTB-LOGS'];
+     mainModel.traverse(o=>{const id=o.userData?.timeline_record_id;if(id){const isContext=String(id).startsWith('BLAM-CTX-'),continuous=['BLAM-02-STRUCT-001','BLAM-01-ESSO-001'].includes(String(id));o.visible=!standaloneIds.includes(String(id))&&!!window.timelineActive?.(id,year)&&(isContext||continuous||year===1955||(year>=1981&&id==='BLAM-02-TOWN-001'))}else if(year>=1981&&o!==mainModel)o.visible=false;else if(year<1955&&o!==mainModel&&!underContext(o))o.visible=false})
    }
    const on=window.timelineActive?.('BLAM-01-ESSO-001',Math.floor(now))&&area===1;
    state.station=String(on&&!!stationModel);
-   if(stationModel){stationModel.visible=on;const decision=window.timelineDecision?.('BLAM-01-ESSO-001',Math.floor(now));if(decision?.position?.length===3)stationModel.position.set(...decision.position)}
+   if(stationModel){stationModel.visible=false}
    warning.hidden=!on;
 
    const gulfOn=area===2&&!!window.timelineActive?.('SKG009-GULF-001',year);
@@ -853,8 +856,8 @@ window.addEventListener('DOMContentLoaded',async()=>{
    const focusModel=yardB?shedModel:yardModel;
    if(yard&&focusModel){const bounds=new T.Box3().setFromObject(focusModel),size=bounds.getSize(new T.Vector3());target.copy(bounds.getCenter(new T.Vector3()));yaw=yardB?Math.PI/2:.12;pitch=yardB?.25:.34;radius=Math.max(yardB?14:8,Math.max(size.x,size.y,size.z)*(yardB?1.8:1.1));cut=false}
    else if(gulf){target.set(82,2.9,-6.5);pitch=.16;yaw=Math.PI-.25;radius=Math.max(42,52*innerHeight/innerWidth)}
-   else if(close){target.set(48.8,1.81,-1.7);pitch=-.093;yaw=Math.PI}
-   else {target.set(station?18:38,station?2.45:4.48,10);yaw=Math.PI+(station?.38:-.18);pitch=.16;radius=Math.max(station?25:33,(station?37:52)*innerHeight/innerWidth)}
+   else if(close){target.set(47.3,1.81,13.8);pitch=-.093;yaw=Math.PI}
+   else {target.set(station?22:47.3,station?2.45:4.48,station?14:15);yaw=Math.PI+(station?.38:0);pitch=.16;radius=station?Math.max(25,37*innerHeight/innerWidth):Math.min(24,Math.max(23,33*innerHeight/innerWidth))}
    document.querySelector('.panel').open=false;
     comparison=station;if(gulf){time(1950);syncStation();$('focusName').textContent='Målaren · Skaragatan 11';$('facts').textContent='Gulf-stationen visas till höger om Målaren som en C-klassad arbetsrekonstruktion. Nya Lidköpings-Tidningen 5 juli 1950 anger att bensinförsäljningen upphör 15 juli; årsmodellen döljer stationen från 1951.';$('pin').textContent='Gulf · vald högerplacering · C-geometri'}else{time(1955);syncStation()}
    for(const button of controls.querySelectorAll('button'))if(button.dataset.vy!=='kallor')button.setAttribute('aria-pressed',String(button.dataset.vy===name));
@@ -886,7 +889,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
    let meshes=0;
    model.traverse(o=>{if(o.isMesh){meshes++;o.castShadow=!o.material.transparent;o.receiveShadow=true}});
    if(!meshes)throw Error('Tom modell');
-   model.position.set(-10.8,.16,5.5);
+   placeBlamesenRoot(model);
    model.traverse(o=>{if(/25|1930|1955/.test(o.name))anniversaryParts.push(o);if(/B\s*O\s*D\s*E\s*N|VÄSTGÖTA|Västgöta/i.test(o.name))businessSignParts.push(o)});
    for(const node of anniversaryParts)node.visible=false;
    for(const node of businessSignParts)node.visible=false;
@@ -896,20 +899,20 @@ window.addEventListener('DOMContentLoaded',async()=>{
    try{
      const result=await new GLTFLoader().loadAsync('./Esso.glb');
      stationModel=result.scene;
-     stationModel.position.copy(model.position);
+     placeBlamesenRoot(stationModel);
      stationModel.traverse(o=>{if(o.isMesh){o.castShadow=!o.material.transparent;o.receiveShadow=true}});
      vestgo.add(stationModel);
       try{gulfModel=createGulfStation();state.gulfModel='ok'}catch(gulfError){state.gulfModel='error';console.warn('Gulf-modellen kunde inte skapas.',gulfError)}
-   if(location.search.includes('test=1'))window.kontrollera=()=>[model,stationModel,esso1948,essoWillow,lefwanders,vestgo,...groups.filter(g=>g.name==='Blåmesen_05')].map(g=>{
+   if(location.search.includes('test=1'))window.skgPlacementAudit=()=>{const ids=['BLAM-02-STRUCT-001','BLAM-CTX-REAR-001','BLAM-CTX-SIDE-A-001','BLAM-CTX-SIDE-B-001','BLAM-02-OUTB-A','BLAM-02-OUTB-B','BLAM-01-ESSO-001'];const byId={};model.traverse(o=>{const id=o.userData?.timeline_record_id;if(ids.includes(id)){const box=new T.Box3().setFromObject(o);if(!byId[id])byId[id]=box;else byId[id].union(box)}});const pack=n=>{const b=new T.Box3().setFromObject(n);return{min:b.min.toArray(),max:b.max.toArray(),position:n.position.toArray(),yaw:n.rotation.y,visible:n.visible}};return{byId:Object.fromEntries(Object.entries(byId).map(([k,b])=>[k,{min:b.min.toArray(),max:b.max.toArray()}])),extras:{station:pack(stationModel),yard:pack(yardModel),shed:pack(shedModel),logs:pack(logPileModel)},mapGroups:groups.filter(g=>/^Blåmesen_0[1-5]$/.test(g.name)).map(g=>({name:g.name,visible:g.visible,goal:g.userData.goal,scale:g.scale.y}))}};if(location.search.includes('test=1'))window.kontrollera=()=>[model,stationModel,esso1948,essoWillow,lefwanders,vestgo,...groups.filter(g=>g.name==='Blåmesen_05')].map(g=>{
         const box=new T.Box3().setFromObject(g);
         return [g.name,g.visible&&(!vestgo.children.includes(g)||vestgo.visible),...box.min.toArray(),...box.max.toArray()];
    });state.esso='ok';warning.textContent='Vald placering · 1939–1959 (osäkert intervall)';syncStation();
      const yardResult=await new GLTFLoader().loadAsync('./Gardshus_A.glb');
-     yardModel=yardResult.scene;yardModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(yardModel);state.yard='ok';syncStation();
+     yardModel=yardResult.scene;placeBlamesenRoot(yardModel);yardModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(yardModel);state.yard='ok';syncStation();
      const shedResult=await new GLTFLoader().loadAsync('./Vedskjul_B.glb');
-     shedModel=shedResult.scene;shedModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(shedModel);state.shed='ok';syncStation();
+     shedModel=shedResult.scene;placeBlamesenRoot(shedModel);shedModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(shedModel);state.shed='ok';syncStation();
      const logsResult=await new GLTFLoader().loadAsync('./Vedskjul_B_ved.glb');
-     logPileModel=logsResult.scene;logPileModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(logPileModel);state.wood='ok';syncStation();
+     logPileModel=logsResult.scene;placeBlamesenRoot(logPileModel);logPileModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(logPileModel);state.wood='ok';syncStation();
    }catch(e){state.esso='error';console.warn(e);warning.textContent='Jämförelsen är inte tillgänglig.'}
    dirty=true;update();
  } catch(e) {
@@ -1043,27 +1046,28 @@ for(let g of groups){let {from,to,side}=g.userData;let val=from?ease((now-from+1
 if(['ÅKESSONS TOBAK','BERTIL KARLSSON & CO','ÄNGHAGENS TELESERVICE'].includes(g.name)&&now>=1977)val=0;if(g===modern9)val=window.timelineActive('SKG009-STRUCT-002',y)?1:0;
 if(g===old9)val=window.timelineActive('SKG009-STRUCT-001',y)&&y>=1930?1:0;if(g===shop9)val=window.timelineActive('SKG009-SHOP-001',y)?1:0;
 if(guildLayers.includes(g))val=y>=from&&y<to?1:0
-if(g===lefwanders)val=window.timelineActive('BLAM-02-STRUCT-001',y)&&y<1930?1:0
-if(g===vestgo)val=window.timelineActive('BLAM-02-STRUCT-001',y)&&y>=1930&&y!==1955?1:0
+if(g===lefwanders)val=window.timelineActive('BLAM-02-STRUCT-001',y)&&y<1915?1:0
+if(g===vestgo)val=0
 if(g.name==='Blåmesen_05'&&y===1948){val=0;g.scale.y=0} if(g===esso1948){val=0;g.scale.y=0}
 if(g.userData.plantKind==='pollard')val=window.timelineActive('BLA-TREE-001',y)?1:0
 if(g===courtyardTree)val=window.timelineActive('BLA-TREE-002',y)?1:0
 if(g===essoWillow){val=0;g.scale.y=0}
 if(townHallTrees.includes(g))val=y>=1981?1:0
 if(g===blaamesen)val=y>=1981?1:0
+if(/^Blåmesen_0[1-5]$/.test(g.name)&&y>=1915&&y<1981){val=0;g.scale.y=0}
 if(g===orig9)val=y<1930?1:0;
 if(g!==ground)val*=lift;if(guildLayers.includes(g)||[lefwanders,vestgo,esso1948,essoWillow,blaamesen].includes(g))g.scale.y=val;g.userData.goal=val;g.visible=(val>.001||g.scale.y>.002)&&!(side&&cut&&!walk&&side*Math.cos(yaw)>.25)}
 dirty=true}
 function stop(){playing=false;$('play').textContent='▶ Spela'}
-function time(v){now=clamp(v,1850,2026);update()}
+function time(v){now=clamp(v,1850,2026);if(area===1&&!walk)target.x=now>=1981?38:47.3;update()}
 for(let y of stops){let b=document.createElement('button');b.textContent=y;b.style.left=((y-1850)/176*100)+"%";b.onclick=()=>{stop();time(y)};tick.append(b)}
 $('time').oninput=e=>{stop();time(+e.target.value)}
 $('play').onclick=()=>{if(playing)return stop();if(now>2025)time(1850);playing=true;$('play').textContent='Ⅱ Pausa'}
-const centers=[-35,37,87.5,264,136]
+const centers=[-35,47.3,87.5,264,136]
 let rotateMode=false
 function setRotateMode(active){rotateMode=!!active;const b=$('rotateView');if(b){b.setAttribute('aria-pressed',String(rotateMode));b.textContent=rotateMode?'↻ Rotera: på':'↻ Rotera'}const h=document.querySelector('.help');if(h)h.textContent=rotateMode?'Rotera: dra · Flytta: högerdra · Zooma: rulla eller nyp':'Flytta: dra · Rotera: högerdra eller välj Rotera · Zooma: rulla eller nyp'}
 function frame(a,bird=false){
- releasePad();area=a;walk=false;$('area').selectedIndex=a;let far=bird||a===4;cut=!far;target.set(centers[a],far?0:3.8,far?18:a===3||a===2||a===0?-10:9);yaw=far?.06:a===3||a===2||a===0?-.25:a===1?2.55:-2.82;pitch=far?1.06:.39;radius=a===4?Math.max(400,655*innerHeight/innerWidth):far?Math.max(160,205*innerHeight/innerWidth):Math.max(a===2?35:a===0?44:65,a===2?39*innerHeight/innerWidth:59*innerHeight/innerWidth);update()}
+ releasePad();area=a;camera.fov=a===1?70:42;camera.updateProjectionMatrix();walk=false;$('area').selectedIndex=a;let far=bird||a===4;cut=!far;target.set(centers[a],far?0:3.8,far?18:a===3||a===2||a===0?-10:9);yaw=far?.06:a===3||a===2||a===0?-.25:a===1?Math.PI:-2.82;pitch=far?1.06:.39;radius=a===4?Math.max(400,655*innerHeight/innerWidth):far?Math.max(160,205*innerHeight/innerWidth):Math.max(a===2?35:a===0?44:a===1?23:65,a===2?39*innerHeight/innerWidth:a===1?Math.min(24,33*innerHeight/innerWidth):59*innerHeight/innerWidth);update()}
 $('area').onchange=e=>frame(e.target.selectedIndex)
 $('bird').onclick=()=>frame(4,true);$('reset').onclick=()=>{setRotateMode(false);frame(4,true)};$('hide').onclick=()=>{cut=!cut;update()}
 $('walk').onclick=()=>{if(walk)return frame(area);walk=true;target.set(centers[area]+12,1.77,0);pitch=-.11;yaw=area===3||area===2||area===0?1.06:2.08;cut=false;update()}
@@ -1336,7 +1340,7 @@ function updateSigne(){
  if(!signeHello.hidden){signeHello.style.left=clamp(innerWidth*(1+loc.x)/2,118,innerWidth-118)+'px';signeHello.style.top=Math.max(121,innerHeight*(1-loc.y)/2)+'px'}
 }
 
-function show9(){document.body.classList.toggle("walk9",walk);if(camera.fov!==(walk?63:42)){camera.fov=walk?63:42;camera.updateProjectionMatrix()}
+function show9(){document.body.classList.toggle("walk9",walk);let fov=walk?63:area===1?(now>=1981?88:70):42;if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
  const end=1977
  if(seasons.length===3){
   for(let g of [old9,shop9,orig9])for(let o of g.children)o.visible=false
