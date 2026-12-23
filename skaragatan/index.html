@@ -1054,7 +1054,7 @@ if(g===courtyardTree)val=window.timelineActive('BLA-TREE-002',y)?1:0
 if(g===essoWillow){val=0;g.scale.y=0}
 if(townHallTrees.includes(g))val=y>=1981?1:0
 if(g===blaamesen)val=y>=1981?1:0
-if(/^Blåmesen_0[1-5]$/.test(g.name)&&y>=1915&&y<1981){val=0;g.scale.y=0}
+if(/^Blåmesen_0[1-5]$/.test(g.name)&&y<1981){val=0;g.scale.y=0}
 if(g===orig9)val=y<1930?1:0;
 if(g!==ground)val*=lift;if(guildLayers.includes(g)||[lefwanders,vestgo,esso1948,essoWillow,blaamesen].includes(g))g.scale.y=val;g.userData.goal=val;g.visible=(val>.001||g.scale.y>.002)&&!(side&&cut&&!walk&&side*Math.cos(yaw)>.25)}
 dirty=true}
