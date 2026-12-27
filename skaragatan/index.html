@@ -400,7 +400,6 @@ for(const row of [
  ['Braxen · 20–22',191,253,1,10.8,14,'#897a5c',1962,9999,3,9.5,true],
  ['Snickaren · 27–31',281,338,-1,10.45,14,'#ded4c1',2026,9999,3,9.4,true],
  ['Laken · 24',267,322,1,4.7,15,'#b3a58b',1973,9999,1,9],
- ['Laken · 26',322,336,1,6.6,17,'#d4cbb6',2026,9999,2,9],
  ['Målaren · 11–17',99.6,115,-1,3.7,9,'#984e39',2026,9999,1,11],
  ['Målaren · 11–17',115,128,-1,12.58,40.5,'#984e39',2026,9999,4,11,true],
  ['Målaren · 11–17',128,149,-1,3.7,9,'#984e39',2026,9999,1,11],
@@ -623,8 +622,6 @@ for(const [name,x,start,end] of [['MATSALAR',-59.65,1907,1908],['VERA-MAGASINET'
 }
 house('19 · C · Snickaren',214,240,-1,10.3,11,'#d8cfbd',1956,9999,19,9.4)
 house('23–25 · C · Snickaren',240,281,-1,10.6,12,'#d8cfbd',1960,9999,23,9.9)
-let laken=house('26 · D · revs 1973',324,338,1,9.2,10,'#ded8c5',1918,1973,4,9.6)
-for(let x of [-3.8,0,3.8]){box(laken,x,10.9,5.35,1.4,1.55,1.15,'#ded8c5');opening(laken,x,11.05,5.96,.82,.95,'#d1c8b7','#39494c',2)}
 house('14–18 · C/D · flerbostadshus',119,163,1,10.2,9,'#d7cdbb',1950,1969,19)
 for(let [n,p] of Object.entries(geo.B)){
  let a=p[0];if(!/^(Abborren|Braxen|Snickaren|Målaren|Laken)/.test(n))continue;
@@ -710,7 +707,7 @@ function representative(i,x,z){
  const badge=obj(g,new T.SphereGeometry(.12,10,8),'#f4d36a');badge.position.set(.33,1.28,.34);
  scene.add(g);reps.push(g);tag(g,0,2.85,0,stories[i][0]+' · klicka')
 }
-[[-35,13],[-15,13],[25,13],[55,13],[95,13],[145,13],[225,13],[260,13],[330,13]].forEach((p,i)=>i!==0&&i!==3&&i!==4&&representative(i,p[0],p[1]));
+[[-35,13],[-15,13],[25,13],[55,13],[95,13],[145,13],[225,13],[260,13],[330,6]].forEach((p,i)=>i!==0&&i!==3&&i!==4&&representative(i,p[0],p[1]));
 let ray=new T.Raycaster(),pointer=new T.Vector2(),downPoint=null;
 canvas.addEventListener('pointerdown',e=>{downPoint=[e.clientX,e.clientY]});
 canvas.addEventListener('pointerup',e=>{
@@ -835,7 +832,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
  const quickOpen=document.createElement('button');quickOpen.id='quickOpen';quickOpen.type='button';quickOpen.textContent='Snabbval';quickOpen.setAttribute('aria-haspopup','dialog');quickOpen.setAttribute('aria-controls','quickPlaces');$('area').after(quickOpen);
  quickOpen.addEventListener('click',()=>quick.showModal());
  const blockStops=[
-  ['Guldsmeden',0,-36,35],['Bofinken',0,-33,-35],['Kopparslagaren',1,37,35],['Blåmesen',1,38,-35],['Målaren',2,138,37],['Abborren',2,132,-35],['Snickaren',3,278,37],['Braxen',3,232,-64],['Laken',3,332.5,-30]
+  ['Guldsmeden',0,-36,35],['Bofinken',0,-33,-35],['Kopparslagaren',1,37,35],['Blåmesen',1,38,-35],['Målaren',2,138,37],['Abborren',2,132,-35],['Snickaren',3,278,37],['Braxen',3,232,-64],['Laken',3,331,13.35]
  ];
  for(const [name,stage,x,z] of blockStops){const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.search=name.toLocaleLowerCase('sv');b.onclick=()=>{quick.close();stop();frame(stage,true);target.set(x,0,z);yaw=.08;pitch=1.08;radius=42;cut=false;walk=false;$('focusName').textContent='Kvarteret '+name;$('facts').textContent='Översikt över kvarteret '+name+'. Dra för att panorera, använd Rotera för att vrida vyn och välj ett hus i Snabbval.';document.querySelector('.panel').open=true;time(Math.floor(now));dirty=true};$('quickBlocks').append(b)}
  const addressSelect=$('address9');
@@ -882,23 +879,23 @@ window.addEventListener('DOMContentLoaded',async()=>{
  try {
    const {GLTFLoader}=await import('./GLTFLoader.js');
    const lakenMode=new URLSearchParams(location.search).get('vy')==='laken';
-const {scene:model}=await new GLTFLoader().loadAsync(lakenMode?'./laken/Laken_tidsresa_v01.glb':'./Butik.glb');
-if(lakenMode){
-  const stageDefs=[['Före 1951',-36,1850,1951],['1951',-12,1951,1960],['1960–1972',12,1960,1973],['1973–2014',30,1973,2020],['2020-tal',48,2020,9999]];
-  const stageGroups=stageDefs.map(([name,center,from,to])=>group('Laken · '+name,332.5,-30,from,to,0));
-  for(const item of [...model.children]){
-    const label=(item.name||"").toLocaleLowerCase("sv");if(label.startsWith("tidslager")){item.visible=false;continue}const itemX=new T.Box3().setFromObject(item).getCenter(new T.Vector3()).x;const i=label.includes("före 1951")?0:label.includes("1951")?1:label.includes("1960")?2:label.includes("1973–2014")?3:(label.includes("1973 → nutid")||label.includes("verksamheter mot gata")||label.includes("tidslinjebas.003"))?4:stageDefs.reduce((best,d,j)=>Math.abs(itemX-d[1])<Math.abs(itemX-stageDefs[best][1])?j:best,0);
-    item.position.x-=stageDefs[i][1];item.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});stageGroups[i].add(item);
-  }
-  for(const g of stageGroups){g.position.y=.12;g.rotation.y=Math.PI/2;g.scale.setScalar(.48)}
-  frame(3,true);target.set(332.5,2,-30);yaw=1.35;pitch=.62;radius=90;cut=false;walk=false;time(1951);
-  $('focusName').textContent='Kvarteret Laken · Skaragatan 26';
-  $('facts').textContent='Tidslagren ligger på ungefärlig plats i stadskartan. Välj årtal på tidslinjen för att se bebyggelsen förändras.';
-  $('pin').textContent='Schematiska volymer; exakta husmått och bildår är inte fastställda.';
-  dirty=true;return;
-}
-mainModel=model;if(location.search.includes("test=1"))window.skgTestModel=model;const groundNodes=[];
-   model.traverse(o=>{if(/^Mark/i.test(o.name))groundNodes.push(o)});
+    const {scene:model}=await new GLTFLoader().loadAsync('./Butik.glb');
+    mainModel=model;if(location.search.includes("test=1"))window.skgTestModel=model;const groundNodes=[];
+         try{
+        const {scene:lakenModel}=await new GLTFLoader().loadAsync('./laken/Laken_tidsresa_v01.glb');
+        const stageDefs=[['Före 1951',-36,1850,1951],['1951',-12,1951,1960],['1960–1972',12,1960,1973],['1973–2014',30,1973,2020],['2020-tal',48,2020,9999]];
+        const lakenStages=stageDefs.map(([name,center,from,to])=>group('Laken 26 · '+name,331,13.35,from,to,1));
+        for(const item of [...lakenModel.children]){
+          const name=(item.name||'').toLocaleLowerCase('sv');
+          if(name.startsWith('tidslager')){item.visible=false;continue}
+          const x=new T.Box3().setFromObject(item).getCenter(new T.Vector3()).x;
+          const i=name.includes('före 1951')?0:name.includes('1951')?1:name.includes('1960')?2:name.includes('1973–2014')?3:(name.includes('1973 → nutid')||name.includes('verksamheter mot gata')||name.includes('tidslinjebas.003'))?4:stageDefs.reduce((best,d,j)=>Math.abs(x-d[1])<Math.abs(x-stageDefs[best][1])?j:best,0);
+          item.position.x-=stageDefs[i][1];
+          item.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+          lakenStages[i].add(item);
+        }
+        for(const g of lakenStages){g.position.y=.12;g.rotation.y=Math.PI/2;g.scale.setScalar(.48)}
+      }catch(lakenError){console.warn('Laken-modellen kunde inte laddas.',lakenError)}model.traverse(o=>{if(/^Mark/i.test(o.name))groundNodes.push(o)});
    for(const node of groundNodes)node.removeFromParent();
    let meshes=0;
    model.traverse(o=>{if(o.isMesh){meshes++;o.castShadow=!o.material.transparent;o.receiveShadow=true}});
@@ -928,7 +925,8 @@ mainModel=model;if(location.search.includes("test=1"))window.skgTestModel=model;
      const logsResult=await new GLTFLoader().loadAsync('./Vedskjul_B_ved.glb');
      logPileModel=logsResult.scene;placeBlamesenRoot(logPileModel);logPileModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(logPileModel);state.wood='ok';syncStation();
    }catch(e){state.esso='error';console.warn(e);warning.textContent='Jämförelsen är inte tillgänglig.'}
-   dirty=true;update();
+    dirty=true;update();
+    if(lakenMode){stop();frame(3,false);target.set(331,2,13.35);yaw=1.35;pitch=.62;radius=70;cut=false;walk=false;time(1951);$('focusName').textContent='Kvarteret Laken · Skaragatan 26';$('facts').textContent='Husets tidslager visas på sin plats i den befintliga kartan. Dra i tidslinjen för att jämföra perioderna.';$('pin').textContent='Schematiska volymer; exakt husmått och bildår är inte fastställda.'}
  } catch(e) {
    state.pilot='fallback';
    console.warn('Visar ursprunglig 1955-modell.',e);
