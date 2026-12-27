@@ -453,13 +453,13 @@ roof(g,w,h+.14,d,style==6?'#685344':style==23?'#594c44':tile,style==8?1.45:style
 if(style==4)for(let f of [-.25,.25]){let m=obj(g,new T.CylinderGeometry(.66,.66,1.35,24),tile);m.rotation.x=Math.PI/2;m.position.set(w*f,h+.62,z-1.6);let u=obj(g,new T.CircleGeometry(.49,24),glass);u.position.set(w*f,h+.62,z-.91)}
 if(n)tag(g,0,h+3,z,n);return g}
 // Laken · ungefärliga volymer följer de två kartfotavtrycken vid Skaragatan 26.
-house('Laken 26 · äldre handels- och bostadshus · ca 1909–1972 · uppskattning',321.8,336,-1,7.6,22.5,'#d8cbb5',1909,1973,4,8.35)
-const lakenIca=group('Laken 26 · ICA-utbyggnad · 1973–2014 · grov uppskattning',329,-30.5,1973,2014,-1)
+house('Laken 26 · äldre handels- och bostadshus · ca 1909–1972 · uppskattning',321.8,336,1,7.6,22.5,'#d8cbb5',1909,1973,4,8.35)
+const lakenIca=group('Laken 26 · ICA-utbyggnad · 1973–2014 · grov uppskattning',329,30.5,1973,2014,1)
 box(lakenIca,0,3.25,0,14.2,6.5,43,'#c9c0ad');box(lakenIca,0,6.58,0,14.55,.2,43.35,'#655f55')
 for(const x of [-4.7,0,4.7])opening(lakenIca,x,2.15,21.58,3.5,2.7,'#c9c0ad','#4b5553',2)
 tag(lakenIca,0,6.9,21.4,'Laken 26 · ICA-utbyggnad · grov uppskattning')
-house('Laken 26 · nutida gatuhus · fototolkning · ca 2014–2026',321.8,336,-1,8.6,22.5,'#d8c8ad',2014,9999,4,8.35)
-house('Laken 26 · nutida gårdsflygel · fototolkning · ca 2014–2026',324.3,335.6,-1,7.5,20.2,'#d8c8ad',2014,9999,4,31)
+house('Laken 26 · nutida gatuhus · fototolkning · ca 2014–2026',321.8,336,1,8.6,22.5,'#d8c8ad',2014,9999,4,8.35)
+house('Laken 26 · nutida gårdsflygel · fototolkning · ca 2014–2026',324.3,335.6,1,7.5,20.2,'#d8c8ad',2014,9999,4,31)
 house('Bofinken · fasad 1898 · fototolkning',-68,-7.5,1,7.55,9.7,'#d0c4ae',1898,1929,4)
 house('2 · C · fasadtolkning',-68,-47,1,8.3,9,'#a8664d',1929,9999,4)
 house('4 · C',-47,-26.8,1,8.5,10.38,'#a8664d',1929,9999,4)
@@ -920,7 +920,7 @@ model.traverse(o=>{if(/^Mark/i.test(o.name))groundNodes.push(o)});
      logPileModel=logsResult.scene;placeBlamesenRoot(logPileModel);logPileModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(logPileModel);state.wood='ok';syncStation();
    }catch(e){state.esso='error';console.warn(e);warning.textContent='Jämförelsen är inte tillgänglig.'}
     dirty=true;update();
-if(lakenMode){stop();frame(3,false);target.set(329,2,-20);yaw=.35;pitch=.52;radius=58;cut=false;walk=false;time(1951);$('focusName').textContent='Laken · Skaragatan 26';$('facts').textContent='Ca 1909–1972: handels- och bostadshus. 1973–2014: låg volym för ICA-utbyggnad. Från ca 2014: nutida gatuhus och gårdsflygel. Samtliga mått, placeringar och periodgränser är uppskattningar.';$('pin').textContent='Äldre form stöds av 1930-talsbilden; nutida form av fastighetsfoto. Husens lägen följer ungefärliga kartfotavtryck.'}
+if(lakenMode){stop();frame(3,false);target.set(329,2,20);yaw=2.79;pitch=.52;radius=58;cut=false;walk=false;time(1951);$('focusName').textContent='Laken · Skaragatan 26';$('facts').textContent='Ca 1909–1972: handels- och bostadshus. 1973–2014: låg volym för ICA-utbyggnad. Från ca 2014: nutida gatuhus och gårdsflygel. Samtliga mått, placeringar och periodgränser är uppskattningar.';$('pin').textContent='Äldre form stöds av 1930-talsbilden; nutida form av fastighetsfoto. Husens lägen följer ungefärliga kartfotavtryck.'}
  } catch(e) {
    state.pilot='fallback';
    console.warn('Visar ursprunglig 1955-modell.',e);
