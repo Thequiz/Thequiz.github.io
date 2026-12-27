@@ -222,7 +222,7 @@ for(let [id,[p]] of Object.entries(geo.M)){
  let xx=p.map(v=>v[0]),yy=p.map(v=>v[1]),x=(Math.min(...xx)+Math.max(...xx))/2,y=(Math.min(...yy)+Math.max(...yy))/2;
  if(x< -72||x>350||x>0&&x<70||y>69||y< -148)continue;
  let sub=+id.slice(-3);if([788,789,793,792,794,797,798,779,780,783,801,803,785,787,771,775,776,777,765,766,791,790,784].includes(sub))continue;
- let g=group(id,0,0,0,9999,y>0?-1:1);poly(g,p,6.6,'#ccc6b7');poly(g,p,.25,'#83796d',6.6)}
+ let from=id==='way/838662764'?1973:['way/838840410','way/838840411','way/838840412','way/838840413'].includes(id)?2026:0;let g=group(id,0,0,from,9999,y>0?-1:1);poly(g,p,6.6,'#ccc6b7');poly(g,p,.25,'#83796d',6.6)}
 function block(id,h,from,to=9999){let p=geo.M['way/838662'+id][0],g=group('OSM '+id,0,0,from,to,p[0][1]>0?-1:1);poly(g,p,h,'#c9bdab');poly(g,p,.2,'#76695b',h);return g}
 // Kopparslagaren 5–7 · ljus tvåvånings gatufasad med butiksvåning och takkupor.
 let koppar=house('5–7 · D · fasadtolkning',7,66,-1,8.2,10.4,'#e3ddd0',0,9999,4);
@@ -452,14 +452,14 @@ for(let j=0;j<3;j++){box(g,-w/2-.04,h*.71,(j-1)*3,.18,2,1.55,trim);box(g,-w/2-.1
 roof(g,w,h+.14,d,style==6?'#685344':style==23?'#594c44':tile,style==8?1.45:style==7?1.35:2.05)
 if(style==4)for(let f of [-.25,.25]){let m=obj(g,new T.CylinderGeometry(.66,.66,1.35,24),tile);m.rotation.x=Math.PI/2;m.position.set(w*f,h+.62,z-1.6);let u=obj(g,new T.CircleGeometry(.49,24),glass);u.position.set(w*f,h+.62,z-.91)}
 if(n)tag(g,0,h+3,z,n);return g}
-// Laken · ungefärliga volymer följer de två kartfotavtrycken vid Skaragatan 26.
+// Laken · en äldre gatubyggnad ersätts av ICA:s långsträckta utbyggnad längs Skaragatan.
+// Exakt fotavtryck är osäkert; ICA-volymen fortsätter efter butikens stängning 2014 som återbrukad lokal.
 house('Laken 26 · äldre handels- och bostadshus · ca 1909–1972 · uppskattning',321.8,336,1,7.6,22.5,'#d8cbb5',1909,1973,4,8.35)
-const lakenIca=group('Laken 26 · ICA-utbyggnad · 1973–2014 · grov uppskattning',329,30.5,1973,2014,1)
-box(lakenIca,0,3.25,0,14.2,6.5,43,'#c9c0ad');box(lakenIca,0,6.58,0,14.55,.2,43.35,'#655f55')
-for(const x of [-4.7,0,4.7])opening(lakenIca,x,2.15,21.58,3.5,2.7,'#c9c0ad','#4b5553',2)
-tag(lakenIca,0,6.9,21.4,'Laken 26 · ICA-utbyggnad · grov uppskattning')
-house('Laken 26 · nutida gatuhus · fototolkning · ca 2014–2026',321.8,336,1,8.6,22.5,'#d8c8ad',2014,9999,4,8.35)
-house('Laken 26 · nutida gårdsflygel · fototolkning · ca 2014–2026',324.3,335.6,1,7.5,20.2,'#d8c8ad',2014,9999,4,31)
+house('Laken · äldre pampigt hörnhus · fototolkning · uppskattning',267.15,321.6,1,10.4,46.8,'#d8cbb5',1850,1973,4,8.35)
+const lakenIca=group('Laken 26 · ICA-utbyggnad och senare återbruk · ca 1973–2026 · uppskattning',329,15.45,1973,9999,1);lakenIca.rotation.y=Math.PI
+box(lakenIca,0,3.25,0,43,6.5,14.2,'#c9c0ad');box(lakenIca,0,6.58,0,43.35,.2,14.55,'#655f55')
+for(const x of [-14,0,14])opening(lakenIca,x,2.15,7.1,3.5,2.7,'#c9c0ad','#4b5553',2)
+tag(lakenIca,0,6.9,7.3,'Laken 26 · ICA-byggnad · uppskattad volym')
 house('Bofinken · fasad 1898 · fototolkning',-68,-7.5,1,7.55,9.7,'#d0c4ae',1898,1929,4)
 house('2 · C · fasadtolkning',-68,-47,1,8.3,9,'#a8664d',1929,9999,4)
 house('4 · C',-47,-26.8,1,8.5,10.38,'#a8664d',1929,9999,4)
@@ -699,7 +699,7 @@ const stories=[
 ['Abborren','Abborren omfattar Skaragatan 12–18. Häftets nutidsbild visar ett flerbostadshus i tre våningar med enkel, sammanhängande fasad. Texten nämner verkstadsverksamhet i området under 1950-talet, men placerar den inte säkert i ett enskilt hus.','Häftet s. 5, 14'],
 ['Snickaren','Snickaren omfattar Skaragatan 19–31. Häftets översiktsfoto visar ett långt flerbostadshus i tre våningar med ljus puts, markerad sockel och återkommande balkonger med gul ton. Fasaden i modellen följer fotot; bilden belägger inte äldre utseenden.','Häftet s. 5 · nutidsfoto'],
 ['Braxen','Braxen omfattar Skaragatan 20–22. Häftets nutidsbild visar ett trevånings flerbostadshus i brungrönt tegel, med ljusare balkongpartier och större fönster i bottenvåningen. Modellens färg och fasadrytm är tolkad från fotot.','Häftet s. 5 · nutidsfoto'],
-['Laken','En uppskattad följd vid Skaragatan 26: äldre handels- och bostadshus till ca 1972, låg ICA-utbyggnad efter 1973 och nutida huslänga med gårdsflygel från ca 2014. Byggnadsfotavtryck, mått och skiftesår är ungefärliga.','Nicolai Gille 002F; kvartershistorik; aktuell fastighetsbild']
+['Laken','Laken visas med två uppskattade äldre gatuhus vid korsningen, varav Skaragatan 26 ersätts omkring 1973 av en långsträckt ICA-utbyggnad längs Skaragatan. Butiken stängde 2014, men källan säger att lokalerna finns kvar och återbrukats; därför visas ingen obelagd ny gatuhus- eller gårdsflygel. Fotavtryck, mått och periodgräns är uppskattade.','Nicolai Gille 002F; kvartershistorik; aktuell fastighetsbild']
 ];
 const reps=[];
 function representative(i,x,z){
@@ -920,7 +920,7 @@ model.traverse(o=>{if(/^Mark/i.test(o.name))groundNodes.push(o)});
      logPileModel=logsResult.scene;placeBlamesenRoot(logPileModel);logPileModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(logPileModel);state.wood='ok';syncStation();
    }catch(e){state.esso='error';console.warn(e);warning.textContent='Jämförelsen är inte tillgänglig.'}
     dirty=true;update();
-if(lakenMode){stop();frame(3,false);target.set(329,2,20);yaw=2.79;pitch=.52;radius=58;cut=false;walk=false;time(1951);$('focusName').textContent='Laken · Skaragatan 26';$('facts').textContent='Ca 1909–1972: handels- och bostadshus. 1973–2014: låg volym för ICA-utbyggnad. Från ca 2014: nutida gatuhus och gårdsflygel. Samtliga mått, placeringar och periodgränser är uppskattningar.';$('pin').textContent='Äldre form stöds av 1930-talsbilden; nutida form av fastighetsfoto. Husens lägen följer ungefärliga kartfotavtryck.'}
+if(lakenMode){stop();frame(3,false);target.set(329,2,20);yaw=2.79;pitch=.52;radius=58;cut=false;walk=false;time(1951);$('focusName').textContent='Laken · Skaragatan 26';$('facts').textContent='Ca 1909–1972: äldre handels- och bostadshus, med ett pampigt hörnhus modellerat som osäker fototolkning. Från ca 1973: långsträckt ICA-utbyggnad längs Skaragatan, fortsatt synlig som återbrukad fastighet efter butikens stängning 2014. Volym, läge och skiftesår är uppskattningar.';$('pin').textContent='Äldre form stöds av 1930-talsbilden; ICA-periodens utbyggnad och senare återbruk följer fastighetshistoriken. Husens lägen följer ungefärliga kartfotavtryck.'}
  } catch(e) {
    state.pilot='fallback';
    console.warn('Visar ursprunglig 1955-modell.',e);
@@ -957,7 +957,7 @@ const info=[
 ['Bofinken · Guldsmeden','Häftets nutidsbild visar Guldsmeden 1–3 och Bofinken 2–6 som tvåvånings affärshus med sammanhängande gatufasad. Skaragatans hörn vid nr 2–6 har tegeltonad fasad och skyltfönster. Nr 4 uppges vara uppfört 1929.','Häftet s. 5, 7–8 · fasadtolkning'],
 ['Kopparslagaren · Blåmesen','Häftets nutidsbild visar Kopparslagaren 5–7 med äldre tvåvånings gatuhus. Blåmesen 8–10 visas som ett större modernt kontorshus. Häftets historiska foto visar gatan mellan Guldsmeden, Kopparslagaren och Blåmesen.','Häftet s. 5, 13 · kvartersfasader'],
 ['Målaren · Abborren','Häftet visar Målaren 9–17 som ett sammanhängande flerbostadshus och Abborren 12–18 som ett eget flerbostadskvarter. Texten beskriver bageri vid Skaragatan 3 och 1950-talets verkstad vid Abborren. Carlotta belägger dessutom bageri i Bagerigården, Bofinken 7.','Häftet s. 5, 12, 15–16 · adressuppgifter'],
-['Snickaren · Braxen · Laken','Nutidsbilden visar Snickaren 19–31 som ett sammanhängande bostadshus och Braxen 20–22 som ett lägre flerbostadshus. Skaragatan 26 i Laken visas med tre uppskattade faser: äldre handels- och bostadshus till ca 1972, låg ICA-utbyggnad från 1973 och nutida huslänga från ca 2014. Mått, placering och skiftesår är ungefärliga.','Häftet s. 5 · Nicolai Gille 001F–004F · Kvartershistorik · nutida fastighetsbild']
+['Snickaren · Braxen · Laken','Nutidsbilden visar Snickaren 19–31 som ett sammanhängande bostadshus och Braxen 20–22 som ett lägre flerbostadshus. Laken visas med två äldre gatuhus i korsningen; det ena modelleras pampigt som osäker fototolkning. Skaragatan 26 övergår omkring 1973 till en långsträckt ICA-utbyggnad längs gatan. Butiken stängde 2014, men fastighetshistoriken anger att lokalerna blev kvar och återbrukades. Ingen separat ny gatuhus- eller gårdsflygel visas utan belägg. Mått, läge och skiftesår är uppskattade.','Häftet s. 5 · Nicolai Gille 001F–004F · Kvartershistorik · nutida fastighetsbild']
 ['Nio kvarter','Häftets översiktsbild identifierar kvarteren och adresserna. Modellen använder dessa som stöd för husens placering och gatufasad. Osäkra bakgårdar och äldre byggnadsdetaljer är fortsatt schematiska.','Häftet s. 5 · översiktsbild']]
 function goldYear(y){
  const entries=[
@@ -1046,7 +1046,7 @@ $('focusName').textContent='Målaren · Skaragatan 9'
 $('facts').textContent=y<1900?'Projektunderlaget kopplar Elias Bohlin till huset och anger tidigt 1900-tal. Uppgiften och namnet behöver verifieras mot en primärkälla; exakt byggår saknas.':y<1930?'Äldre gatufasad tolkad från vykort P044. Visningsstarten 1900 är ungefärlig.':y<end?'Butiksvåningen byggdes om 1930. Skyltarnas placering är uppskattad.':y<2026?'Rivningsåret är osäkert. Mellanperioden saknar identifierad ersättningsmodell.':'Nutida kvarterstolkning från P038 och P053. Fotoår och byggnadsgräns är osäkra.'
 $('pin').textContent='K38 · rivning uppskattad 1977'
 $('event').textContent=y===2026?'K37 · Nutida referensvy. Välj 1965 för butiksgatan.':y>=1976&&y<1978?'Välj rivningsår för att jämföra källornas två uppgifter.':y>=1978?'Efter rivningen · Lucka i dokumentationen.':y>=1964?'1964 · Änghagens Teleservice flyttar från nr 16 till nr 9.':y>=1962?'1962 · Konditoribageriet öppnar vid nr 11.':y>=1940?'1940 · Bertil Karlsson & Co. Vid nr 11 finns Vivåga under 1940-talet.':y>=1930?'1930 · Charkuteriaffär och Åkessons Tobak vid nr 9.':'Tidigt 1900-tal · Bostadshus och gårdshus för charkuterifabrik.'}
- if(new URLSearchParams(location.search).get('vy')==='laken'){const phase=y<1973?'Äldre handels- och bostadshus · ca 1909–1972':y<2014?'ICA-utbyggnad · ca 1973–2013':'Nutida huslänga och gårdsflygel · ca 2014–2026';focusName.textContent='Laken · Skaragatan 26';facts.textContent=phase+'. Fasad, placering och årtal är uppskattade.';pin.textContent='Volymerna följer ungefärliga kartfotavtryck och tillgängliga fotoledtrådar.'}
+ if(new URLSearchParams(location.search).get('vy')==='laken'){const phase=y<1973?'Äldre handels- och bostadshus · ca 1909–1972':y<2014?'ICA-utbyggnad · ca 1973–2013':'ICA-byggnad med senare återbruk · ca 2014–2026';focusName.textContent='Laken · Skaragatan 26';facts.textContent=phase+'. Fasad, placering och årtal är uppskattade.';pin.textContent='Volymerna följer ungefärliga kartfotavtryck och tillgängliga fotoledtrådar.'}
 for(let b of tick.children)b.classList.toggle('active',+b.textContent===y);
 $('hide').textContent=cut?'Visa båda sidor':'Frilägg fasader';$('walk').classList.toggle('active',walk)
 for(let g of groups){let {from,to,side}=g.userData;let val=from?ease((now-from+1.5)/1.5):1;if(to<9000)val*=1-ease((now-to+3)/1.5);
