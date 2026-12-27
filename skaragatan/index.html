@@ -399,7 +399,6 @@ for(const row of [
  ['Abborren · 18',160,178,1,10.4,43,'#c7bca9',1969,9999,3,10,true],
  ['Braxen · 20–22',191,253,1,10.8,14,'#897a5c',1962,9999,3,9.5,true],
  ['Snickaren · 27–31',281,338,-1,10.45,14,'#ded4c1',2026,9999,3,9.4,true],
- ['Laken · 24',267,322,1,4.7,15,'#b3a58b',1973,9999,1,9],
  ['Målaren · 11–17',99.6,115,-1,3.7,9,'#984e39',2026,9999,1,11],
  ['Målaren · 11–17',115,128,-1,12.58,40.5,'#984e39',2026,9999,4,11,true],
  ['Målaren · 11–17',128,149,-1,3.7,9,'#984e39',2026,9999,1,11],
@@ -692,7 +691,7 @@ const stories=[
 ['Abborren','Abborren omfattar Skaragatan 12–18. Häftets nutidsbild visar ett flerbostadshus i tre våningar med enkel, sammanhängande fasad. Texten nämner verkstadsverksamhet i området under 1950-talet, men placerar den inte säkert i ett enskilt hus.','Häftet s. 5, 14'],
 ['Snickaren','Snickaren omfattar Skaragatan 19–31. Häftets översiktsfoto visar ett långt flerbostadshus i tre våningar med ljus puts, markerad sockel och återkommande balkonger med gul ton. Fasaden i modellen följer fotot; bilden belägger inte äldre utseenden.','Häftet s. 5 · nutidsfoto'],
 ['Braxen','Braxen omfattar Skaragatan 20–22. Häftets nutidsbild visar ett trevånings flerbostadshus i brungrönt tegel, med ljusare balkongpartier och större fönster i bottenvåningen. Modellens färg och fasadrytm är tolkad från fotot.','Häftet s. 5 · nutidsfoto'],
-['Laken','Laken omfattar Skaragatan 24–26. Häftets översiktsfoto visar ett ljust äldre hörnhus med brant rött tak och takkupor. Kvarterets historik uppger att hus nr 26 revs 1973 för en ICA-utbyggnad. Därför visas nr 26 endast fram till rivningen; det är osäkert om huset på häftets foto är nr 24 eller om bilden föregår rivningen.','Häftet s. 5; Kvarteret Laken · historik']
+['Laken','',''],
 ];
 const reps=[];
 function representative(i,x,z){
@@ -881,21 +880,8 @@ window.addEventListener('DOMContentLoaded',async()=>{
    const lakenMode=new URLSearchParams(location.search).get('vy')==='laken';
     const {scene:model}=await new GLTFLoader().loadAsync('./Butik.glb');
     mainModel=model;if(location.search.includes("test=1"))window.skgTestModel=model;const groundNodes=[];
-         try{
-        const {scene:lakenModel}=await new GLTFLoader().loadAsync('./laken/Laken_tidsresa_v01.glb');
-        const stageDefs=[['Före 1951',-36,1850,1951],['1951',-12,1951,1960],['1960–1972',12,1960,1973],['1973–2014',30,1973,2020],['2020-tal',48,2020,9999]];
-        const lakenStages=stageDefs.map(([name,center,from,to])=>group('Laken 26 · '+name,331,13.35,from,to,1));
-        for(const item of [...lakenModel.children]){
-          const name=(item.name||'').toLocaleLowerCase('sv');
-          if(name.startsWith('tidslager')){item.visible=false;continue}
-          const x=new T.Box3().setFromObject(item).getCenter(new T.Vector3()).x;
-          const i=name.includes('före 1951')?0:name.includes('1951')?1:name.includes('1960')?2:name.includes('1973–2014')?3:(name.includes('1973 → nutid')||name.includes('verksamheter mot gata')||name.includes('tidslinjebas.003'))?4:stageDefs.reduce((best,d,j)=>Math.abs(x-d[1])<Math.abs(x-stageDefs[best][1])?j:best,0);
-          item.position.x-=stageDefs[i][1];
-          item.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
-          lakenStages[i].add(item);
-        }
-        for(const g of lakenStages){g.position.y=.12;g.rotation.y=Math.PI/2;g.scale.setScalar(.48)}
-      }catch(lakenError){console.warn('Laken-modellen kunde inte laddas.',lakenError)}model.traverse(o=>{if(/^Mark/i.test(o.name))groundNodes.push(o)});
+    // Laken-overlay dolda tills historiska och nutida fasader kan kopplas säkert till kartfotavtryck.
+model.traverse(o=>{if(/^Mark/i.test(o.name))groundNodes.push(o)});
    for(const node of groundNodes)node.removeFromParent();
    let meshes=0;
    model.traverse(o=>{if(o.isMesh){meshes++;o.castShadow=!o.material.transparent;o.receiveShadow=true}});
@@ -926,7 +912,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
      logPileModel=logsResult.scene;placeBlamesenRoot(logPileModel);logPileModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(logPileModel);state.wood='ok';syncStation();
    }catch(e){state.esso='error';console.warn(e);warning.textContent='Jämförelsen är inte tillgänglig.'}
     dirty=true;update();
-    if(lakenMode){stop();frame(3,false);target.set(331,2,13.35);yaw=1.35;pitch=.62;radius=70;cut=false;walk=false;time(1951);$('focusName').textContent='Kvarteret Laken · Skaragatan 26';$('facts').textContent='Husets tidslager visas på sin plats i den befintliga kartan. Dra i tidslinjen för att jämföra perioderna.';$('pin').textContent='Schematiska volymer; exakt husmått och bildår är inte fastställda.'}
+if(lakenMode){stop();frame(3,false);target.set(331.91,2,-29.8);yaw=1.35;pitch=.62;radius=70;cut=false;walk=false;time(1951);$('focusName').textContent='Laken · Skaragatan 26';$('facts').textContent='Fasadtexten och de extra Laken-volymerna är borttagna i väntan på säkrare fastighetsunderlag.';$('pin').textContent='Kvarterskartan visas utan separata Laken-modeller.'}
  } catch(e) {
    state.pilot='fallback';
    console.warn('Visar ursprunglig 1955-modell.',e);
@@ -1132,7 +1118,7 @@ let ok=!(area===1&&Math.floor(now)===1955)&&g.visible&&b.z<1&&b.z>0&&x>30&&x<inn
 e.hidden=!ok;if(ok){used.push([x,y]);e.style.left=x+'px';e.style.top=y+'px'}}
 }
 $('info').onclick=()=>{stop();$('notes').showModal()};$('close').onclick=()=>$('notes').close()
-let refs=[["Bofinken · 1925","https://www.nicolaigille.se/2021/09/28/bofinken-f005/"],["Bofinken · tidigt 1900-tal","https://www.nicolaigille.se/2021/09/28/bofinken-f004/"],["Skaragatan 4 · Mövik","https://movikfastigheter.se/fastighet/skaragatan-4/"],["Skaragatan 6 · Mövik","https://movikfastigheter.se/fastighet/skaragatan-6/"],["Abborren · 1950-tal","https://www.nicolaigille.se/2020/05/29/lidkoping-gamla-staden-kvarteret-abborren-9/"],["Skaragatan 19 · Senäte","https://senate.se/fastigheter/skaragatan-19/"],["Skaragatan 23–25 · Senäte","https://senate.se/bostader-lokaler/skaragatan-25-2/"],["Laken · historik","https://kv-laken.se/historia/"],["Guldsmeden · Carlotta 1998:0182, 0183 och 0203","https://samlingar.lidkoping.se/carlotta-vm/web/object/128934/REFERENCES/159"],["Skaragatan · Carlotta 1984:0126:02, före 1908","https://samlingar.lidkoping.se/carlotta-vm/web/object/154296/REFERENCES/159"],["Blåmesen · Carlotta Fo 1988/1003","https://samlingar.lidkoping.se/carlotta-vm/web/object/252508/REFERENCES/334"],["Blåmesen · fotoarkiv","https://www.nicolaigille.se/category/gator/page/12/"],["Blåmesen F009 · 1970-talet","https://www.nicolaigille.se/2020/05/29/lidkoping-gamla-staden-kvarteret-blamesen-8/"],["Blåmesen F008 · grunden till kommunhuset · odaterat","https://www.nicolaigille.se/category/lidkoping/page/185/"],["Stadshuset · invigt 1981","https://torehartung.se/lidkoping-under-100ar/1980-1989/"]]
+let refs=[["Bofinken · 1925","https://www.nicolaigille.se/2021/09/28/bofinken-f005/"],["Bofinken · tidigt 1900-tal","https://www.nicolaigille.se/2021/09/28/bofinken-f004/"],["Skaragatan 4 · Mövik","https://movikfastigheter.se/fastighet/skaragatan-4/"],["Skaragatan 6 · Mövik","https://movikfastigheter.se/fastighet/skaragatan-6/"],["Abborren · 1950-tal","https://www.nicolaigille.se/2020/05/29/lidkoping-gamla-staden-kvarteret-abborren-9/"],["Skaragatan 19 · Senäte","https://senate.se/fastigheter/skaragatan-19/"],["Skaragatan 23–25 · Senäte","https://senate.se/bostader-lokaler/skaragatan-25-2/"],["Laken · Nicolai Gille 001F, 1909","https://www.nicolaigille.se/2025/01/22/001f-laken/"],["Laken · Nicolai Gille 002F, 1930-talet","https://www.nicolaigille.se/2025/01/22/002f-laken/"],["Laken · Nicolai Gille 003F, 1950-talet","https://www.nicolaigille.se/2025/01/22/003f-laken/"],["Laken · Nicolai Gille 004F, 1950-talet","https://www.nicolaigille.se/2025/01/22/004f-laken/"],["Skaragatan · Carlotta 1998:0203, 1930-tal (översiktsvy)","https://samlingar.lidkoping.se/carlotta-vm/web/object/128934/REFERENCES/159"],["Guldsmeden · Carlotta 1998:0182, 0183 och 0203","https://samlingar.lidkoping.se/carlotta-vm/web/object/128934/REFERENCES/159"],["Skaragatan · Carlotta 1984:0126:02, före 1908","https://samlingar.lidkoping.se/carlotta-vm/web/object/154296/REFERENCES/159"],["Blåmesen · Carlotta Fo 1988/1003","https://samlingar.lidkoping.se/carlotta-vm/web/object/252508/REFERENCES/334"],["Blåmesen · fotoarkiv","https://www.nicolaigille.se/category/gator/page/12/"],["Blåmesen F009 · 1970-talet","https://www.nicolaigille.se/2020/05/29/lidkoping-gamla-staden-kvarteret-blamesen-8/"],["Blåmesen F008 · grunden till kommunhuset · odaterat","https://www.nicolaigille.se/category/lidkoping/page/185/"],["Stadshuset · invigt 1981","https://torehartung.se/lidkoping-under-100ar/1980-1989/"]]
 $('refs').innerHTML=refs.map(([text,url])=>'<p><a target="_blank" rel="noopener" href="'+url+'">'+text+' ↗</a></p>').join('')
 $('rise').oninput=e=>{lift=+e.target.value;update()};$('osm').onchange=e=>{scene.children.filter(g=>g.name==='OSM').forEach(g=>g.visible=e.target.checked);dirty=true}
 if(innerWidth<740)document.querySelector('.panel').open=false
