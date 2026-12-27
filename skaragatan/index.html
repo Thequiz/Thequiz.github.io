@@ -116,7 +116,7 @@ body.walk9 #move9{position:fixed;right:2vw;bottom:var(--pad-bottom,165px);displa
 <li>Porträttet visar huvud och överkropp. Färger, kroppslängd, gest och klädsel nedanför bilden är återskapade.</li>
 </ul></details>
 <p>Adressmenyn visar ungefärliga lägen för 29 kartadresser. Flera delar byggnad. Övriga kvarter har förenklade fasader och ofullständiga tidslager.</p><p>Underlag: <i>Kvarteret Målaren</i> (2020), kvartersöversikten (2019) och projektets fastighetsregister. Modellens olika tidslager går att jämföra här.</p>
-<div id="epochs9"></div></dialog><header><strong>Skaragatan</strong><small>Lidköping · Genom tiderna</small><span id="weather" aria-live="polite">☁ Hämtar väder för Lidköping…</span><select id="area" aria-label="Välj etapp"><option>1 · Guldsmeden</option><option>2 · Blåmesen</option><option>3 · Målaren / Abborren</option><option>4 · Snickaren</option><option>Hela gatan</option></select><button id="bird">Översikt</button><button id="walk">Gatunivå</button><button id="nine">Möt Elias</button><button id="meetErnst">Möt Ernst</button><button id="meetSigne">Möt Signe</button><button id="info">Källor</button></header>
+<div id="epochs9"></div></dialog><header><strong>Skaragatan</strong><small>Lidköping · Genom tiderna</small><span id="weather" aria-live="polite">☁ Hämtar väder för Lidköping…</span><select id="area" aria-label="Välj etapp"><option>1 · Guldsmeden</option><option>2 · Blåmesen</option><option>3 · Målaren / Abborren</option><option>4 · Snickaren</option><option>Hela gatan</option></select><a href="?vy=laken" style="display:inline-block;padding:8px 12px;border:1px solid #16333336;border-radius:8px;background:#fff;color:#183636;text-decoration:none;font:inherit">Laken</a><button id="bird">Översikt</button><button id="walk">Gatunivå</button><button id="nine">Möt Elias</button><button id="meetErnst">Möt Ernst</button><button id="meetSigne">Möt Signe</button><button id="info">Källor</button></header>
 <div id="labels"></div><details class="panel" open><summary id="focusName">Bofinken · 4 och 6</summary><p id="facts"></p><div id="pin"></div><div id="case9">Rivning uppskattad till 1977 · mittpunkt mellan uppgifterna 1976 och 1978.<div id="jumps"></div></div><button id="hide">Visa båda sidor</button><label style="display:block;margin-top:8px;font-size:12px">Res modellen från kartan<input id="rise" type="range" min="0" max="1" value="1" step=".01"></label><label><input id="osm" style="width:auto;height:auto" type="checkbox"> Nutida konturer · OSM</label></details>
 <div id="tools"><select id="address9" aria-label="Besök adress" style="width:82px"><option value="">Adress</option></select><button id="read9">Elias</button><button id="view9">Hus 9</button><button id="plus" title="Närmare">+</button><button id="minus" title="Längre bort">−</button><button id="reset" title="Återställ till gatans översikt">⌂</button><button id="rotateView" title="Växla mellan flytta och rotera" aria-pressed="false">↻ Rotera</button></div>
 <div class="help">Flytta: dra · Rotera: högerdra eller välj Rotera · Zooma: rulla eller nyp</div>
@@ -881,9 +881,18 @@ window.addEventListener('DOMContentLoaded',async()=>{
  });
  try {
    const {GLTFLoader}=await import('./GLTFLoader.js');
-   const {scene:model}=await new GLTFLoader().loadAsync('./Butik.glb');
-   mainModel=model;if(location.search.includes("test=1"))window.skgTestModel=model;
-   const groundNodes=[];
+   const lakenMode=new URLSearchParams(location.search).get('vy')==='laken';
+const {scene:model}=await new GLTFLoader().loadAsync(lakenMode?'./laken/Laken_tidsresa_v01.glb':'./Butik.glb');
+if(lakenMode){
+  for(const item of [...scene.children])if(item!==skyLight&&item!==sun&&item!==sun.target)scene.remove(item);
+  scene.fog=null;scene.background=new T.Color(0xc9dce2);model.name='Kvarteret Laken · tidslinje';model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(model);
+  const bounds=new T.Box3().setFromObject(model),center=bounds.getCenter(new T.Vector3()),size=bounds.getSize(new T.Vector3());target.copy(center);yaw=-.55;pitch=.42;radius=Math.max(size.length()*.82,3);walk=false;dirty=true;
+  for(const el of [...document.body.children])if(el!==canvas)el.style.display='none';canvas.style.position='fixed';canvas.style.inset='0';canvas.style.width='100vw';canvas.style.height='100vh';
+  const panel=document.createElement('aside');panel.style='position:fixed;z-index:100;left:16px;top:16px;max-width:min(440px,calc(100vw - 32px));padding:14px 18px;border-radius:10px;background:#fffdf0ed;color:#183636;font:15px/1.45 system-ui,sans-serif;box-shadow:0 2px 16px #18363633';
+  panel.innerHTML='<a href="'+location.pathname+'" style="color:#124b45">← Tillbaka till Skaragatan</a><h1 style="font:600 1.35rem Georgia,serif;margin:.5em 0">Kvarteret Laken</h1><p style="margin:.3em 0">Dra modellen för att vrida. Nyp eller scrolla för att zooma.</p><p style="font-size:.88rem;margin:.5em 0 0">Schematisk tidslinje. Butiksverksamheten flyttade 1990; spannet till 2014 avser butikshistoriken på adressen.</p>';
+  document.body.append(panel);document.title='Kvarteret Laken · Skaragatan';update();return;
+}
+mainModel=model;if(location.search.includes("test=1"))window.skgTestModel=model;const groundNodes=[];
    model.traverse(o=>{if(/^Mark/i.test(o.name))groundNodes.push(o)});
    for(const node of groundNodes)node.removeFromParent();
    let meshes=0;
