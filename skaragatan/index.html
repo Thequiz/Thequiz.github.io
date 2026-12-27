@@ -835,7 +835,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
  const quickOpen=document.createElement('button');quickOpen.id='quickOpen';quickOpen.type='button';quickOpen.textContent='Snabbval';quickOpen.setAttribute('aria-haspopup','dialog');quickOpen.setAttribute('aria-controls','quickPlaces');$('area').after(quickOpen);
  quickOpen.addEventListener('click',()=>quick.showModal());
  const blockStops=[
-  ['Guldsmeden',0,-36,35],['Bofinken',0,-33,-35],['Kopparslagaren',1,37,35],['Blåmesen',1,38,-35],['Målaren',2,138,37],['Abborren',2,132,-35],['Snickaren',3,278,37],['Braxen',3,232,-64],['Laken',3,306,-72]
+  ['Guldsmeden',0,-36,35],['Bofinken',0,-33,-35],['Kopparslagaren',1,37,35],['Blåmesen',1,38,-35],['Målaren',2,138,37],['Abborren',2,132,-35],['Snickaren',3,278,37],['Braxen',3,232,-64],['Laken',3,332.5,-30]
  ];
  for(const [name,stage,x,z] of blockStops){const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.search=name.toLocaleLowerCase('sv');b.onclick=()=>{quick.close();stop();frame(stage,true);target.set(x,0,z);yaw=.08;pitch=1.08;radius=42;cut=false;walk=false;$('focusName').textContent='Kvarteret '+name;$('facts').textContent='Översikt över kvarteret '+name+'. Dra för att panorera, använd Rotera för att vrida vyn och välj ett hus i Snabbval.';document.querySelector('.panel').open=true;time(Math.floor(now));dirty=true};$('quickBlocks').append(b)}
  const addressSelect=$('address9');
@@ -884,13 +884,18 @@ window.addEventListener('DOMContentLoaded',async()=>{
    const lakenMode=new URLSearchParams(location.search).get('vy')==='laken';
 const {scene:model}=await new GLTFLoader().loadAsync(lakenMode?'./laken/Laken_tidsresa_v01.glb':'./Butik.glb');
 if(lakenMode){
-  for(const item of [...scene.children])if(item!==skyLight&&item!==sun&&item!==sun.target)scene.remove(item);
-  scene.fog=null;scene.background=new T.Color(0xc9dce2);model.name='Kvarteret Laken · tidslinje';model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(model);
-  const bounds=new T.Box3().setFromObject(model),center=bounds.getCenter(new T.Vector3()),size=bounds.getSize(new T.Vector3());target.copy(center);yaw=-.55;pitch=.42;radius=Math.max(size.length()*.82,3);walk=false;dirty=true;
-  for(const el of [...document.body.children])if(el!==canvas)el.style.display='none';canvas.style.position='fixed';canvas.style.inset='0';canvas.style.width='100vw';canvas.style.height='100vh';
-  const panel=document.createElement('aside');panel.style='position:fixed;z-index:100;left:16px;top:16px;max-width:min(440px,calc(100vw - 32px));padding:14px 18px;border-radius:10px;background:#fffdf0ed;color:#183636;font:15px/1.45 system-ui,sans-serif;box-shadow:0 2px 16px #18363633';
-  panel.innerHTML='<a href="'+location.pathname+'" style="color:#124b45">← Tillbaka till Skaragatan</a><h1 style="font:600 1.35rem Georgia,serif;margin:.5em 0">Kvarteret Laken</h1><p style="margin:.3em 0">Dra modellen för att vrida. Nyp eller scrolla för att zooma.</p><p style="font-size:.88rem;margin:.5em 0 0">Schematisk tidslinje. Butiksverksamheten flyttade 1990; spannet till 2014 avser butikshistoriken på adressen.</p>';
-  document.body.append(panel);document.title='Kvarteret Laken · Skaragatan';update();return;
+  const stageDefs=[['Före 1951',-36,1850,1951],['1951',-12,1951,1960],['1960–1972',12,1960,1973],['1973–2014',30,1973,2020],['2020-tal',48,2020,9999]];
+  const stageGroups=stageDefs.map(([name,center,from,to])=>group('Laken · '+name,332.5,-30,from,to,0));
+  for(const item of [...model.children]){
+    const label=(item.name||"").toLocaleLowerCase("sv");if(label.startsWith("tidslager")){item.visible=false;continue}const itemX=new T.Box3().setFromObject(item).getCenter(new T.Vector3()).x;const i=label.includes("före 1951")?0:label.includes("1951")?1:label.includes("1960")?2:label.includes("1973–2014")?3:(label.includes("1973 → nutid")||label.includes("verksamheter mot gata")||label.includes("tidslinjebas.003"))?4:stageDefs.reduce((best,d,j)=>Math.abs(itemX-d[1])<Math.abs(itemX-stageDefs[best][1])?j:best,0);
+    item.position.x-=stageDefs[i][1];item.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});stageGroups[i].add(item);
+  }
+  for(const g of stageGroups){g.position.y=.12;g.rotation.y=Math.PI/2;g.scale.setScalar(.48)}
+  frame(3,true);target.set(332.5,2,-30);yaw=1.35;pitch=.62;radius=90;cut=false;walk=false;time(1951);
+  $('focusName').textContent='Kvarteret Laken · Skaragatan 26';
+  $('facts').textContent='Tidslagren ligger på ungefärlig plats i stadskartan. Välj årtal på tidslinjen för att se bebyggelsen förändras.';
+  $('pin').textContent='Schematiska volymer; exakta husmått och bildår är inte fastställda.';
+  dirty=true;return;
 }
 mainModel=model;if(location.search.includes("test=1"))window.skgTestModel=model;const groundNodes=[];
    model.traverse(o=>{if(/^Mark/i.test(o.name))groundNodes.push(o)});
